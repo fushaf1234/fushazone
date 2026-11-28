@@ -56,6 +56,7 @@ import { CURRENCIES } from '../../hooks/useAcademySettings';
 import { useUnreadMessages } from '../../hooks/useUnreadMessages';
 import { AdminPackagesManager } from '../../components/admin/AdminPackagesManager';
 import { QuranKidsManager } from '../../components/admin/QuranKidsManager';
+import { InteractiveLessons } from '../../components/lessons/InteractiveLessons';
 import { AdminWorkshops } from '../../components/admin/AdminWorkshops';
 import { AdminReferrals } from '../../components/admin/AdminReferrals';
 import { AdminVoiceRooms } from '../../components/admin/AdminVoiceRooms';
@@ -88,6 +89,7 @@ type TabId =
   | 'feedback_reviews'
   | 'pricing'
   | 'quran_kids'
+  | 'curriculum'
   | 'stars_audit'
   | 'settings'
   | 'english_club'
@@ -713,6 +715,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ navigate }) => {
     { id: 'content_cms', labelEn: 'Content & Curricula', labelAr: 'إدارة المحتوى والمناهج' },
     { id: 'blog', labelEn: 'Blog', labelAr: 'المدونة' },
     { id: 'pricing', labelEn: 'Packages & prices', labelAr: 'الباقات والأسعار' },
+    { id: 'curriculum', labelEn: 'Curricula (all lessons)', labelAr: 'المناهج (كل الدروس)' },
     { id: 'quran_kids', labelEn: "Kids' Qur'an lessons", labelAr: 'دروس القرآن للأطفال' },
     { id: 'english_club', labelEn: 'Conversation Club Config', labelAr: 'إعدادات نادي المحادثة' },
     { id: 'stars_audit', labelEn: 'Stars Audit Ledger', labelAr: 'سجل تدقيق النجوم' },
@@ -1041,6 +1044,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ navigate }) => {
 
         {/* PACKAGES & PRICES */}
         {activeTab === 'pricing' && <AdminPackagesManager isAr={isAr} onNotice={(msg) => notify(msg, 4000)} />}
+        {activeTab === 'curriculum' && <InteractiveLessons isAr={isAr} />}
         {activeTab === 'quran_kids' && <QuranKidsManager isAr={isAr} onNotice={(msg) => notify(msg, 4000)} />}
 
         {/* STARS AUDIT */}

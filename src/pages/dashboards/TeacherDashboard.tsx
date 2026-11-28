@@ -14,12 +14,13 @@ import { squarePhoto } from '../../services/studentHubService';
 import { ChatHub } from '../../components/chat/ChatHub';
 import { TeacherProfileEditor } from '../../components/teacher/TeacherProfileEditor';
 import { QuranKidsManager } from '../../components/admin/QuranKidsManager';
+import { InteractiveLessons } from '../../components/lessons/InteractiveLessons';
 
 interface TeacherDashboardProps {
   navigate: (route: string) => void;
 }
 
-type Tab = 'students' | 'ledger' | 'messages' | 'chats' | 'community' | 'quran_kids' | 'profile';
+type Tab = 'students' | 'ledger' | 'messages' | 'chats' | 'community' | 'curriculum' | 'quran_kids' | 'profile';
 
 // لوحة المعلم: طلاب مجموعاته فقط، بدون صلاحيات الإدارة
 export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ navigate }) => {
@@ -42,6 +43,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ navigate }) 
     { id: 'messages', ar: 'رسائل الطلاب', en: 'Messages', icon: MessageSquare },
     { id: 'chats', ar: 'المحادثات', en: 'Chats', icon: MessagesSquare },
     { id: 'community', ar: 'مجتمع الطلاب', en: 'Community', icon: Globe2 },
+    { id: 'curriculum', ar: 'المناهج (كل الدروس)', en: 'Curricula (all lessons)', icon: BookOpen },
     { id: 'quran_kids', ar: 'دروس القرآن للأطفال', en: "Kids' Qur'an lessons", icon: BookOpen },
     { id: 'profile', ar: 'بياناتي الشخصية', en: 'My profile', icon: UserRound }
   ];
@@ -141,6 +143,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ navigate }) 
         {tab === 'students' && <AdminStudentsManager onNotice={notify} teacherMode />}
         {tab === 'ledger' && <AdminStarsLedger onNotice={notify} teacherMode />}
         {tab === 'messages' && <AdminMessagesManager onNotice={notify} teacherMode />}
+        {tab === 'curriculum' && <InteractiveLessons isAr={isAr} />}
         {tab === 'quran_kids' && <QuranKidsManager isAr={isAr} onNotice={notify} />}
         {tab === 'profile' && firebaseUser && (
           <div className="bg-white rounded-3xl p-6 border border-gray-200 shadow-sm">

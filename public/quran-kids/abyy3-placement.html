@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اختبار تحديد المستوى — العربية بين يديك ٣ | Fusha Zone</title>
+<link rel="icon" href="/brand/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{ --navy:#1B3A6B; --navy-2:#24508F; --sky:#E8F0FB; --gold:#C9A24B; --gold-l:#F3E3B8; --cream:#FAF7EF; --ink:#1F2937; --soft:#6B7280; --line:#E5E7EB; --good:#15803D; --bad:#B91C1C; }
+  *{ box-sizing:border-box; } html,body{ margin:0; }
+  body{ font-family:'Cairo',Tahoma,sans-serif; background:var(--cream); color:var(--ink); padding-bottom:110px; }
+  button,input,select{ font-family:inherit; }
+  .wrap{ max-width:900px; margin:0 auto; padding:14px; }
+  .top{ position:sticky; top:0; z-index:40; background:rgba(250,247,239,.95); backdrop-filter:blur(8px); border-bottom:1px solid var(--line); }
+  .top .wrap{ display:flex; gap:10px; align-items:center; padding:10px 14px; }
+  .top b{ flex:1; color:var(--navy); font-size:16px; }
+  .tbtn{ border:1.5px solid var(--line); background:#fff; border-radius:999px; padding:7px 12px; font-weight:800; font-size:13px; color:var(--navy); cursor:pointer; }
+  .tbtn.on{ background:var(--navy); color:#fff; }
+  .hero{ background:linear-gradient(135deg,var(--navy),var(--navy-2)); color:#fff; border-radius:24px; padding:22px 20px; margin:14px 0; }
+  .hero h1{ margin:0 0 6px; font-size:clamp(22px,5vw,30px); } .hero p{ margin:0; opacity:.92; font-weight:600; }
+  .steps{ display:flex; gap:8px; overflow-x:auto; padding:8px 0 12px; }
+  .step{ flex-shrink:0; border:1.5px solid var(--line); background:#fff; border-radius:999px; padding:8px 14px; font-weight:800; color:var(--navy); cursor:pointer; }
+  .step.on{ background:var(--navy); color:#fff; border-color:var(--navy); }
+  .step .sc{ font-size:12px; margin-inline-start:6px; color:var(--gold); }
+  .card{ background:#fff; border:1px solid var(--line); border-radius:20px; padding:16px; margin:12px 0; }
+  .card h3{ margin:0 0 4px; color:var(--navy); font-size:18px; }
+  .card .hint{ color:var(--soft); font-weight:700; font-size:14px; margin:0 0 10px; }
+  .pagebtn{ display:inline-flex; gap:6px; align-items:center; border:1.5px dashed var(--navy-2); background:var(--sky); color:var(--navy); border-radius:12px; padding:6px 12px; font-weight:800; cursor:pointer; margin:0 0 10px; }
+  .item{ display:flex; flex-wrap:wrap; align-items:center; gap:8px; padding:9px 4px; border-bottom:1px dashed var(--line); }
+  .item:last-child{ border-bottom:none; }
+  .item .q{ flex:1 1 220px; font-weight:700; line-height:1.9; }
+  .item .n{ display:inline-flex; width:28px; height:28px; border-radius:50%; background:var(--sky); color:var(--navy); font-weight:900; align-items:center; justify-content:center; font-size:13px; flex-shrink:0; }
+  input[type=text], select{ border:1.5px solid var(--line); border-radius:12px; padding:8px 10px; font-size:16px; font-weight:700; min-width:150px; background:#fff; color:var(--ink); }
+  .opts{ display:flex; flex-wrap:wrap; gap:6px; width:100%; padding-inline-start:36px; }
+  .opt{ border:1.5px solid var(--line); background:#fff; border-radius:12px; padding:7px 12px; font-weight:700; cursor:pointer; font-size:15px; }
+  .opt.sel{ background:var(--navy); color:#fff; border-color:var(--navy); }
+  .tf{ display:flex; gap:6px; }
+  .tf button{ width:46px; height:40px; border-radius:12px; border:1.5px solid var(--line); background:#fff; font-size:18px; font-weight:900; cursor:pointer; }
+  .tf button.sel{ background:var(--navy); color:#fff; }
+  .bank{ display:flex; flex-wrap:wrap; gap:6px; width:100%; padding-inline-start:36px; }
+  .w{ border:1.5px solid var(--gold); background:#FFFBEB; border-radius:10px; padding:5px 11px; font-weight:800; cursor:pointer; }
+  .w.used{ opacity:.25; pointer-events:none; }
+  .built{ width:100%; margin-inline-start:36px; min-height:42px; border:1.5px dashed var(--navy-2); border-radius:12px; padding:6px 10px; display:flex; flex-wrap:wrap; gap:6px; align-items:center; background:var(--sky); }
+  .built .w{ background:#fff; }
+  .item.ok{ background:#F0FDF4; border-radius:12px; } .item.no{ background:#FEF2F2; border-radius:12px; }
+  .mark{ font-weight:900; font-size:18px; } .ok .mark{ color:var(--good); } .no .mark{ color:var(--bad); }
+  .key{ display:none; width:100%; padding-inline-start:36px; color:var(--good); font-weight:800; font-size:14px; }
+  body.showkey .key{ display:block; }
+  .bar{ position:fixed; bottom:0; inset-inline:0; z-index:50; background:#fff; border-top:1px solid var(--line); box-shadow:0 -6px 20px rgba(0,0,0,.08); }
+  .bar .wrap{ display:flex; gap:10px; align-items:center; justify-content:flex-end; padding:10px 14px; }
+  .btn{ border:none; border-radius:14px; padding:11px 18px; font-weight:900; font-size:15px; cursor:pointer; }
+  .btn.p{ background:var(--navy); color:#fff; } .btn.g{ background:var(--gold); color:#fff; } .btn.l{ background:var(--sky); color:var(--navy); }
+  .result{ text-align:center; }
+  .result .big{ font-size:56px; font-weight:900; color:var(--navy); }
+  table.res{ width:100%; border-collapse:collapse; margin-top:10px; font-weight:700; }
+  table.res td, table.res th{ border-bottom:1px solid var(--line); padding:8px; text-align:start; }
+  .staffbox{ border:2px solid var(--gold); background:#FFFBEB; }
+  .zoom{ position:fixed; inset:0; z-index:90; background:rgba(15,23,42,.92); display:none; overflow:auto; }
+  .zoom.on{ display:block; } .zoom img{ display:block; width:min(1400px,180vw); margin:0 auto; background:#fff; }
+  .zoom .x{ position:fixed; top:12px; inset-inline-end:12px; background:#fff; border:none; border-radius:999px; width:44px; height:44px; font-size:22px; font-weight:900; cursor:pointer; }
+  .hidden{ display:none !important; }
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><b data-t="top">🎯 اختبار تحديد المستوى — العربية بين يديك ٣</b><button class="tbtn" id="langBtn" type="button">EN</button></div></header>
+<main class="wrap">
+  <section class="hero"><h1 data-t="h1">اختبار تحديد المستوى للبدء بالكتاب الثالث</h1><p data-t="hp">خمسة أقسام: المفردات، القواعد، القراءة، الكتابة، الثقافة. أجب ثم اضغط «صحّح». يمكنك فتح صفحة الكتاب لكل سؤال.</p></section>
+  <nav class="steps" id="steps"></nav>
+  <div id="body"></div>
+</main>
+<div class="bar"><div class="wrap">
+  <button class="btn l hidden" id="keyBtn" type="button" data-t="key">🔐 إظهار الإجابات (للمعلمة)</button>
+  <button class="btn g" id="checkBtn" type="button" data-t="check">✔ صحّح هذا القسم</button>
+  <button class="btn p" id="nextBtn" type="button" data-t="next">التالي ←</button>
+</div></div>
+<div class="zoom" id="zoom"><button class="x" type="button" id="zx">✕</button><img id="zimg" alt=""></div>
+
+<script>
+(function(){
+  "use strict";
+  // ===== أدوات المقارنة =====
+  function bare(s){ return String(s || '').replace(/[ً-ْٰـ]/g, '').replace(/\s+/g, ' ').trim(); }
+  function loose(s){ return bare(s).replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/^ال/, '').replace(/[.,،؟!]/g, '').trim(); }
+
+  // ===== الأقسام =====
+  var S = [
+   { id:'vocab', t:['أولًا: المفردات','1. Vocabulary'], parts:[
+     { h:['أ) اكتب المقابل (الضد) للكلمة التي تحتها خط','A) Write the opposite of the underlined word'], pg:18, marks:5, type:'text', items:[
+       ['هل التَّرويحُ حرامٌ؟ لا، هو ...', ['حلال']], ['النّاسُ فيهم الفقيرُ وفيهم ...', ['غني','الغني']], ['الإسلامُ لا يدعو إلى الحرب، إنّه يدعو إلى ...', ['السلام','السلم']], ['الموتُ و ... بيدِ الله', ['الحياة','حياة']], ['يومَ القيامة يكونُ النّاسُ بين شقيٍّ و ...', ['سعيد']] ] },
+     { h:['ب) اكتب كلمة واحدة تعبّر عن كل مجموعة','B) One word for each group'], pg:18, marks:5, type:'text', items:[
+       ['كهرباء – وقود – نفط – بخار', ['طاقة']], ['غسّالة – حاسوب – مكنسة – مذياع', ['أجهزة','جهاز','أجهزة كهربائية','الأجهزة الكهربائية','أدوات']], ['صداع – زكام – ألم – حُمّى', ['مرض','أمراض']], ['زواج – طلاق – نساء – رجال', ['أسرة','عائلة','الأسرة']], ['جريمة – عقاب – شرطة – سرقة', ['أمن','قانون','الأمن','القانون']] ] },
+     { h:['ج) صِل بين الكلمتين المتقاربتين في المعنى','C) Match words with similar meaning'], pg:18, marks:5, type:'select',
+       opts:['طعام','والد','أصدقاء','أم','زرع','بلد','كثر','رجع','أرسل','مدة'], items:[
+       ['وطن','بلد'],['فترة','مدة'],['أكل','طعام'],['بعث','أرسل'],['أب','والد'],['أصحاب','أصدقاء'],['عاد','رجع'],['والدة','أم'],['ازداد','كثر'],['غرس','زرع'] ] },
+     { h:['د) ضع كل كلمة تحت العنوان المناسب لها','D) Sort each word under its heading'], pg:19, marks:5, type:'select',
+       opts:['العالم قرية صغيرة','العالم الإسلامي'], items:[
+       ['العولمة',0],['ربّ',1],['حواسيب',0],['مكة',1],['الشبكة الدولية',0],['إسلام',1],['تلفاز',0],['الشهادتان',1],['أخبار',0],['القيامة',1],['مناسك',1],['هاتف',0],['توحيد',1],['بريد إلكتروني',0],['أذان',1],['اتصالات',0],['وضوء',1],['هيمنة',0],['حج',1],['شاشة',0] ] }
+   ]},
+   { id:'gram', t:['ثانيًا: القواعد','2. Grammar'], parts:[
+     { h:['أ) اختر الفعل الصحيح مما بين القوسين','A) Choose the correct verb'], pg:19, marks:5, type:'mcq', items:[
+       ['يا أبنائي لن ... إلى الحفل غدًا', ['تذهبا','تذهبون','تذهبوا'], 2], ['الطالبان لم ... إلى المدرسة اليوم', ['يحضرا','يحضران','يحضروا'], 0], ['الطلاب ... اللغة العربية في الجامعة', ['يدرسوا','يدرسون','يدرسن'], 1], ['لا ... الطعام الحارّ يا محمد', ['تأكلْ','تأكلا','تأكلُ'], 0], ['أخي ... من مكة قبل يوم', ['حضرَ','يحضر','سيحضر'], 0], ['يا طالبة ... هذا العنب', ['تناولْ','تناولتْ','تناولي'], 2], ['لا ... اليوم يا سعيد', ['تذهبْ','تذهبَ','تذهبُ'], 0], ['تستطيع أن ... رسالتك بالبريد الإلكتروني', ['ترسلُ','ترسلَ','ترسلْ'], 1], ['البنت ... كثيرًا', ['يفكّر','تفكّران','تفكّر'], 2], ['المهندسان ...', ['حضرا','حضروا','يحضرون'], 0] ] },
+     { h:['ب) صحّح الأخطاء في الكلمات التي تحتها خط','B) Correct the underlined words'], pg:20, marks:8, type:'text', items:[
+       ['١- انظرْ إلى هذهِ الكتاب', ['هذا']], ['٢- أريدُ الكتابُ القراءةِ', ['كتاب']], ['٣- هذه هي الطبيبةُ الّذي حضرت اليوم', ['التي']], ['٤- في المدرسة عشرة مدرّسون', ['مدرسين']], ['٥- وجدتُ العملَ المناسبةَ', ['المناسب']], ['٦- صلّى الطالبين في المدرسة', ['الطالبون']], ['٧- اشربْ الدواءَ يا فاطمةُ', ['اشربي']], ['٨- هل تكتبُ الدرسَ بالأمسِ يا سعيد', ['كتبت']], ['٩- لم أصلّي في البيت', ['أصل']], ['١٠- ستكونُ العطلةُ ثلاثةَ شهرٍ', ['أشهر']], ['١١- لي ثلاثُ أبناءٍ', ['ثلاثة']], ['١٢- الطالباتُ نشيطةٌ', ['نشيطات']], ['١٣- الأمّةُ الإسلاميةُ أمّةٌ واحدٌ', ['واحدة']], ['١٤- تزوّجَ محمدًا عائشةَ', ['محمد']], ['١٥- هذانِ مدرّسينِ نشيطان', ['مدرسان']], ['١٦- خرجَ المصلّين من المسجد', ['المصلون']] ] },
+     { h:['ج) اختر الجواب الصحيح','C) Choose the correct answer'], pg:20, marks:7, type:'mcq', items:[
+       ['تُجرّ الأسماء الخمسة', ['بالفتحة','بالألف','بالياء'], 2], ['يُنصب المثنى', ['بالألف','بالياء','بالفتحة'], 1], ['تُجزم الأفعال الخمسة', ['بحذف النون','بالسكون','بحذف حرف العلة'], 0], ['يُرفع جمع المذكر السالم', ['بالواو','بالضمة','بالألف'], 0], ['الحال اسم نكرة', ['منصوب','مجرور','مرفوع'], 0], ['يُجرّ جمع المذكر السالم', ['بالكسرة','بالياء','بحذف النون'], 1], ['الفعل المضارع إذا سُبق بأنْ أو لن', ['يُجزم','يُرفع','يُنصب'], 2] ] }
+   ]},
+   { id:'read', t:['ثالثًا: القراءة','3. Reading'], parts:[
+     { h:['اقرأ النص الأول في صفحة الكتاب ثم اختر الجواب الصحيح','Read passage 1 on the book page, then choose'], pg:21, marks:7, type:'mcq', items:[
+       ['الفكرة الرئيسة في الفقرة الأولى', ['انتشار الحضارة الإسلامية في العالم','انتشار العلم والثقافة في الصين','انتشار الإسلام في العالم'], 0], ['الفكرة الرئيسة في الفقرة الثانية تتحدث عن', ['استفادة أوروبا من المسلمين','استفادة المسلمين من أوروبا','استفادة العالم من المسلمين'], 0], ['أهمّ علم أخذه الأوروبيون عن المسلمين', ['الرياضيات','الصيدلة','الطب'], 2], ['لماذا كان الأوروبيون يأتون إلى صقلية؟', ['للدراسة','للترويح','للعمل'], 0], ['ما عدد العلوم التي ترجم الأوروبيون كتبها عن العلماء العرب؟', ['ثلاثة','أربعة','خمسة'], 1], ['النص الذي قرأته نجد مثله في كتب', ['الرياضيات','التاريخ','الكيمياء'], 1], ['أفضل عنوان لما قرأته هو', ['فضل المسلمين على أوروبا','فضل المسلمين على الصين','فضل المسلمين على إفريقيا'], 0] ] },
+     { h:['اقرأ النصّين (المساجد، والإمام الشافعي) ثم أجب بنعم (✓) أو لا (✗)','Read the two passages, then True (✓) or False (✗)'], pg:22, pg2:21, marks:13, type:'tf', items:[
+       ['يهتمّ المسلمون بأطراف بلاد الإسلام',1],['يدخل الإسلام اليوم معركة مفروضة عليه',1],['المعاهد والجامعات لها دور كبير في تثبيت الإسلام',0],['أول عمل يقوم به المسلمون بعد الفتح بناء المسجد الجامع',1],['بناء مسجد في بلد ما في الماضي يعني دخوله في دولة الإسلام',1],['إذا انتصر المسلمون فهذا يعني انتصار الفاتحين',0],['ربّاه أبوه تربية حسنة',0],['عاش يتيمًا بعد وفاة أمّه',0],['نشأ في مكة وتلقّى علمه فيها',1],['درس الفقه قبل أن يدرس اللغة',0],['حفظ موطّأ مالك قبل أن يرى مالكًا',1],['عندما توفّي مالك كان عمر الشافعي ٢٩ سنة',1],['توفّي الشافعي وعمره خمسون سنة',0] ] }
+   ]},
+   { id:'write', t:['رابعًا: الكتابة','4. Writing'], parts:[
+     { h:['أ) رتّب الكلمات لتصير جملًا (اضغط الكلمات بالترتيب)','A) Order the words into sentences (tap in order)'], pg:23, marks:5, type:'order', items:[
+       [['العالم','كثرت','السرطان','أمراض','في'], ['كثرت أمراض السرطان في العالم','في العالم كثرت أمراض السرطان']],
+       [['بلادنا','أن تنتقل','أخاف','إلى','العدوى'], ['أخاف أن تنتقل العدوى إلى بلادنا']],
+       [['عند','الشباب','ثروة','أغلى','الأمة'], ['الشباب أغلى ثروة عند الأمة']],
+       [['صغيرة','أصبح','اليوم','قرية','العالم'], ['أصبح العالم اليوم قرية صغيرة','أصبح العالم قرية صغيرة اليوم','اليوم أصبح العالم قرية صغيرة']],
+       [['الأسرة','في','تسكن','واحد','بيت'], ['تسكن الأسرة في بيت واحد','الأسرة تسكن في بيت واحد']] ] },
+     { h:['ب) رتّب الجمل لتصير فقرة: اختر رقم كل جملة','B) Order the sentences into a paragraph'], pg:23, marks:5, type:'select', opts:['١','٢','٣','٤','٥'], items:[
+       ['أمّا الآن فقد رجعوا إلى دينهم','٣'],['وذلك بأن تعلّموا اللغة العربية','٥'],['في الماضي القريب ترك المسلمون دينهم','١'],['وبدؤوا يعرفون الإسلام الحقيقي','٤'],['وأخذوا ثقافات الآخرين فضعفوا','٢'] ] },
+     { h:['ج) اكتب الكلمة التي تحتها خط صحيحة','C) Rewrite the underlined word correctly'], pg:23, marks:5, type:'text', strict:true, items:[
+       ['١- نبدأ فنقول: باسمِ الله الرحمن الرحيم', ['بسم']], ['٢- جاءَ الأباءُ مع الأبناء', ['الآباء']], ['٣- أشعرُ بالاطمئنان في مكة', ['بالاطمئنان']], ['٤- حلقنا رأوسنا في الحج', ['رؤوسنا','رءوسنا']], ['٥- جاءت المهندساة اليوم', ['المهندسة']] ] }
+   ]},
+   { id:'cult', t:['خامسًا: الثقافة','5. Culture'], parts:[
+     { h:['أ) وائم بين العبارة وجوابها','A) Match each phrase with its reply'], pg:24, marks:7, type:'select',
+       opts:['بسم الله','جزاك الله خيرًا','بارك الله لك','الحمد لله','تفضّل','إن شاء الله','عفوًا'], items:[
+       ['سأفعل ذلك غدًا','إن شاء الله'],['شكرًا','عفوًا'],['سأعطيك هذا المال','جزاك الله خيرًا'],['لو سمحت، أعطني هذا','تفضّل'],['سأتزوّج قريبًا','بارك الله لك'],['سنبدأ تناول الطعام','بسم الله'],['انتهينا من تناول الطعام','الحمد لله'] ] },
+     { h:['ب) ماذا تقول؟','B) What do you say?'], pg:24, marks:5, type:'select',
+       opts:['ما شاء الله','يرحمك الله','بإذن الله','الحمد لله الذي أحيانا بعدما أماتنا','أستودعك الله'], items:[
+       ['عندما تستيقظ من النوم','الحمد لله الذي أحيانا بعدما أماتنا'],['لشخص عنده سفر','أستودعك الله'],['لشخص عطس وحمد الله','يرحمك الله'],['عندما يسرّك شيء رأيته','ما شاء الله'],['عندما تريد أن تفعل شيئًا في المستقبل','بإذن الله'] ] },
+     { h:['ج) اختر الجواب الصحيح','C) Choose the correct answer'], pg:24, marks:8, type:'mcq', items:[
+       ['أخوك سيلتحق بالجامعة، فماذا تقول له؟', ['إن شاء الله','وفّقك الله','بإذن الله'], 1], ['أول كلمة نزلت في القرآن', ['اكتب','اعلم','اقرأ'], 2], ['النبي الذي كان يأكل من عمل يده', ['داود','سليمان','موسى'], 0], ['الوضوء واجب لـ', ['السفر','الصلاة','الزكاة'], 1], ['الرسول ﷺ كان يقبل ... لنفسه', ['الزكاة','الصدقة','الهدية'], 2], ['العلم الذي اخترعه المسلمون هو علم', ['الجبر','الكيمياء','الرياضيات'], 0], ['ثالث مدينة مقدسة عند المسلمين هي', ['المدينة','القدس','مكة'], 1], ['يقول الرسول ﷺ: «إذا أتاكم من ترضون دينه وخلقه فـ...»', ['أكرموه','صاحبوه','زوّجوه'], 2] ] }
+   ]}
+  ];
+
+  var en = false, staff = false, cur = 0, ans = {}, scores = {};
+  var T = {
+    top:['🎯 اختبار تحديد المستوى — العربية بين يديك ٣','🎯 Placement Test — Arabic Between Your Hands 3'],
+    h1:['اختبار تحديد المستوى للبدء بالكتاب الثالث','Placement test for starting Book 3'],
+    hp:['خمسة أقسام: المفردات، القواعد، القراءة، الكتابة، الثقافة. أجب ثم اضغط «صحّح». يمكنك فتح صفحة الكتاب لكل سؤال.','Five sections: vocabulary, grammar, reading, writing, culture. Answer, then press “Check”. You can open the book page for each question.'],
+    key:['🔐 إظهار الإجابات (للمعلمة)','🔐 Show answers (teacher)'], check:['✔ صحّح هذا القسم','✔ Check this section'], next:['التالي ←','Next →'],
+    page:['📄 صفحة الكتاب','📄 Book page'], res:['🏁 النتيجة','🏁 Result'], marks:['درجة','marks'], choose:['اختر','Choose'],
+    clear:['مسح','Clear'], again:['إعادة الاختبار','Restart'],
+    resNote:['النتيجة النهائية تراجعها المعلمة لتحديد المستوى المناسب.','The teacher reviews the final result to decide the right level.'],
+    staffNote:['🔐 للإدارة والمعلمة: الإجابات الصحيحة ظاهرة الآن باللون الأخضر.','🔐 Staff: correct answers are now shown in green.'],
+    notDone:['لم يُصحَّح','not checked']
+  };
+  function tr(k){ return T[k][en ? 1 : 0]; }
+  function L(p){ return p[en ? 1 : 0]; }
+  function ar(n){ return String(n).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[d]; }); }
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]; }); }
+  function img(p){ return 'abyy3/p' + ('00' + p).slice(-3) + '.webp'; }
+  var body = document.getElementById('body'), steps = document.getElementById('steps');
+
+  function keyText(part, it){
+    if(part.type === 'text') return it[1][0];
+    if(part.type === 'select') return typeof it[1] === 'number' ? part.opts[it[1]] : it[1];
+    if(part.type === 'mcq') return it[1][it[2]];
+    if(part.type === 'tf') return it[1] ? '✓' : '✗';
+    if(part.type === 'order') return it[1][0];
+  }
+  function itemHtml(si, pi, part, it, ii){
+    var k = si + '-' + pi + '-' + ii, a = ans[k], h = '<div class="item" id="i' + k + '"><span class="n">' + ar(ii + 1) + '</span>';
+    if(part.type === 'text'){
+      h += '<span class="q">' + esc(it[0]) + '</span><input type="text" data-k="' + k + '" value="' + esc(a || '') + '" autocomplete="off">';
+    } else if(part.type === 'select'){
+      h += '<span class="q">' + esc(it[0]) + '</span><select data-k="' + k + '"><option value="">— ' + tr('choose') + ' —</option>' + part.opts.map(function(o){ return '<option' + (a === o ? ' selected' : '') + '>' + esc(o) + '</option>'; }).join('') + '</select>';
+    } else if(part.type === 'mcq'){
+      h += '<span class="q">' + esc(it[0]) + '</span><div class="opts">' + it[1].map(function(o, oi){ return '<button type="button" class="opt' + (a === oi ? ' sel' : '') + '" data-k="' + k + '" data-v="' + oi + '">' + 'أبج'[oi] + ') ' + esc(o) + '</button>'; }).join('') + '</div>';
+    } else if(part.type === 'tf'){
+      h += '<span class="q">' + esc(it[0]) + '</span><div class="tf"><button type="button" data-k="' + k + '" data-v="1" class="' + (a === 1 ? 'sel' : '') + '">✓</button><button type="button" data-k="' + k + '" data-v="0" class="' + (a === 0 ? 'sel' : '') + '">✗</button></div>';
+    } else if(part.type === 'order'){
+      var used = a || [];
+      h += '<div class="built" data-built="' + k + '">' + used.map(function(wi){ return '<span class="w" data-k="' + k + '" data-rm="' + wi + '">' + esc(it[0][wi]) + '</span>'; }).join('') + '</div>';
+      h += '<div class="bank">' + it[0].map(function(w, wi){ return '<span class="w' + (used.indexOf(wi) >= 0 ? ' used' : '') + '" data-k="' + k + '" data-add="' + wi + '">' + esc(w) + '</span>'; }).join('') + '<button type="button" class="opt" data-k="' + k + '" data-clear="1">' + tr('clear') + '</button></div>';
+    }
+    h += '<span class="mark"></span><div class="key">✔ ' + esc(keyText(part, it)) + '</div></div>';
+    return h;
+  }
+  function renderSteps(){
+    steps.innerHTML = S.map(function(s, i){ var sc = scores[s.id]; return '<button class="step' + (i === cur ? ' on' : '') + '" type="button" data-step="' + i + '">' + L(s.t) + (sc ? '<span class="sc">' + ar(Math.round(sc.got * 10) / 10) + '/' + ar(sc.max) + '</span>' : '') + '</button>'; }).join('') +
+      '<button class="step' + (cur === S.length ? ' on' : '') + '" type="button" data-step="' + S.length + '">' + tr('res') + '</button>';
+  }
+  function render(){
+    renderSteps();
+    document.querySelectorAll('[data-t]').forEach(function(el){ el.textContent = tr(el.getAttribute('data-t')); });
+    document.getElementById('checkBtn').classList.toggle('hidden', cur === S.length);
+    document.getElementById('nextBtn').classList.toggle('hidden', cur === S.length);
+    document.getElementById('keyBtn').classList.toggle('hidden', !staff || cur === S.length);
+    if(cur === S.length){ renderResult(); return; }
+    var s = S[cur];
+    body.innerHTML = (document.body.classList.contains('showkey') ? '<div class="card staffbox">' + tr('staffNote') + '</div>' : '') + s.parts.map(function(part, pi){
+      return '<section class="card"><h3>' + L(part.h) + '</h3><p class="hint">' + ar(part.marks) + ' ' + tr('marks') + '</p>' +
+        '<button class="pagebtn" type="button" data-pg="' + part.pg + '">' + tr('page') + ' ' + ar(part.pg) + '</button>' + (part.pg2 ? ' <button class="pagebtn" type="button" data-pg="' + part.pg2 + '">' + tr('page') + ' ' + ar(part.pg2) + '</button>' : '') +
+        part.items.map(function(it, ii){ return itemHtml(cur, pi, part, it, ii); }).join('') + '</section>';
+    }).join('');
+    if(scores[s.id]) paint(cur);
+  }
+  function isRight(part, it, a){
+    if(a === undefined || a === null || a === '') return false;
+    if(part.type === 'text'){ var f = part.strict ? bare : loose; return it[1].some(function(x){ return f(x) === f(a); }); }
+    if(part.type === 'select') return a === (typeof it[1] === 'number' ? part.opts[it[1]] : it[1]);
+    if(part.type === 'mcq') return a === it[2];
+    if(part.type === 'tf') return a === it[1];
+    if(part.type === 'order'){ var t = bare(a.map(function(i){ return it[0][i]; }).join(' ')); return it[1].some(function(x){ return bare(x) === t; }); }
+  }
+  function paint(si){
+    var s = S[si], got = 0, max = 0;
+    s.parts.forEach(function(part, pi){
+      var ok = 0;
+      part.items.forEach(function(it, ii){
+        var k = si + '-' + pi + '-' + ii, r = isRight(part, it, ans[k]); if(r) ok++;
+        var el = document.getElementById('i' + k);
+        if(el){ el.classList.toggle('ok', r); el.classList.toggle('no', !r); el.querySelector('.mark').textContent = r ? '✓' : '✗'; }
+      });
+      got += part.marks * ok / part.items.length; max += part.marks;
+    });
+    scores[s.id] = { got:got, max:max };
+    renderSteps();
+  }
+  body.addEventListener('input', function(e){ var k = e.target.dataset.k; if(k) ans[k] = e.target.value; });
+  body.addEventListener('change', function(e){ var k = e.target.dataset.k; if(k) ans[k] = e.target.value; });
+  body.addEventListener('click', function(e){
+    var t = e.target.closest('[data-k],[data-pg]'); if(!t) return;
+    if(t.dataset.pg){ document.getElementById('zimg').src = img(t.dataset.pg); document.getElementById('zoom').classList.add('on'); return; }
+    var k = t.dataset.k;
+    if(t.dataset.v !== undefined){ ans[k] = +t.dataset.v; t.parentNode.querySelectorAll('[data-k]').forEach(function(b){ b.classList.toggle('sel', b === t); }); return; }
+    if(t.dataset.add !== undefined){ (ans[k] = ans[k] || []).push(+t.dataset.add); render(); return; }
+    if(t.dataset.rm !== undefined){ ans[k] = (ans[k] || []).filter(function(x){ return x !== +t.dataset.rm; }); render(); return; }
+    if(t.dataset.clear){ ans[k] = []; render(); }
+  });
+  steps.addEventListener('click', function(e){ var b = e.target.closest('[data-step]'); if(b){ cur = +b.dataset.step; render(); window.scrollTo(0, 0); } });
+  document.getElementById('checkBtn').onclick = function(){ paint(cur); };
+  document.getElementById('nextBtn').onclick = function(){ paint(cur); cur = Math.min(cur + 1, S.length); render(); window.scrollTo(0, 0); };
+  document.getElementById('keyBtn').onclick = function(){ document.body.classList.toggle('showkey'); render(); };
+  document.getElementById('zx').onclick = function(){ document.getElementById('zoom').classList.remove('on'); };
+  document.getElementById('langBtn').onclick = function(){ en = !en; this.textContent = en ? 'ع' : 'EN'; render(); };
+
+  function renderResult(){
+    S.forEach(function(s, si){ if(!scores[s.id]) paint(si); });
+    var got = 0, max = 0, rows = '';
+    S.forEach(function(s){ var sc = scores[s.id]; got += sc.got; max += sc.max; rows += '<tr><td>' + L(s.t) + '</td><td>' + ar(Math.round(sc.got * 10) / 10) + ' / ' + ar(sc.max) + '</td></tr>'; });
+    var pct = Math.round(got / max * 100);
+    body.innerHTML = '<section class="card result"><div>' + tr('res') + '</div><div class="big">' + (en ? pct : ar(pct)) + '%</div><table class="res">' + rows + '</table><p class="hint" style="margin-top:12px">' + tr('resNote') + '</p>' +
+      '<button class="btn p" type="button" id="againBtn">' + tr('again') + '</button></section>';
+    document.getElementById('againBtn').onclick = function(){ ans = {}; scores = {}; cur = 0; render(); window.scrollTo(0, 0); };
+  }
+  render();
+  window.addEventListener('load', function(){ if(window.FZAccess) FZAccess.tier().then(function(t){ staff = t === 'staff'; render(); }); });
+})();
+</script>
+<a id="fzBack" href="/quran-kids/abyy3-1.html" style="position:fixed;bottom:76px;inset-inline-start:16px;z-index:60;display:inline-flex;align-items:center;gap:6px;padding:12px 18px;border-radius:999px;background:#0B3B2C;color:#F3E3B8;font-weight:800;font-size:15px;text-decoration:none;box-shadow:0 8px 22px rgba(0,0,0,.28);border:2px solid #C9A24B;font-family:inherit">→ رجوع</a>
+<script>(function(){var b=document.getElementById('fzBack');b.addEventListener('click',function(e){try{if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1){e.preventDefault();history.back();}}catch(x){}});})();</script>
+<script src="/quran-kids/access.js"></script>
+<script>if(window.FZAccess) FZAccess.guard();</script>
+</body>
+</html>

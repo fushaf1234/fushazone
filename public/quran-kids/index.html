@@ -458,7 +458,8 @@
     { heading:{ ar:"منهج المدينة", en:"Madinah Arabic Curriculum" } },
     { icon:"🔤", file:"", soon:true, nameAr:"دروس منهج المدينة", nameEn:"Madinah Arabic Lessons" },
     { heading:{ ar:"منهج العربية بين يديك", en:"'Arabic Between Your Hands' Curriculum" } },
-    { icon:"🔤", file:"", soon:true, nameAr:"دروس العربية بين يديك", nameEn:"'Arabic Between Your Hands' Lessons" }
+    { icon:"🎯", file:"abyy3-placement.html", nameAr:"اختبار تحديد المستوى – المستوى الثالث", nameEn:"Placement Test – Level 3" },
+    { icon:"📘", file:"abyy3-1.html", nameAr:"المستوى الثالث – الجزء الأول (الوحدات ١–٨)", nameEn:"Level 3 – Part 1 (Units 1–8)" }
   ];
 
   function buildRow(container, item, kind){
@@ -515,7 +516,7 @@
     // زر الانضمام حسب حالة الزائر
     FZAccess.tier().then(function(t){
       var cta = document.getElementById('joinCta');
-      if(t === 'sub') return;
+      if(t === 'sub' || t === 'staff') return;
       cta.hidden = false;
       cta.innerHTML = t === 'guest'
         ? '<a class="join-btn gold" href="/#/join-us">✨ <span data-ar-only>انضم مجانًا لتفتح باقي الدروس</span><span data-en-only>Join free to unlock more lessons</span></a>' +

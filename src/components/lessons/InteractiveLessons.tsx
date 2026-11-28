@@ -28,7 +28,8 @@ const LESSON_TRACKS: LessonTrack[] = [
     items: [
       { ar: 'منهج أحب العربية', en: "'I Love Arabic' Curriculum" },
       { ar: 'منهج المدينة', en: 'Madinah Arabic Curriculum' },
-      { ar: 'منهج العربية بين يديك', en: "'Arabic Between Your Hands' Curriculum" }
+      { ar: 'العربية بين يديك – اختبار تحديد المستوى (المستوى الثالث)', en: "Arabic Between Your Hands – Placement Test (Level 3)", href: '/quran-kids/abyy3-placement.html', noteAr: 'المفردات، القواعد، القراءة، الكتابة، الثقافة', noteEn: 'Vocabulary, grammar, reading, writing, culture' },
+      { ar: 'العربية بين يديك – المستوى الثالث – الجزء الأول', en: "Arabic Between Your Hands – Level 3 – Part 1", href: '/quran-kids/abyy3-1.html', noteAr: 'ثماني وحدات مع تسجيلات الاستماع', noteEn: 'Eight units with listening recordings' }
     ]
   },
   {

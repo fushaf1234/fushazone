@@ -14,7 +14,7 @@
     if(/^tajweed-(k1|s)-\d+$/.test(id)) return 'member';                      // تجويد الأطفال ١ والمختصر للأعضاء
     return 'sub';                                                              // كل ما عدا ذلك بالاشتراك
   }
-  var RANK = { guest: 0, member: 1, sub: 2 };
+  var RANK = { guest: 0, member: 1, sub: 2, staff: 3 };
   var NEED = { free: 0, member: 1, sub: 2 };
 
   var CFG = { apiKey: 'AIzaSyB76rAsSoGs4oIacskBjanetWi98rAK_08', authDomain: 'fusha-zone.firebaseapp.com', projectId: 'fusha-zone',
@@ -40,7 +40,7 @@
             Promise.all([get('admins/' + u.uid), get('teachers/' + u.uid), get('users/' + u.uid)]).then(function(r){
               var staff = (r[0] && r[0].exists) || (r[1] && r[1].exists);
               var d = r[2] && r[2].exists ? r[2].data() : {};
-              fin(staff || String(d.subscriptionStatus || '') === 'active' ? 'sub' : 'member');
+              fin(staff ? 'staff' : (String(d.subscriptionStatus || '') === 'active' ? 'sub' : 'member'));
             });
           });
         })

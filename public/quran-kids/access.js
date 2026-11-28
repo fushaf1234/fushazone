@@ -12,6 +12,7 @@
     var m = id.match(/^surah-(\d{3})$/);
     if(m){ var n = +m[1]; return (n >= 78 && n <= 114) ? 'member' : 'sub'; }   // جزء عمّ للأعضاء، وغيره بالاشتراك
     if(/^tajweed-(k1|s)-\d+$/.test(id)) return 'member';                      // تجويد الأطفال ١ والمختصر للأعضاء
+    if(id === 'abyy3-placement') return 'member';                               // اختبار تحديد المستوى لمن سجّل الدخول
     return 'sub';                                                              // كل ما عدا ذلك بالاشتراك
   }
   var RANK = { guest: 0, member: 1, sub: 2, staff: 3 };

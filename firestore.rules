@@ -304,6 +304,22 @@ service cloud.firestore {
 
     // --- الباقات والأسعار (تديرها الإدارة؛ يراها كل زوار الموقع) ---
     // دروس القرآن للأطفال: مقدار آيات التمارين لكل سورة (تقرؤه الصفحات الثابتة للجميع)
+    // واجبات «العربية بين يديك»: الطالب يكتب ويقرأ إجاباته فقط، والإدارة والمعلمة تقرأ الجميع
+    match /abyyHomework/{docId} {
+      allow get, list: if isTeacher() || (isSignedIn() && resource.data.uid == request.auth.uid);
+      allow create, update: if isSignedIn() &&
+        docId.matches('^' + request.auth.uid + '_[a-z0-9]{1,12}$') &&
+        request.resource.data.uid == request.auth.uid &&
+        request.resource.data.keys().hasOnly(['uid', 'name', 'email', 'book', 'unit', 'answers', 'auto', 'autoMax', 'submitted', 'updatedAt']) &&
+        request.resource.data.answers is map && request.resource.data.unit is int;
+      allow delete: if isTeacher();
+    }
+    // ملاحظات المعلمة ودرجات الأسئلة المفتوحة على واجب الطالب
+    match /abyyHomeworkReview/{docId} {
+      allow get: if isTeacher() || (isSignedIn() && docId.matches('^' + request.auth.uid + '_.*'));
+      allow list, write: if isTeacher();
+    }
+
     match /quranKids/{docId} {
       allow get, list: if true;
       allow write: if isTeacher() && isValidId(docId) &&

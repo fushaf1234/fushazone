@@ -23,7 +23,7 @@
   var V = '10.14.1';
   function load(src){ return new Promise(function(ok, no){ var s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = no; document.head.appendChild(s); }); }
 
-  var tierPromise = null;
+  var tierPromise = null, FB = { db:null, user:null };
   function tier(){
     if(tierPromise) return tierPromise;
     if(location.protocol === 'file:' && window.__FZ_TEST_TIER) return (tierPromise = Promise.resolve(window.__FZ_TEST_TIER));
@@ -34,8 +34,9 @@
       load(base + 'firebase-app-compat.js').then(function(){ return Promise.all([load(base + 'firebase-auth-compat.js'), load(base + 'firebase-firestore-compat.js')]); })
         .then(function(){
           var app = firebase.apps.length ? firebase.app() : firebase.initializeApp(CFG);
-          var auth = app.auth(), db = app.firestore();
+          var auth = app.auth(), db = app.firestore(); FB.db = db;
           auth.onAuthStateChanged(function(u){
+            FB.user = u || null;
             if(!u){ fin('guest'); return; }
             var get = function(path){ return db.doc(path).get().then(function(s){ return s; }, function(){ return null; }); };
             Promise.all([get('admins/' + u.uid), get('teachers/' + u.uid), get('users/' + u.uid)]).then(function(r){
@@ -120,5 +121,5 @@
     });
   }
 
-  window.FZAccess = { levelOf: levelOf, tier: tier, markLinks: markLinks, guard: guard, badgeHtml: badgeHtml };
+  window.FZAccess = { levelOf: levelOf, tier: tier, session: function(){ return tier().then(function(t){ return { tier:t, db:FB.db, user:FB.user }; }); }, markLinks: markLinks, guard: guard, badgeHtml: badgeHtml };
 })();

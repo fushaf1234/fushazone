@@ -46,6 +46,15 @@
     return false;
   }
   function keyOf(l, ex, i){ return l + '.' + ex.id + '.' + i; }
+  // علامات المعلمة اليدوية تتقدّم على التصحيح الآلي
+  function marks(){ return S.viewing ? ((S.viewing.review = S.viewing.review || {}).marks = (S.viewing.review.marks || {})) : ((S.review && S.review.marks) || {}); }
+  function eff(ex, it, k, v, mk){ if(mk[k] !== undefined) return mk[k] === 1; if(isAuto(ex, it)) return right(ex, it, v); return null; }
+  function grade(u, answers, mk){
+    var U = D[u], g = 0, m = 0, pend = 0; mk = mk || {};
+    Object.keys(U.lessons).forEach(function(l){ U.lessons[l].forEach(function(ex){ if(ex.type === 'oral') return;
+      ex.items.forEach(function(it, i){ var k = keyOf(l, ex, i), r = eff(ex, it, k, answers[k], mk); m++; if(r === true) g++; else if(r === null) pend++; }); }); });
+    return { got:g, max:m, pend:pend };
+  }
   function unitScore(u){
     var U = D[u], got = 0, max = 0, done = 0, total = 0, a = getAns(u);
     if(!U) return null;
@@ -64,7 +73,7 @@
 
   /* ---------- الرسم ---------- */
   function exHtml(u, l, ex){
-    var a = getAns(u), ro = !!S.viewing, chk = S.checked[u + '.' + l + '.' + ex.id] || ro;
+    var a = getAns(u), ro = !!S.viewing, chk = S.checked[u + '.' + l + '.' + ex.id] || ro || !!S.review;
     var h = '<article class="ex" data-ex="' + ex.id + '" data-l="' + l + '"><header class="ex-h"><h3>' + esc(ex.t) + '</h3>' +
       (ex.type !== 'oral' && ex.type !== 'open' ? '<span class="ex-score" data-score></span>' : '') + '</header>';
     if(ex.type === 'tag') h += '<div class="legend">' + ex.roles.map(function(r, ri){ return '<span><i style="background:' + ROLE_C[ri] + '"></i>' + esc(r) + '</span>'; }).join('') + '</div>';
@@ -72,8 +81,8 @@
     h += '<div class="ex-b">';
     ex.items.forEach(function(it, i){
       var k = keyOf(l, ex, i), v = a[k], n = '<span class="n">' + ar(i + 1) + '</span>';
-      var auto = isAuto(ex, it), cls = '';
-      if(chk && auto && ex.type !== 'oral'){ cls = right(ex, it, v) ? ' ok' : ' no'; }
+      var auto = isAuto(ex, it), cls = '', mk = marks();
+      if(ex.type !== 'oral'){ var r = (chk || mk[k] !== undefined) ? eff(ex, it, k, v, mk) : null; if(!chk && mk[k] === undefined) r = null; if(r !== null) cls = r ? ' ok' : ' no'; }
       h += '<div class="it' + cls + '" data-k="' + k + '">';
       if(ex.type === 'tf'){
         h += n + '<p class="q">' + esc(it[0]) + '</p><div class="tf"><button type="button" data-v="1" class="' + (v === 1 ? 'on' : '') + '">✓</button><button type="button" data-v="0" class="' + (v === 0 ? 'on' : '') + '">✗</button></div>';
@@ -94,6 +103,7 @@
         h += n + '<p class="q">' + esc(it) + '</p>';
       }
       if(S.staff && ex.type !== 'oral') h += '<div class="key">✔ ' + esc(keyText(ex, it)) + '</div>';
+      if(S.viewing && ex.type !== 'oral'){ var mv = marks()[k]; h += '<div class="mk"><span>تصحيحك:</span><button type="button" data-mk="1" class="' + (mv === 1 ? 'on' : '') + '">✓ صح</button><button type="button" data-mk="0" class="' + (mv === 0 ? 'on' : '') + '">✗ خطأ</button>' + (mv !== undefined ? '<button type="button" data-mk="x">↺ آلي</button>' : '') + '</div>'; }
       h += '</div>';
     });
     h += '</div>';
@@ -117,8 +127,8 @@
       var sp = exEl.querySelector('[data-score]'); if(!sp) return;
       var l = exEl.dataset.l, ex = find(u, l, exEl.dataset.ex);
       var shown = S.checked[u + '.' + l + '.' + ex.id] || S.viewing; if(!shown){ sp.textContent = ''; return; }
-      var a = getAns(u), g = 0, m = 0;
-      ex.items.forEach(function(it, i){ if(isAuto(ex, it)){ m++; if(right(ex, it, a[keyOf(l, ex, i)])) g++; } });
+      var a = getAns(u), g = 0, m = 0, mk = marks();
+      ex.items.forEach(function(it, i){ var k = keyOf(l, ex, i), r = eff(ex, it, k, a[k], mk); if(r !== null || S.viewing){ m++; if(r === true) g++; } });
       sp.textContent = m ? ar(g) + ' / ' + ar(m) : '👩‍🏫';
       sp.className = 'ex-score' + (m && g === m ? ' full' : '');
     });
@@ -145,13 +155,14 @@
     return '<div class="subbar"><div class="prog"><div style="width:' + Math.round(sc.done / Math.max(1, sc.total) * 100) + '%"></div></div>' +
       '<span>أنجزت ' + ar(sc.done) + ' من ' + ar(sc.total) + ' سؤالًا في الوحدة</span>' +
       '<button type="button" class="btn-sub" data-submit="' + u + '">📤 تسليم واجب الوحدة للمعلمة</button><span class="subnote" data-subnote></span>' +
-      (S.review ? '<div class="review-in">👩‍🏫 ملاحظة المعلمة: ' + esc(S.review.note || '') + (S.review.grade ? ' — الدرجة: ' + esc(S.review.grade) : '') + '</div>' : '') + '</div>';
+      (S.review ? '<div class="review-in">👩‍🏫 تصحيح المعلمة — الدرجة: ' + esc(S.review.grade || (ar(S.review.score || 0) + ' / ' + ar(S.review.max || 0))) + (S.review.note ? '<br>📝 ' + esc(S.review.note) : '') + '</div>' : '') + '</div>';
   }
   function reviewBox(u){
-    var r = S.viewing.review || {};
-    return '<div class="subbar staff"><div>📊 التصحيح الآلي: ' + ar(S.viewing.auto || 0) + ' / ' + ar(S.viewing.autoMax || 0) + '</div>' +
+    var r = S.viewing.review || {}, gr = grade(u, S.viewing.answers || {}, marks());
+    return '<div class="subbar staff"><div data-total>📊 الدرجة الحالية: ' + ar(gr.got) + ' / ' + ar(gr.max) + (gr.pend ? ' — ⏳ بانتظار تصحيحك: ' + ar(gr.pend) + ' سؤال' : ' — ✅ اكتمل التصحيح') + '</div>' +
+      '<div style="font-size:13px;opacity:.85">التصحيح الآلي يضع ✓/✗ تلقائيًا، ويمكنك تغيير أي سؤال بزرّي «✓ صح / ✗ خطأ»، والأسئلة المفتوحة تصحّحينها بنفسك.</div>' +
       '<label>ملاحظة للطالب<textarea data-rnote rows="3">' + esc(r.note || '') + '</textarea></label>' +
-      '<label>الدرجة النهائية<input type="text" data-rgrade value="' + esc(r.grade || '') + '" placeholder="مثل ١٨ / ٢٠"></label>' +
+      '<label>الدرجة النهائية (اتركيها فارغة لتُحسب تلقائيًا)<input type="text" data-rgrade value="' + esc(r.grade || '') + '" placeholder="' + ar(gr.got) + ' / ' + ar(gr.max) + '"></label>' +
       '<button type="button" class="btn-sub" data-rsave="' + u + '">💾 حفظ المراجعة</button><span class="subnote" data-subnote></span></div>';
   }
 
@@ -165,6 +176,14 @@
       var t = e.target.closest('button'); if(!t) return;
       var it = t.closest('.it'), k = it && it.dataset.k;
       if(t.hasAttribute('data-unview')){ S.viewing = null; rerender(); return; }
+      if(S.viewing && t.dataset.mk !== undefined && k){
+        var mk = marks(); if(t.dataset.mk === 'x') delete mk[k]; else mk[k] = +t.dataset.mk;
+        var ex0 = find(u, t.closest('.ex').dataset.l, t.closest('.ex').dataset.ex), i0 = [].indexOf.call(it.parentNode.children, it);
+        var tmp = document.createElement('div'); tmp.innerHTML = exHtml(u, t.closest('.ex').dataset.l, ex0);
+        var fresh = tmp.querySelectorAll('.it')[i0]; fresh.classList.add('in'); it.replaceWith(fresh);
+        paintScore(root, u); var tot = root.querySelector('[data-total]'); if(tot){ var gr = grade(u, S.viewing.answers || {}, mk); tot.textContent = '📊 الدرجة الحالية: ' + ar(gr.got) + ' / ' + ar(gr.max) + (gr.pend ? ' — ⏳ بانتظار تصحيحك: ' + ar(gr.pend) + ' سؤال' : ' — ✅ اكتمل التصحيح'); }
+        return;
+      }
       if(S.viewing && !t.dataset.rsave) return;
       if(k && t.dataset.v !== undefined){ setAns(u, k, +t.dataset.v); t.parentNode.querySelectorAll('button').forEach(function(b){ b.classList.toggle('on', b === t); }); it.classList.remove('ok', 'no'); return; }
       if(k && t.dataset.w !== undefined){
@@ -218,7 +237,9 @@
   }
   function saveReview(u, root){
     var v = S.viewing; if(!v || !S.db) return;
-    var r = { note:root.querySelector('[data-rnote]').value, grade:root.querySelector('[data-rgrade]').value, by:S.user.uid, at:firebase.firestore.FieldValue.serverTimestamp() };
+    var mk = marks(), gr = grade(u, v.answers || {}, mk);
+    var r = { note:root.querySelector('[data-rnote]').value, grade:root.querySelector('[data-rgrade]').value, marks:mk, score:gr.got, max:gr.max, pending:gr.pend,
+      uid:v.uid, name:v.name || '', email:v.email || '', unit:u, book:BOOK, by:S.user.uid, at:firebase.firestore.FieldValue.serverTimestamp() };
     S.db.collection('abyyHomeworkReview').doc(v.uid + '_u' + u).set(r).then(function(){ v.review = r; note(root, '✅ حُفظت المراجعة، وسيراها الطالب.'); }, function(err){ note(root, '⚠️ ' + (err && err.code || ''), true); });
   }
 
@@ -230,6 +251,11 @@
       arr.sort(function(a, b){ return ((b.updatedAt && b.updatedAt.seconds) || 0) - ((a.updatedAt && a.updatedAt.seconds) || 0); });
       return arr;
     });
+  }
+  function listResults(){
+    if(!S.db) return Promise.resolve({ subs:[], revs:{} });
+    return Promise.all([listSubmissions(), S.db.collection('abyyHomeworkReview').get().then(function(q){ var m = {}; q.forEach(function(d){ m[d.id] = d.data(); }); return m; })])
+      .then(function(r){ return { subs:r[0], revs:r[1] }; });
   }
   function openSubmission(sub){
     S.viewing = sub;
@@ -255,6 +281,6 @@
   }
 
   window.ABHW = { has:function(u, l){ return !!(D[u] && (l === undefined || D[u].lessons[l])); }, pages:function(u, l){ return D[u] && D[u].pages ? D[u].pages[l] : null; },
-    lessonHtml:lessonHtml, bind:bind, unitScore:unitScore, init:init, loadMine:loadMine, listSubmissions:listSubmissions, openSubmission:openSubmission,
+    lessonHtml:lessonHtml, bind:bind, unitScore:unitScore, init:init, loadMine:loadMine, listSubmissions:listSubmissions, listResults:listResults, openSubmission:openSubmission, grade:grade,
     state:S, esc:esc, ar:ar };
 })();

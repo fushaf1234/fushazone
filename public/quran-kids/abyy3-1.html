@@ -164,6 +164,11 @@
   .subs table{ width:100%; border-collapse:collapse; font-weight:700; font-size:14px; }
   .subs th, .subs td{ padding:10px; border-bottom:1px solid var(--line); text-align:start; }
   .subs button{ border:none; background:var(--navy); color:#fff; border-radius:999px; padding:6px 12px; font-weight:800; cursor:pointer; font-family:inherit; }
+  .mk{ display:flex; gap:6px; align-items:center; width:100%; padding-inline-start:40px; font-size:13px; font-weight:800; color:#C7D2FE; }
+  .mk button{ border:1.5px solid rgba(255,255,255,.25); background:rgba(255,255,255,.06); color:#fff; border-radius:10px; padding:4px 10px; font-weight:900; cursor:pointer; font-family:inherit; }
+  .mk button[data-mk="1"].on{ background:#16A34A; border-color:#16A34A; } .mk button[data-mk="0"].on{ background:#DC2626; border-color:#DC2626; }
+  .res{ overflow-x:auto; } .res td.c{ text-align:center; cursor:pointer; white-space:nowrap; } .res td.c:hover{ background:var(--sky); }
+  .res .done{ color:#15803D; font-weight:900; } .res .wait{ color:#B45309; }
   .tab .dot{ display:inline-block; width:7px; height:7px; border-radius:50%; background:#E9B949; margin-inline-start:6px; vertical-align:middle; }
   .hidden{ display:none !important; }
   .empty{ text-align:center; color:var(--soft); font-weight:700; padding:30px; background:#fff; border-radius:var(--r); border:1px dashed var(--line); }
@@ -233,7 +238,7 @@
     home:['الرئيسية','Home'], pages:['صفحة','page'],
     place:['🎯 اختبار تحديد المستوى','🎯 Placement test'], placeS:['قبل البدء بالكتاب','Before starting'],
     hw:['📒 الواجبات','📒 Homework'], hwS:['قريبًا','Coming soon'], hwS2:['حلّ التمارين وسلّمها','Solve & submit'],
-    subs:['إجابات الطلاب','Student answers'], subsS:['للإدارة والمعلمة','Admins & teachers'],
+    subs:['إجابات الطلاب','Student answers'], results:['نتائج الطلاب','Student results'], subsS:['للإدارة والمعلمة','Admins & teachers'],
     vidS:['القسم','Part'], openYt:['فتح على يوتيوب ↗','Open on YouTube ↗'],
     vidNote:['التسجيلات من قائمة «العربية بين يديك الكتاب 3 – استماع» على يوتيوب. استمع أولًا، ثم أجب عن أسئلة الصفحة.','Recordings from the YouTube playlist “Arabic Between Your Hands Book 3 – Listening”. Listen first, then answer the questions on the page.'],
     vidGuess:['إن لم يكن هذا الفيديو للقسم الصحيح، اختره من القائمة داخل المشغّل.','If this is not the right part, pick it from the list inside the player.'],
@@ -307,6 +312,7 @@
     h += '<div class="section-h">' + tr('more') + '</div><div class="row-tiles">';
     h += '<a class="chip-tile" style="text-decoration:none" href="abyy3-placement.html"><span>🎯</span>' + tr('place').replace('🎯 ', '') + '<small>' + tr('placeS') + '</small></a>';
     h += '<button class="chip-tile" type="button" data-hw="1"><span>📒</span>' + tr('hw').replace('📒 ', '') + '<small>' + tr('hwS2') + '</small></button>';
+    if(staff) h += '<button class="chip-tile staff" type="button" data-results="1"><span>📊</span>' + tr('results') + '<small>' + tr('subsS') + '</small></button>';
     if(staff) h += '<button class="chip-tile staff" type="button" data-subs="1"><span>📥</span>' + tr('subs') + '<small>' + tr('subsS') + '</small></button>';
     Object.keys(EXTRA).forEach(function(k){
       var x = EXTRA[k]; if(x.staff && !staff) return;
@@ -352,6 +358,34 @@
     app.innerHTML = h + '</div>';
   }
   var subsCache = null;
+  function renderResults(){
+    if(!staff){ app.innerHTML = crumbs(tr('results')) + '<div class="empty">🔐 ' + tr('staffOnly') + '</div>'; return; }
+    app.innerHTML = crumbs(tr('results')) + '<div class="empty">⏳</div>';
+    ABHW.listResults().then(function(r){
+      subsCache = r.subs;
+      var people = {}, order = [];
+      r.subs.forEach(function(x, i){ if(!people[x.uid]){ people[x.uid] = { name:x.name, email:x.email, u:{} }; order.push(x.uid); } people[x.uid].u[x.unit] = { i:i, sub:x, rev:r.revs[x.uid + '_u' + x.unit] }; });
+      if(!order.length){ app.innerHTML = crumbs(tr('results')) + '<div class="empty">📭 لا توجد نتائج بعد.</div>'; return; }
+      var csv = [['الطالب','البريد'].concat(UNITS.map(function(u){ return 'الوحدة ' + u.n; }))];
+      var rows = order.map(function(uid){
+        var p = people[uid], line = [p.name || '', p.email || ''];
+        var tds = UNITS.map(function(u){
+          var c = p.u[u.n]; if(!c){ line.push(''); return '<td class="c">—</td>'; }
+          var rv = c.rev, txt, cls;
+          if(rv){ txt = rv.grade || (rv.score + ' / ' + rv.max); cls = rv.pending ? 'wait' : 'done'; }
+          else { txt = (c.sub.auto || 0) + ' / ' + (c.sub.autoMax || 0) + ' (آلي)'; cls = 'wait'; }
+          line.push(txt);
+          return '<td class="c ' + cls + '" data-open="' + c.i + '">' + ABHW.esc(rv ? (rv.pending ? '⏳ ' : '✅ ') + txt : '⏳ ' + txt) + '</td>';
+        }).join('');
+        csv.push(line);
+        return '<tr><td>' + ABHW.esc(p.name || '—') + '<br><small style="color:#6B7280">' + ABHW.esc(p.email || '') + '</small></td>' + tds + '</tr>';
+      }).join('');
+      var blob = '\ufeff' + csv.map(function(l){ return l.map(function(x){ return '"' + String(x).replace(/"/g, '""') + '"'; }).join(','); }).join('\n');
+      app.innerHTML = crumbs(tr('results')) + '<div class="note">✅ = صحّحته المعلمة · ⏳ = تصحيح آلي أو بانتظار تصحيحك. اضغطي أي خانة لفتح إجابات الطالب وتصحيحها.</div>' +
+        '<div class="subs res"><table><thead><tr><th>الطالب</th>' + UNITS.map(function(u){ return '<th>' + tr('unit') + ' ' + toAr(u.n) + '</th>'; }).join('') + '</tr></thead><tbody>' + rows + '</tbody></table></div>' +
+        '<p style="text-align:end"><a class="chip-tile" style="display:inline-block;text-decoration:none" download="نتائج-العربية-بين-يديك-٣.csv" href="data:text/csv;charset=utf-8,' + encodeURIComponent(blob) + '">⬇️ تنزيل النتائج (Excel)</a></p>';
+    }, function(err){ app.innerHTML = crumbs(tr('results')) + '<div class="empty">⚠️ ' + ABHW.esc(err && err.code || '') + '</div>'; });
+  }
   function renderSubs(){
     if(!staff){ app.innerHTML = crumbs(tr('subs')) + '<div class="empty">🔐 ' + tr('staffOnly') + '</div>'; return; }
     app.innerHTML = crumbs(tr('subs')) + '<div class="empty">⏳</div>';
@@ -364,17 +398,18 @@
     }, function(err){ app.innerHTML = crumbs(tr('subs')) + '<div class="empty">⚠️ ' + ABHW.esc(err && err.code || '') + '</div>'; });
   }
   function render(){
-    if(view.s === 'unit') renderUnit(); else if(view.s === 'extra') renderExtra(); else if(view.s === 'hw') renderHw(); else if(view.s === 'subs') renderSubs(); else renderHome();
+    if(view.s === 'unit') renderUnit(); else if(view.s === 'extra') renderExtra(); else if(view.s === 'hw') renderHw(); else if(view.s === 'subs') renderSubs(); else if(view.s === 'results') renderResults(); else renderHome();
     document.querySelectorAll('[data-t]').forEach(function(el){ el.textContent = tr(el.getAttribute('data-t')); });
   }
   app.addEventListener('click', function(e){
-    var b = e.target.closest('button'); if(!b) return;
+    var b = e.target.closest('button') || e.target.closest('td[data-open]'); if(!b) return;
     if(b.closest('.stage')) return;
     if(b.dataset.go){ ABHW.state.viewing = null; go({ s:'home' }); }
     else if(b.dataset.unit){ var un = +b.dataset.unit; ABHW.loadMine(un).then(function(){ go({ s:'unit', u:un, l:0 }); }); }
     else if(b.dataset.l !== undefined && view.s === 'unit'){ view.l = +b.dataset.l; render(); var t = document.querySelector('.tabs'); if(t) window.scrollTo({ top: t.offsetTop - 70, behavior:'smooth' }); }
     else if(b.dataset.extra) go({ s:'extra', k:b.dataset.extra });
     else if(b.dataset.hw) go({ s:'hw' });
+    else if(b.dataset.results){ ABHW.state.viewing = null; go({ s:'results' }); }
     else if(b.dataset.subs){ ABHW.state.viewing = null; go({ s:'subs' }); }
     else if(b.dataset.hwu){ var n = +b.dataset.hwu; ABHW.loadMine(n).then(function(){ go({ s:'unit', u:n, l:1 }); }); }
     else if(b.dataset.open !== undefined && subsCache){ var sub = subsCache[+b.dataset.open]; ABHW.openSubmission(sub).then(function(){ go({ s:'unit', u:sub.unit, l:1 }); }); }

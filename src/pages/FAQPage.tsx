@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import { FAQ_LIST } from '../data/academyData';
+import { useAcademySettings } from '../hooks/useAcademySettings';
+import { WhatsAppIcon, whatsappLabel } from '../components/common/WhatsAppIcon';
 import { HelpCircle, ChevronDown, Search, MessageSquare, Phone } from 'lucide-react';
 
 interface FAQPageProps {
@@ -9,6 +11,7 @@ interface FAQPageProps {
 
 export const FAQPage: React.FC<FAQPageProps> = ({ navigate }) => {
   const { t, language } = useLanguage();
+  const contacts = useAcademySettings();
   const [searchTerm, setSearchTerm] = useState('');
   const [openId, setOpenId] = useState<string | null>('faq-1');
   const [activeCategory, setActiveCategory] = useState<string>('all');
@@ -133,15 +136,17 @@ export const FAQPage: React.FC<FAQPageProps> = ({ navigate }) => {
             >
               {t.nav.contact}
             </button>
+            {contacts.whatsapp && (
             <a
-              href="https://wa.me/84326853884"
+              href={contacts.whatsapp}
               target="_blank"
               rel="noopener noreferrer"
               className="px-6 py-2.5 rounded-xl font-semibold text-xs border border-white/20 hover:bg-white/10 flex items-center gap-1.5"
             >
-              <Phone className="w-3.5 h-3.5 text-[#25D366]" />
-              <span>WhatsApp</span>
+              <WhatsAppIcon className="w-3.5 h-3.5 text-[#25D366]" />
+              <span>{whatsappLabel(language === 'ar')}</span>
             </a>
+            )}
           </div>
         </div>
       </div>

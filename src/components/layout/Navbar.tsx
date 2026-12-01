@@ -4,7 +4,8 @@ import { useLanguage } from '../../context/LanguageContext';
 import { useAuth } from '../../context/AuthContext';
 import { Logo } from '../common/Logo';
 import { LanguageSwitcher } from '../common/LanguageSwitcher';
-import { useAcademySettings, whatsappDisplay } from '../../hooks/useAcademySettings';
+import { useAcademySettings } from '../../hooks/useAcademySettings';
+import { WhatsAppIcon, whatsappLabel } from '../common/WhatsAppIcon';
 import {
   Gift, 
   Menu, 
@@ -109,8 +110,8 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, navigate }) => {
               rel="noopener noreferrer"
               className="hover:text-[#25D366] transition-colors flex items-center gap-1"
             >
-              <Phone className="w-3 h-3 text-[#25D366]" />
-              <span>{whatsappDisplay(contacts.whatsapp)}</span>
+              <WhatsAppIcon className="w-3.5 h-3.5 text-[#25D366]" />
+              <span>{whatsappLabel(language === 'ar')}</span>
             </a>
             )}
           </div>

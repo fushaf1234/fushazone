@@ -2,7 +2,8 @@ import React from 'react';
 import { usePlacementLink } from '../../hooks/usePlacementLink';
 import { useLanguage } from '../../context/LanguageContext';
 import { Logo } from '../common/Logo';
-import { useAcademySettings, whatsappDisplay } from '../../hooks/useAcademySettings';
+import { useAcademySettings } from '../../hooks/useAcademySettings';
+import { WhatsAppIcon, whatsappLabel } from '../common/WhatsAppIcon';
 import { useSiteSection } from '../../hooks/useSiteContent';
 import { 
   Mail, 
@@ -227,10 +228,10 @@ export const Footer: React.FC<FooterProps> = ({ navigate }) => {
             </h4>
             <ul className="space-y-3 text-xs text-gray-400">
               {contacts.whatsapp && (
-              <li className="flex items-start gap-2">
-                <span className="text-[#C9A04F] font-semibold">WhatsApp:</span>
-                <a href={contacts.whatsapp} target="_blank" rel="noopener noreferrer" className="hover:text-white underline">
-                  {whatsappDisplay(contacts.whatsapp)}
+              <li>
+                <a href={contacts.whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-3 py-2 rounded-full bg-[#25D366] text-white font-bold hover:bg-[#1EBE5A] transition-colors">
+                  <WhatsAppIcon className="w-4 h-4" />
+                  {whatsappLabel(language === 'ar')}
                 </a>
               </li>
               )}

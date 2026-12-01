@@ -12,7 +12,32 @@
   function esc(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]; }); }
   function ar(n){ return String(n).replace(/[0-9]/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[d]; }); }
   function words(s){ return bare(s).split(' ').filter(Boolean).length; }
-  var ROLE_C = ['#E9B949', '#F05252', '#4F9CF9'];
+  var ROLE_C = ['#E9B949', '#F05252', '#4F9CF9', '#34D399'];
+
+  /* ---------- آيات القرآن: تُجلب من alquran.cloud ولا تُكتب باليد ----------
+     الصيغة: { q:'3:31' } الآية كاملة · { q:'2:7', s:7, n:3 } من الكلمة ٧ ثلاث كلمات · { q:'65:1', a:'لعل الله', n:6 } من أول موضع يطابق a */
+  var QC = {};
+  function isQ(x){ return !!(x && typeof x === 'object' && !Array.isArray(x) && x.q); }
+  function qKey(x){ return x.q + '|' + (x.s || '') + '|' + (x.a || '') + '|' + (x.n || ''); }
+  function sk(w){ return loose(String(w).replace(/[\u0653-\u065F\u06D6-\u06ED]/g, '')); }
+  function qAyah(ref){
+    if(QC[ref]) return QC[ref];
+    var ls = 'fz_q_' + ref, t = null; try { t = localStorage.getItem(ls); } catch(e){}
+    QC[ref] = t ? Promise.resolve(t) : fetch('https://api.alquran.cloud/v1/ayah/' + ref + '/quran-uthmani').then(function(r){ return r.json(); }).then(function(j){
+      var x = j && j.data && j.data.text; if(!x) throw new Error('q'); try { localStorage.setItem(ls, x); } catch(e){} return x; });
+    QC[ref].catch(function(){ delete QC[ref]; });
+    return QC[ref];
+  }
+  function qWords(x){
+    return qAyah(x.q).then(function(t){
+      var w = t.split(/\s+/).filter(function(v){ return /[\u0621-\u063A\u0641-\u064A\u0671]/.test(v); }), st = 0;
+      if(x.s) st = x.s - 1;
+      else if(x.a){ var an = x.a.split(' ').map(sk); for(var i = 0; i + an.length <= w.length; i++){ if(an.every(function(v, j){ return sk(w[i + j]) === v; })){ st = i; break; } } }
+      return w.slice(st, x.n ? st + x.n : w.length);
+    });
+  }
+  function qSpan(x){ return '<span class="qv" data-qk="' + esc(qKey(x)) + '">﴿ … ﴾</span>'; }
+  function txt(x){ return isQ(x) ? qSpan(x) : esc(x); }
 
   /* ---------- التخزين ---------- */
   var cache = {};
@@ -85,24 +110,24 @@
       if(ex.type !== 'oral'){ var r = (chk || mk[k] !== undefined) ? eff(ex, it, k, v, mk) : null; if(!chk && mk[k] === undefined) r = null; if(r !== null) cls = r ? ' ok' : ' no'; }
       h += '<div class="it' + cls + '" data-k="' + k + '">';
       if(ex.type === 'tf'){
-        h += n + '<p class="q">' + esc(it[0]) + '</p><div class="tf"><button type="button" data-v="1" class="' + (v === 1 ? 'on' : '') + '">✓</button><button type="button" data-v="0" class="' + (v === 0 ? 'on' : '') + '">✗</button></div>';
+        h += n + '<p class="q">' + txt(it[0]) + '</p><div class="tf"><button type="button" data-v="1" class="' + (v === 1 ? 'on' : '') + '">✓</button><button type="button" data-v="0" class="' + (v === 0 ? 'on' : '') + '">✗</button></div>';
         if(ex.fix){ h += '<input class="fix" type="text" data-fix="' + k + '.fix" placeholder="✏️ التصحيح (إن كانت خطأ)" value="' + esc(a[k + '.fix'] || '') + '"' + (ro ? ' readonly' : '') + '>'; }
       } else if(ex.type === 'mcq'){
-        h += n + '<p class="q">' + esc(it[0]) + '</p><div class="ch">' + it[1].map(function(o, oi){ return '<button type="button" data-v="' + oi + '" class="' + (v === oi ? 'on' : '') + '"><b>' + 'أبج'[oi] + '</b>' + esc(o) + '</button>'; }).join('') + '</div>';
+        h += n + '<p class="q">' + txt(it[0]) + '</p><div class="ch">' + it[1].map(function(o, oi){ return '<button type="button" data-v="' + oi + '" class="' + (v === oi ? 'on' : '') + '"><b>' + 'أبج'[oi] + '</b>' + esc(o) + '</button>'; }).join('') + '</div>';
       } else if(ex.type === 'sel'){
-        h += n + '<p class="q">' + esc(it[0]) + '</p><select data-sel' + (ro ? ' disabled' : '') + '><option value="">— اختر —</option>' + ex.opts.map(function(o){ return '<option' + (v === o ? ' selected' : '') + '>' + esc(o) + '</option>'; }).join('') + '</select>';
+        h += n + '<p class="q">' + txt(it[0]) + '</p><select data-sel' + (ro ? ' disabled' : '') + '><option value="">— اختر —</option>' + ex.opts.map(function(o){ return '<option' + (v === o ? ' selected' : '') + '>' + esc(o) + '</option>'; }).join('') + '</select>';
       } else if(ex.type === 'text'){
-        h += n + '<p class="q">' + esc(it[0]) + '</p><input type="text" data-txt value="' + esc(v || '') + '" placeholder="اكتب إجابتك"' + (ro ? ' readonly' : '') + ' autocomplete="off">';
+        h += n + '<p class="q">' + txt(it[0]) + '</p><input type="text" data-txt value="' + esc(v || '') + '" placeholder="اكتب إجابتك"' + (ro ? ' readonly' : '') + ' autocomplete="off">';
         if(!auto) h += '<span class="pend" title="تراجعها المعلمة">👩‍🏫</span>';
       } else if(ex.type === 'tag'){
         var got = v || {};
-        h += n + '<div class="toks">' + it[0].map(function(w, wi){ var r = got[wi]; return '<button type="button" class="tok" data-w="' + wi + '"' + (r !== undefined ? ' style="--rc:' + ROLE_C[r] + '" data-r="' + esc(ex.roles[r]) + '"' : '') + '>' + esc(w) + '</button>'; }).join('') + '</div>';
+        h += n + (isQ(it[0]) ? '<div class="toks qv" data-qk="' + esc(qKey(it[0])) + '" data-qtok="1">﴿ … ﴾</div>' : '<div class="toks">' + toks(ex, it[0], got) + '</div>');
       } else if(ex.type === 'open'){
         h += '<textarea data-txt rows="9" placeholder="اكتب هنا…"' + (ro ? ' readonly' : '') + '>' + esc(v || '') + '</textarea><div class="wc"><span data-wc>' + ar(words(v)) + '</span> / ' + ar(ex.min) + ' كلمة على الأقل</div>';
       } else if(ex.type === 'oral'){
         h += n + '<p class="q">' + esc(it) + '</p>';
       }
-      if(S.staff && ex.type !== 'oral') h += '<div class="key">✔ ' + esc(keyText(ex, it)) + '</div>';
+      if(S.staff && ex.type !== 'oral') h += '<div class="key"' + (ex.type === 'tag' && isQ(it[0]) ? ' data-qkey="' + esc(qKey(it[0])) + '"' : '') + '>✔ ' + esc(keyText(ex, it)) + '</div>';
       if(S.viewing && ex.type !== 'oral'){ var mv = marks()[k]; h += '<div class="mk"><span>تصحيحك:</span><button type="button" data-mk="1" class="' + (mv === 1 ? 'on' : '') + '">✓ صح</button><button type="button" data-mk="0" class="' + (mv === 0 ? 'on' : '') + '">✗ خطأ</button>' + (mv !== undefined ? '<button type="button" data-mk="x">↺ آلي</button>' : '') + '</div>'; }
       h += '</div>';
     });
@@ -111,13 +136,27 @@
     else if(!ro && !S.staff) h += '<div class="ex-f"><button type="button" class="btn-check" data-check="1">✨ تحقّق من إجاباتي</button></div>';
     return h + '</article>';
   }
+  function toks(ex, words, got){ return words.map(function(w, wi){ var r = got[wi]; return '<button type="button" class="tok" data-w="' + wi + '"' + (r !== undefined ? ' style="--rc:' + ROLE_C[r] + '" data-r="' + esc(ex.roles[r]) + '"' : '') + '>' + esc(w) + '</button>'; }).join(''); }
+  function tagKey(ex, it, words){ return Object.keys(it[1]).map(function(w){ return ex.roles[it[1][w]] + ': ' + (words ? words[w] : '﴿…﴾'); }).join(' · '); }
+  // يملأ الآيات بعد الرسم
+  function fillQ(root, u){
+    var a = getAns(u);
+    root.querySelectorAll('[data-qk]').forEach(function(el){
+      if(el.__q) return; el.__q = true;
+      var itEl = el.closest('.it'), exEl = el.closest('.ex'), ex = find(u, exEl.dataset.l, exEl.dataset.ex), i = [].indexOf.call(itEl.parentNode.children, itEl), it = ex.items[i];
+      qWords(it[0]).then(function(w){
+        if(el.dataset.qtok){ el.innerHTML = toks(ex, w, a[itEl.dataset.k] || {}); el.classList.remove('qv'); var kd = itEl.querySelector('[data-qkey]'); if(kd) kd.textContent = '✔ ' + tagKey(ex, it, w); }
+        else el.textContent = '﴿' + w.join(' ') + '﴾';
+      }, function(){ el.__q = false; el.textContent = '⚠️ تعذّر تحميل الآية، حدّث الصفحة'; });
+    });
+  }
   function keyText(ex, it){
     switch(ex.type){
       case 'tf': return (it[1] ? '✓ صحيحة' : '✗ خطأ') + (it[2] ? ' — ' + it[2] : '');
       case 'mcq': return it[1][it[2]];
       case 'sel': return it[1];
       case 'text': return it[2] || (it[1] ? it[1][0] : 'تراجعها المعلمة');
-      case 'tag': return Object.keys(it[1]).map(function(w){ return ex.roles[it[1][w]] + ': ' + it[0][w]; }).join(' · ');
+      case 'tag': return tagKey(ex, it, isQ(it[0]) ? null : it[0]);
       case 'open': return 'إجابة حرة تراجعها المعلمة (' + ex.min + ' كلمة على الأقل)';
     }
     return '';
@@ -170,7 +209,7 @@
   function bind(root, u, rerender){
     var io = 'IntersectionObserver' in window ? new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold:.08 }) : null;
     root.querySelectorAll('.ex, .it').forEach(function(el){ if(io) io.observe(el); else el.classList.add('in'); });
-    paintScore(root, u);
+    paintScore(root, u); fillQ(root, u);
     if(root.__bound) return; root.__bound = true;
     root.addEventListener('click', function(e){
       var t = e.target.closest('button'); if(!t) return;
@@ -180,7 +219,7 @@
         var mk = marks(); if(t.dataset.mk === 'x') delete mk[k]; else mk[k] = +t.dataset.mk;
         var ex0 = find(u, t.closest('.ex').dataset.l, t.closest('.ex').dataset.ex), i0 = [].indexOf.call(it.parentNode.children, it);
         var tmp = document.createElement('div'); tmp.innerHTML = exHtml(u, t.closest('.ex').dataset.l, ex0);
-        var fresh = tmp.querySelectorAll('.it')[i0]; fresh.classList.add('in'); it.replaceWith(fresh);
+        var fresh = tmp.querySelectorAll('.it')[i0]; fresh.classList.add('in'); it.replaceWith(fresh); fillQ(root, u);
         paintScore(root, u); var tot = root.querySelector('[data-total]'); if(tot){ var gr = grade(u, S.viewing.answers || {}, mk); tot.textContent = '📊 الدرجة الحالية: ' + ar(gr.got) + ' / ' + ar(gr.max) + (gr.pend ? ' — ⏳ بانتظار تصحيحك: ' + ar(gr.pend) + ' سؤال' : ' — ✅ اكتمل التصحيح'); }
         return;
       }

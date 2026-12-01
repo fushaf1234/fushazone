@@ -134,6 +134,7 @@
   .ch button:hover{ transform:translateY(-2px); } .ch button.on{ background:linear-gradient(135deg,#E9B949,#B7862A); color:#1a1206; border-color:transparent; }
   .toks{ display:flex; flex-wrap:wrap; gap:8px; flex:1; }
   .tok{ position:relative; border:1.5px solid rgba(255,255,255,.22); background:rgba(255,255,255,.06); color:#fff; border-radius:12px; padding:8px 12px; font-size:19px; font-weight:800; cursor:pointer; font-family:inherit; transition:transform .15s, background .2s; }
+  .qv{ display:inline-block; line-height:2; }
   .tok:hover{ transform:translateY(-2px); }
   .tok[data-r]{ background:var(--rc); border-color:var(--rc); color:#0b1020; box-shadow:0 0 16px var(--rc); }
   .tok[data-r]:after{ content:attr(data-r); position:absolute; top:-11px; inset-inline-start:6px; font-size:11px; background:#0b1020; color:var(--rc); border:1px solid var(--rc); border-radius:999px; padding:0 7px; }
@@ -187,8 +188,8 @@
 
 <div class="zoom" id="zoom"><button class="x" id="zoomX" type="button">✕</button><div class="zn"><button id="zPrev" type="button">→</button><button id="zNext" type="button">←</button></div><div id="zoomBody"></div></div>
 
-<script src="abyy3-data.js"></script>
-<script src="abyy3-engine.js"></script>
+<script src="abyy3-data.js?v=u2"></script>
+<script src="abyy3-engine.js?v=u2"></script>
 <script>
 (function(){
   "use strict";

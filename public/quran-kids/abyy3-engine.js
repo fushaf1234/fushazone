@@ -15,10 +15,10 @@
   var ROLE_C = ['#E9B949', '#F05252', '#4F9CF9', '#34D399'];
 
   /* ---------- آيات القرآن: تُجلب من alquran.cloud ولا تُكتب باليد ----------
-     الصيغة: { q:'3:31' } الآية كاملة · { q:'2:7', s:7, n:3 } من الكلمة ٧ ثلاث كلمات · { q:'65:1', a:'لعل الله', n:6 } من أول موضع يطابق a (و o: إزاحة بعده) */
+     الصيغة: { q:'3:31' } الآية كاملة · { q:'2:7', s:7, n:3 } من الكلمة ٧ ثلاث كلمات · { q:'65:1', a:'لعل الله', n:6 } من أول موضع يطابق a (و o: إزاحة بعده، و h: كلمة تُعرض بعد الآية) */
   var QC = {};
   function isQ(x){ return !!(x && typeof x === 'object' && !Array.isArray(x) && x.q); }
-  function qKey(x){ return x.q + '|' + (x.s || '') + '|' + (x.a || '') + '|' + (x.o || '') + '|' + (x.n || ''); }
+  function qKey(x){ return x.q + '|' + (x.s || '') + '|' + (x.a || '') + '|' + (x.o || '') + '|' + (x.n || '') + '|' + (x.h || ''); }
   function sk(w){ return loose(String(w).replace(/[\u0653-\u065F\u06D6-\u06ED]/g, '')); }
   function qAyah(ref){
     if(QC[ref]) return QC[ref];
@@ -146,7 +146,7 @@
       var itEl = el.closest('.it'), exEl = el.closest('.ex'), ex = find(u, exEl.dataset.l, exEl.dataset.ex), i = [].indexOf.call(itEl.parentNode.children, itEl), it = ex.items[i];
       qWords(it[0]).then(function(w){
         if(el.dataset.qtok){ el.innerHTML = toks(ex, w, a[itEl.dataset.k] || {}); el.classList.remove('qv'); var kd = itEl.querySelector('[data-qkey]'); if(kd) kd.textContent = '✔ ' + tagKey(ex, it, w); }
-        else el.textContent = '﴿' + w.join(' ') + '﴾';
+        else el.textContent = '﴿' + w.join(' ') + '﴾' + (it[0].h ? '  ← ' + it[0].h : '');
       }, function(){ el.__q = false; el.textContent = '⚠️ تعذّر تحميل الآية، حدّث الصفحة'; });
     });
   }

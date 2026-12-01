@@ -192,8 +192,8 @@
     if(S.staff) return '<div class="subbar staff">🔐 أنتِ في وضع الإدارة/المعلمة: الإجابات الصحيحة ظاهرة باللون الأخضر. لعرض إجابات طالب افتحي «📥 إجابات الطلاب» من الصفحة الرئيسية.</div>';
     var sc = unitScore(u);
     return '<div class="subbar"><div class="prog"><div style="width:' + Math.round(sc.done / Math.max(1, sc.total) * 100) + '%"></div></div>' +
-      '<span>أنجزت ' + ar(sc.done) + ' من ' + ar(sc.total) + ' سؤالًا في الوحدة</span>' +
-      '<button type="button" class="btn-sub" data-submit="' + u + '">📤 تسليم واجب الوحدة للمعلمة</button><span class="subnote" data-subnote></span>' +
+      '<span>أنجزت ' + ar(sc.done) + ' من ' + ar(sc.total) + ' سؤالًا في ' + (u > 8 ? 'الاختبار' : 'الوحدة') + '</span>' +
+      '<button type="button" class="btn-sub" data-submit="' + u + '">📤 ' + (u > 8 ? 'تسليم الاختبار للمعلمة' : 'تسليم واجب الوحدة للمعلمة') + '</button><span class="subnote" data-subnote></span>' +
       (S.review ? '<div class="review-in">👩‍🏫 تصحيح المعلمة — الدرجة: ' + esc(S.review.grade || (ar(S.review.score || 0) + ' / ' + ar(S.review.max || 0))) + (S.review.note ? '<br>📝 ' + esc(S.review.note) : '') + '</div>' : '') + '</div>';
   }
   function reviewBox(u){

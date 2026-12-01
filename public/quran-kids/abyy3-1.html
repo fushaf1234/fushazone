@@ -188,8 +188,8 @@
 
 <div class="zoom" id="zoom"><button class="x" id="zoomX" type="button">✕</button><div class="zn"><button id="zPrev" type="button">→</button><button id="zNext" type="button">←</button></div><div id="zoomBody"></div></div>
 
-<script src="abyy3-data.js?v=u8"></script>
-<script src="abyy3-engine.js?v=u7"></script>
+<script src="abyy3-data.js?v=t2"></script>
+<script src="abyy3-engine.js?v=t2"></script>
 <script>
 (function(){
   "use strict";
@@ -218,14 +218,19 @@
     ['📏','القواعد (ب)','Grammar (B)',15,3]
   ];
   var EXTRA = {
-    test1:{ t:['الاختبار الأول (الوحدات ١–٤)','Test 1 (Units 1–4)'], p:[105,110], i:'📝' },
-    test2:{ t:['الاختبار الثاني (الوحدات ٥–٨)','Test 2 (Units 5–8)'], p:[191,196], i:'📝' },
+    test1:{ t:['الاختبار الأول (الوحدات ١–٤)','Test 1 (Units 1–4)'], p:[105,110], i:'📝', hw:9 },
+    test2:{ t:['الاختبار الثاني (الوحدات ٥–٨)','Test 2 (Units 5–8)'], p:[191,196], i:'📝', hw:10 },
     vocabU:{ t:['مفردات كل وحدة','Vocabulary by Unit'], p:[198,200], i:'📚' },
     vocabB:{ t:['مفردات الكتاب مرتّبة هجائيًّا','Book Vocabulary A–Z'], p:[202,216], i:'🔠' },
     intro:{ t:['تعريف بالكتاب والفهرس','About the Book & Contents'], p:[5,17], i:'ℹ️' },
     scripts:{ t:['نصوص فهم المسموع (للمعلمة)','Listening Scripts (teacher)'], p:[218,229], i:'🔐', staff:true }
   };
 
+  // أعمدة الواجبات والنتائج: الوحدات ثم الاختباران
+  var COLS = UNITS.map(function(u){ return { n:u.n, t:['الوحدة ' + u.n + ': ' + u.t[0], 'Unit ' + u.n + ': ' + u.t[1]], h:['الوحدة ' + u.n, 'Unit ' + u.n] }; })
+    .concat([{ n:9, k:'test1', t:['الاختبار الأول (الوحدات ١–٤)','Test 1 (Units 1–4)'], h:['الاختبار الأول','Test 1'] }, { n:10, k:'test2', t:['الاختبار الثاني (الوحدات ٥–٨)','Test 2 (Units 5–8)'], h:['الاختبار الثاني','Test 2'] }]);
+  function colOf(n){ return COLS.filter(function(c){ return c.n === n; })[0]; }
+  function openHw(n, l){ ABHW.loadMine(n).then(function(){ var c = colOf(n); if(c && c.k) go({ s:'extra', k:c.k }); else go({ s:'unit', u:n, l:l }); }); }
   var en = false, white = false, staff = false;
   try { white = localStorage.getItem('fz_ab_white') === '1'; } catch(e){}
   var T = {
@@ -347,14 +352,20 @@
   function renderExtra(){
     var x = EXTRA[view.k];
     if(x.staff && !staff){ app.innerHTML = crumbs(L(x.t)) + '<div class="empty">🔐 ' + tr('staffOnly') + '</div>'; return; }
+    if(x.hw && ABHW.has(x.hw)){
+      var hp = ABHW.pages(x.hw, 0), pl = hp ? hp : range(x.p[0], x.p[1]);
+      app.innerHTML = crumbs(L(x.t)) + (pl.length ? pagesHtml(pl) : '') + ABHW.lessonHtml(x.hw, 0); applyWhite(app);
+      var st = app.querySelector('.stage'); if(st) ABHW.bind(st, x.hw, render);
+      return;
+    }
     app.innerHTML = crumbs(L(x.t)) + (x.staff ? '<div class="note">🔐 ' + tr('staffOnly') + '</div>' : '') + pagesHtml(range(x.p[0], x.p[1])); applyWhite(app);
   }
   function renderHw(){
     var h = crumbs(tr('hw')) + '<div class="note">✍️ اختر الوحدة ثم الدرس، وحلّ التمارين، ثم اضغط «تسليم واجب الوحدة للمعلمة».</div><div class="hwlist">';
-    UNITS.forEach(function(u){
-      var sc = ABHW.unitScore(u.n);
-      if(!sc){ h += '<button class="hwcard soon" type="button" disabled><b>' + tr('unit') + ' ' + toAr(u.n) + ': ' + L(u.t) + '</b><small>' + tr('hwS') + '</small></button>'; return; }
-      h += '<button class="hwcard" type="button" data-hwu="' + u.n + '"><b>' + tr('unit') + ' ' + toAr(u.n) + ': ' + L(u.t) + '</b><small>' + toAr(sc.done) + ' / ' + toAr(sc.total) + '</small><div class="prog"><div style="width:' + Math.round(sc.done / Math.max(1, sc.total) * 100) + '%"></div></div></button>';
+    COLS.forEach(function(u){
+      var sc = ABHW.unitScore(u.n), tt = toAr(L(u.t));
+      if(!sc){ h += '<button class="hwcard soon" type="button" disabled><b>' + tt + '</b><small>' + tr('hwS') + '</small></button>'; return; }
+      h += '<button class="hwcard" type="button" data-hwu="' + u.n + '"><b>' + tt + '</b><small>' + toAr(sc.done) + ' / ' + toAr(sc.total) + '</small><div class="prog"><div style="width:' + Math.round(sc.done / Math.max(1, sc.total) * 100) + '%"></div></div></button>';
     });
     app.innerHTML = h + '</div>';
   }
@@ -367,10 +378,10 @@
       var people = {}, order = [];
       r.subs.forEach(function(x, i){ if(!people[x.uid]){ people[x.uid] = { name:x.name, email:x.email, u:{} }; order.push(x.uid); } people[x.uid].u[x.unit] = { i:i, sub:x, rev:r.revs[x.uid + '_u' + x.unit] }; });
       if(!order.length){ app.innerHTML = crumbs(tr('results')) + '<div class="empty">📭 لا توجد نتائج بعد.</div>'; return; }
-      var csv = [['الطالب','البريد'].concat(UNITS.map(function(u){ return 'الوحدة ' + u.n; }))];
+      var csv = [['الطالب','البريد'].concat(COLS.map(function(u){ return u.h[0]; }))];
       var rows = order.map(function(uid){
         var p = people[uid], line = [p.name || '', p.email || ''];
-        var tds = UNITS.map(function(u){
+        var tds = COLS.map(function(u){
           var c = p.u[u.n]; if(!c){ line.push(''); return '<td class="c">—</td>'; }
           var rv = c.rev, txt, cls;
           if(rv){ txt = rv.grade || (rv.score + ' / ' + rv.max); cls = rv.pending ? 'wait' : 'done'; }
@@ -383,7 +394,7 @@
       }).join('');
       var blob = '\ufeff' + csv.map(function(l){ return l.map(function(x){ return '"' + String(x).replace(/"/g, '""') + '"'; }).join(','); }).join('\n');
       app.innerHTML = crumbs(tr('results')) + '<div class="note">✅ = صحّحته المعلمة · ⏳ = تصحيح آلي أو بانتظار تصحيحك. اضغطي أي خانة لفتح إجابات الطالب وتصحيحها.</div>' +
-        '<div class="subs res"><table><thead><tr><th>الطالب</th>' + UNITS.map(function(u){ return '<th>' + tr('unit') + ' ' + toAr(u.n) + '</th>'; }).join('') + '</tr></thead><tbody>' + rows + '</tbody></table></div>' +
+        '<div class="subs res"><table><thead><tr><th>الطالب</th>' + COLS.map(function(u){ return '<th>' + toAr(L(u.h)) + '</th>'; }).join('') + '</tr></thead><tbody>' + rows + '</tbody></table></div>' +
         '<p style="text-align:end"><a class="chip-tile" style="display:inline-block;text-decoration:none" download="نتائج-العربية-بين-يديك-٣.csv" href="data:text/csv;charset=utf-8,' + encodeURIComponent(blob) + '">⬇️ تنزيل النتائج (Excel)</a></p>';
     }, function(err){ app.innerHTML = crumbs(tr('results')) + '<div class="empty">⚠️ ' + ABHW.esc(err && err.code || '') + '</div>'; });
   }
@@ -394,7 +405,7 @@
       subsCache = list;
       if(!list.length){ app.innerHTML = crumbs(tr('subs')) + '<div class="empty">📭 لا توجد واجبات مسلّمة بعد.</div>'; return; }
       var rows = list.map(function(x, i){ var d = x.updatedAt && x.updatedAt.toDate ? x.updatedAt.toDate() : null;
-        return '<tr><td>' + ABHW.esc(x.name || '—') + '<br><small style="color:#6B7280">' + ABHW.esc(x.email || '') + '</small></td><td>' + tr('unit') + ' ' + toAr(x.unit) + '</td><td>' + toAr(x.auto || 0) + ' / ' + toAr(x.autoMax || 0) + '</td><td>' + (d ? d.toLocaleDateString('ar') : '') + '</td><td><button type="button" data-open="' + i + '">👁️ عرض</button></td></tr>'; }).join('');
+        return '<tr><td>' + ABHW.esc(x.name || '—') + '<br><small style="color:#6B7280">' + ABHW.esc(x.email || '') + '</small></td><td>' + toAr(colOf(x.unit) ? L(colOf(x.unit).h) : x.unit) + '</td><td>' + toAr(x.auto || 0) + ' / ' + toAr(x.autoMax || 0) + '</td><td>' + (d ? d.toLocaleDateString('ar') : '') + '</td><td><button type="button" data-open="' + i + '">👁️ عرض</button></td></tr>'; }).join('');
       app.innerHTML = crumbs(tr('subs')) + '<div class="subs"><table><thead><tr><th>الطالب</th><th>الوحدة</th><th>التصحيح الآلي</th><th>التاريخ</th><th></th></tr></thead><tbody>' + rows + '</tbody></table></div>';
     }, function(err){ app.innerHTML = crumbs(tr('subs')) + '<div class="empty">⚠️ ' + ABHW.esc(err && err.code || '') + '</div>'; });
   }
@@ -408,12 +419,12 @@
     if(b.dataset.go){ ABHW.state.viewing = null; go({ s:'home' }); }
     else if(b.dataset.unit){ var un = +b.dataset.unit; ABHW.loadMine(un).then(function(){ go({ s:'unit', u:un, l:0 }); }); }
     else if(b.dataset.l !== undefined && view.s === 'unit'){ view.l = +b.dataset.l; render(); var t = document.querySelector('.tabs'); if(t) window.scrollTo({ top: t.offsetTop - 70, behavior:'smooth' }); }
-    else if(b.dataset.extra) go({ s:'extra', k:b.dataset.extra });
+    else if(b.dataset.extra){ var ex = EXTRA[b.dataset.extra]; if(ex && ex.hw) ABHW.loadMine(ex.hw).then(function(){ go({ s:'extra', k:b.dataset.extra }); }); else go({ s:'extra', k:b.dataset.extra }); }
     else if(b.dataset.hw) go({ s:'hw' });
     else if(b.dataset.results){ ABHW.state.viewing = null; go({ s:'results' }); }
     else if(b.dataset.subs){ ABHW.state.viewing = null; go({ s:'subs' }); }
-    else if(b.dataset.hwu){ var n = +b.dataset.hwu; ABHW.loadMine(n).then(function(){ go({ s:'unit', u:n, l:1 }); }); }
-    else if(b.dataset.open !== undefined && subsCache){ var sub = subsCache[+b.dataset.open]; ABHW.openSubmission(sub).then(function(){ go({ s:'unit', u:sub.unit, l:1 }); }); }
+    else if(b.dataset.hwu){ openHw(+b.dataset.hwu, 1); }
+    else if(b.dataset.open !== undefined && subsCache){ var sub = subsCache[+b.dataset.open]; ABHW.openSubmission(sub).then(function(){ var c = colOf(sub.unit); if(c && c.k) go({ s:'extra', k:c.k }); else go({ s:'unit', u:sub.unit, l:1 }); }); }
   });
   var whiteBtn = document.getElementById('whiteBtn');
   function setWhite(v){ white = v; document.body.classList.toggle('white', v); whiteBtn.classList.toggle('on', v); try { localStorage.setItem('fz_ab_white', v ? '1' : '0'); } catch(e){} applyWhite(document); }
@@ -424,7 +435,7 @@
   var h0 = (location.hash || '').slice(1), m = h0.match(/^u(\d)-(\d)$/);
   if(m) view = { s:'unit', u:+m[1], l:+m[2] }; else if(EXTRA[h0]) view = { s:'extra', k:h0 };
   setWhite(white); render();
-  window.addEventListener('load', function(){ ABHW.init().then(function(){ staff = ABHW.state.staff; if(view.s === 'unit') return ABHW.loadMine(view.u); }).then(function(){ render(); }); });
+  window.addEventListener('load', function(){ ABHW.init().then(function(){ staff = ABHW.state.staff; if(view.s === 'unit') return ABHW.loadMine(view.u); if(view.s === 'extra' && EXTRA[view.k] && EXTRA[view.k].hw) return ABHW.loadMine(EXTRA[view.k].hw); }).then(function(){ render(); }); });
 })();
 </script>
 <!-- Fusha Zone: زر الرجوع الثابت وصلاحية الاشتراك -->

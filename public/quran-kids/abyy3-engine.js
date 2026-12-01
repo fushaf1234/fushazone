@@ -15,10 +15,10 @@
   var ROLE_C = ['#E9B949', '#F05252', '#4F9CF9', '#34D399'];
 
   /* ---------- آيات القرآن: تُجلب من alquran.cloud ولا تُكتب باليد ----------
-     الصيغة: { q:'3:31' } الآية كاملة · { q:'2:7', s:7, n:3 } من الكلمة ٧ ثلاث كلمات · { q:'65:1', a:'لعل الله', n:6 } من أول موضع يطابق a */
+     الصيغة: { q:'3:31' } الآية كاملة · { q:'2:7', s:7, n:3 } من الكلمة ٧ ثلاث كلمات · { q:'65:1', a:'لعل الله', n:6 } من أول موضع يطابق a (و o: إزاحة بعده) */
   var QC = {};
   function isQ(x){ return !!(x && typeof x === 'object' && !Array.isArray(x) && x.q); }
-  function qKey(x){ return x.q + '|' + (x.s || '') + '|' + (x.a || '') + '|' + (x.n || ''); }
+  function qKey(x){ return x.q + '|' + (x.s || '') + '|' + (x.a || '') + '|' + (x.o || '') + '|' + (x.n || ''); }
   function sk(w){ return loose(String(w).replace(/[\u0653-\u065F\u06D6-\u06ED]/g, '')); }
   function qAyah(ref){
     if(QC[ref]) return QC[ref];
@@ -32,7 +32,7 @@
     return qAyah(x.q).then(function(t){
       var w = t.split(/\s+/).filter(function(v){ return /[\u0621-\u063A\u0641-\u064A\u0671]/.test(v); }), st = 0;
       if(x.s) st = x.s - 1;
-      else if(x.a){ var an = x.a.split(' ').map(sk); for(var i = 0; i + an.length <= w.length; i++){ if(an.every(function(v, j){ return sk(w[i + j]) === v; })){ st = i; break; } } }
+      else if(x.a){ var an = x.a.split(' ').map(sk); for(var i = 0; i + an.length <= w.length; i++){ if(an.every(function(v, j){ return sk(w[i + j]) === v; })){ st = i + (x.o || 0); break; } } }
       return w.slice(st, x.n ? st + x.n : w.length);
     });
   }

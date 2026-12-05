@@ -13,5 +13,7 @@
   },
   // لا تمسح المتغيرات المضافة من لوحة Cloudflare عند كل نشر
   "keep_vars": true,
-  "observability": { "enabled": true }
+  "observability": { "enabled": true },
+  // يلزم لأمر المعاينة (npx wrangler preview) في بناء Previews؛ لا يغيّر نشر الموقع
+  "previews": {}
 }

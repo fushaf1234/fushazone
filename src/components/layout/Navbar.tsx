@@ -218,6 +218,16 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, navigate }) => {
 
           {/* Action CTAs & Language Switcher */}
           <div className="hidden md:flex items-center gap-3">
+            {/* منصة «دروس زون»: المناهج الدراسية */}
+            <a
+              href="https://english-zone-academy.englishzoneabc123.workers.dev/#/durus"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-3.5 py-2 text-xs rounded-xl font-bold bg-gradient-to-r from-[#7F1414] to-[#B91C1C] border border-[#D4AF37] text-[#F3E5AB] flex items-center gap-1.5 shadow-[0_0_14px_rgba(185,28,28,0.5)] whitespace-nowrap"
+            >
+              <GraduationCap className="w-4 h-4" />
+              {language === 'ar' ? 'المناهج الدراسية' : 'School curricula'}
+            </a>
             <LanguageSwitcher />
 
             {user ? (
@@ -260,6 +270,15 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, navigate }) => {
 
           {/* Mobile Menu Button */}
           <div className="flex items-center gap-2 md:hidden">
+            <a
+              href="https://english-zone-academy.englishzoneabc123.workers.dev/#/durus"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-2.5 py-1.5 text-[11px] rounded-xl font-bold bg-gradient-to-r from-[#7F1414] to-[#B91C1C] border border-[#D4AF37] text-[#F3E5AB] flex items-center gap-1.5 shadow-[0_0_14px_rgba(185,28,28,0.5)] whitespace-nowrap"
+            >
+              <GraduationCap className="w-3.5 h-3.5" />
+              {language === 'ar' ? 'المناهج' : 'Curricula'}
+            </a>
             <LanguageSwitcher />
             <button
               onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}

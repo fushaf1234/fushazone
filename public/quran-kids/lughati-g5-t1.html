@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>اختبار تدريبي — أنواع الكلمة</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Amiri:wght@400;700&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
 <style>
   :root{
     --teal:#2f6f68;
@@ -133,6 +133,7 @@
   .entry.soon{opacity:.65;}
   .soon-tag{flex-shrink:0;font-size:12px;font-weight:700;color:var(--ink-soft);background:var(--cream);border:1px solid var(--line);border-radius:100px;padding:4px 10px;}
   .hw-task{margin-bottom:22px;}
+  .p2-qv{font-family:'Scheherazade New','Amiri',serif;font-size:1.25em;line-height:2;}
   .hw-item{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px 12px;background:var(--paper);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;}
   .hw-q{font-weight:800;font-size:15px;color:var(--ink);line-height:1.7;flex:1 1 100%;}
   .hw-q small{display:block;font-weight:600;font-size:12px;color:var(--ink-soft);}
@@ -697,6 +698,15 @@
           <div class="lesson-item-text">
             <h3 data-i18n="unit1SectionTitle">الوحدة الأولى</h3>
             <p data-i18n="unit1SectionDesc">دروس الوحدة الأولى من الكتاب</p>
+          </div>
+        </div>
+      </div>
+      <div class="lesson-item" id="categoryP2TestBtn" style="cursor:pointer;margin-top:12px;">
+        <div class="lesson-item-top">
+          <div class="lesson-item-num" style="font-size:20px;">📝</div>
+          <div class="lesson-item-text">
+            <h3 data-i18n="p2TestTitle">اختبار الفترة الثانية</h3>
+            <p data-i18n="p2TestDesc">سبعة نماذج — اختر نموذجًا وابدأ</p>
           </div>
         </div>
       </div>
@@ -4442,6 +4452,431 @@
     </div>
   </section>
 
+  <!-- اختبار الفترة الثانية -->
+  <section class="screen" id="screen-p2test">
+    <div class="card">
+      <div class="login-hero">
+        <h1 data-i18n="p2TestTitle">اختبار الفترة الثانية</h1>
+        <p data-i18n="p2TestDesc">سبعة نماذج — اختر نموذجًا وابدأ</p>
+      </div>
+      <div class="lesson-item p2-open" data-p2="1" style="cursor:pointer;margin-top:10px;"><div class="lesson-item-top"><div class="lesson-item-num" style="font-size:20px;">🌟</div><div class="lesson-item-text"><h3>النموذج الأول: الأخلاق كنز لا يفنى</h3></div></div></div>
+      <div class="lesson-item p2-open" data-p2="2" style="cursor:pointer;margin-top:10px;"><div class="lesson-item-top"><div class="lesson-item-num" style="font-size:20px;">💧</div><div class="lesson-item-text"><h3>النموذج الثاني: الرجل والكلب العطشان</h3></div></div></div>
+      <div class="lesson-item p2-open" data-p2="3" style="cursor:pointer;margin-top:10px;"><div class="lesson-item-top"><div class="lesson-item-num" style="font-size:20px;">🌳</div><div class="lesson-item-text"><h3>النموذج الثالث: بالتعاون ننجح</h3></div></div></div>
+      <div class="lesson-item p2-open" data-p2="4" style="cursor:pointer;margin-top:10px;"><div class="lesson-item-top"><div class="lesson-item-num" style="font-size:20px;">🩺</div><div class="lesson-item-text"><h3>النموذج الرابع: الطبيب الأمين حُنين بن إسحاق</h3></div></div></div>
+      <div class="lesson-item p2-open" data-p2="5" style="cursor:pointer;margin-top:10px;"><div class="lesson-item-top"><div class="lesson-item-num" style="font-size:20px;">🚰</div><div class="lesson-item-text"><h3>النموذج الخامس: الماء نعمة</h3></div></div></div>
+      <div class="lesson-item p2-open" data-p2="6" style="cursor:pointer;margin-top:10px;"><div class="lesson-item-top"><div class="lesson-item-num" style="font-size:20px;">🐪</div><div class="lesson-item-text"><h3>النموذج السادس: الجمل الشاكي</h3></div></div></div>
+      <div class="lesson-item p2-open" data-p2="7" style="cursor:pointer;margin-top:10px;"><div class="lesson-item-top"><div class="lesson-item-num" style="font-size:20px;">🏥</div><div class="lesson-item-text"><h3>النموذج السابع: الطبيب خالد ورد الجميل</h3></div></div></div>
+    </div>
+  </section>
+
+  <section class="screen" id="screen-p2m1">
+    <div class="card">
+      <div class="lesson-head">
+        <span class="eyebrow-pill">اختبار الفترة الثانية — لغتي، الصف الخامس</span>
+        <h1>النموذج الأول: الأخلاق كنز لا يفنى</h1>
+        <p>اقرأ النص جيدًا، ثم أجب عن الأسئلة، واضغط «تحقّق من إجاباتي» بعد كل سؤال.</p>
+      </div>
+      <div class="text-box"><p>في أحد الأيام الصيفية المشرقة، وقف المعلم «أحمد» أمام طلاب الصف الخامس بحماس، وكتب على السبورة بخط واضح: «الأخلاق كنز لا يفنى». التفت المعلم إلى طلابه وقال بصوت هادئ ومحبب: «يا أبنائي، إن الأمم لا تنهض بالعلم وحده، بل بالعلم مقرونًا بالأخلاق الفاضلة. فالصدق منجاة، والأمانة صفة الأنبياء، والتواضع يرفع قدر صاحبه، بينما الكبرياء يهوي بصاحبه إلى أسفل السافلين».</p><p>رفع التلميذ «عمر» يده متسائلًا: «يا معلمي، هل الأخلاق فطرة أم يمكننا اكتسابها؟» ابتسم المعلم وقال: «نعم يا عمر، الإنسان يولد بطباع حسنة، ولكن الأخلاق الكريمة تُكتسب بالتدريب والمجاهدة ومرافقة الصالحين. ألم ترَ كيف أن الشجرة الصغيرة تنمو مستقيمة إذا رعيناها وسقيناها بانتظام؟ كذلك الأخلاق، تحتاج إلى رعاية دائمة».</p><p>تدخلت التلميذة «ليلى» قائلة: «لقد قرأت في كتاب سيرة أن النبي صلى الله عليه وسلم كان خلقه القرآن». أجاب المعلم بافتخار: «صدقتِ يا ليلى، فهذا هو المثل الأعظم الذي يُحتذى به. إن الإنسان الخلوق محبوب من الله ومن الناس، وتجده دائمًا يمد يد العون لكل محتاج، ويبتسم في وجوه الآخرين، فالابتسامة صدقة».</p></div>
+      <div class="section-title">السؤال الأول: أختار الإجابة الصحيحة من خلال النص</div>
+      <div class="practice">
+        <div class="hw-item"><div class="hw-q">الفكرة الرئيسة التي يدور حولها النص هي:</div><div class="hw-field"><select class="hw-select" data-answer="1"><option value="">اختر</option><option value="0">أهمية العلم والرياضة في بناء الجسم</option><option value="1">أهمية الأخلاق الفاضلة وأثرها في حياة الفرد والمجتمع</option><option value="2">طريقة العناية بالأشجار والحدائق العامة</option><option value="3">سيرة الرسول محمد صلى الله عليه وسلم فقط</option></select><div class="hw-fix"></div></div></div>
+        <div class="hw-item"><div class="hw-q">مرادف كلمة «يفنى» ومضاد كلمة «التواضع»:</div><div class="hw-field"><select class="hw-select" data-answer="2"><option value="">اختر</option><option value="0">يبقى ويستمر — الذكاء</option><option value="1">ينقص تدريجيًّا — الصدق</option><option value="2">يزول — الكِبْر</option><option value="3">ينتشر بسرعة — الأمانة</option></select><div class="hw-fix"></div></div></div>
+        <div class="hw-item"><div class="hw-q">ما السؤال الذي سأله التلميذ عمر لمعلمه في النص؟</div><div class="hw-field"><select class="hw-select" data-answer="1"><option value="">اختر</option><option value="0">كيف يمكننا أن نصبح أغنياء؟</option><option value="1">هل الأخلاق فطرة أم يمكننا اكتسابها؟</option><option value="2">لماذا تشرق الشمس في الصيف؟</option><option value="3">متى وُلد الرسول محمد صلى الله عليه وسلم؟</option></select><div class="hw-fix"></div></div></div>
+        <div class="hw-item"><div class="hw-q">نوع الأسلوب في جملة «يا أبنائي إن الأمم لا تنهض بالعلم وحده»:</div><div class="hw-field"><select class="hw-select" data-answer="1"><option value="">اختر</option><option value="0">أسلوب تعجب</option><option value="1">أسلوب نداء</option><option value="2">أسلوب استفهام</option><option value="3">أسلوب أمر</option></select><div class="hw-fix"></div></div></div>
+        <div class="hw-item"><div class="hw-q">ما نوع هذا النص؟</div><div class="hw-field"><select class="hw-select" data-answer="0"><option value="">اختر</option><option value="0">نص قصصي حواري</option><option value="1">تقرير صحفي علمي</option><option value="2">مقالة سياسية اقتصادية</option><option value="3">نص شعري</option></select><div class="hw-fix"></div></div></div>
+        <div class="hw-score"></div>
+        <button class="btn btn-ghost practice-check" type="button">✅ تحقّقْ من إجاباتي</button>
+      </div>
+      <div class="section-title">السؤال الثاني: أعيد كتابة الكلمات مع التأكد من كتابة الهمزة المتوسطة بشكلها الصحيح</div>
+      <div class="practice">
+        <div class="hw-item"><div class="hw-q">فَ جْ ءَ ة</div><div class="hw-field"><input class="hw-input" type="text" data-answer="فَجْأَة|فجأة" placeholder="اكتب الإجابة" autocomplete="off"><div class="hw-fix"></div></div></div>
+        <div class="hw-item"><div class="hw-q">تَ فَ ا ءُ ل</div><div class="hw-field"><input class="hw-input" type="text" data-answer="تَفَاؤُل|تفاؤل" placeholder="اكتب الإجابة" autocomplete="off"><div class="hw-fix"></div></div></div>
+        <div class="hw-item"><div class="hw-q">سَ ءَ لَ</div><div class="hw-field"><input class="hw-input" type="text" data-answer="سَأَلَ|سأل" placeholder="اكتب الإجابة" autocomplete="off"><div class="hw-fix"></div></div></div>
+        <div class="hw-item"><div class="hw-q">فُ ءَ ا د</div><div class="hw-field"><input class="hw-input" type="text" data-answer="فُؤَاد|فؤاد" placeholder="اكتب الإجابة" autocomplete="off"><div class="hw-fix"></div></div></div>
+        <div class="hw-score"></div>
+        <button class="btn btn-ghost practice-check" type="button">✅ تحقّقْ من إجاباتي</button>
+      </div>
+      <div class="section-title">السؤال الثالث: أستخرج الفاعل، وأبيّن علامة رفعه في جملة «ساعد أخوك المحتاجين»</div>
+      <div class="practice">
+        <div class="hw-item"><div class="hw-q">الفاعل</div><div class="hw-field"><input class="hw-input" type="text" data-answer="أخوك|أخوك" placeholder="اكتب الإجابة" autocomplete="off"><div class="hw-fix"></div></div></div>
+        <div class="hw-item"><div class="hw-q">علامة رفعه</div><div class="hw-field"><select class="hw-select" data-answer="2"><option value="">اختر</option><option value="0">الضمة</option><option value="1">الألف</option><option value="2">الواو</option></select><div class="hw-fix"></div></div></div>
+        <div class="hw-score"></div>
+        <button class="btn btn-ghost practice-check" type="button">✅ تحقّقْ من إجاباتي</button>
+      </div>
+      <div class="section-title">السؤال الرابع: أستخرج المبتدأ والخبر، وأبيّن علامة رفعهما في جملة «المهندسان في المشروع ماهران»</div>
+      <div class="practice">
+        <div class="hw-item"><div class="hw-q">المبتدأ</div><div class="hw-field"><input class="hw-input" type="text" data-answer="المهندسان|المهندسان" placeholder="اكتب الإجابة" autocomplete="off"><div class="hw-fix"></div></div></div>
+        <div class="hw-item"><div class="hw-q">علامة رفع المبتدأ</div><div class="hw-field"><select class="hw-select" data-answer="1"><option value="">اختر</option><option value="0">الضمة</option><option value="1">الألف</option><option value="2">الواو</option></select><div class="hw-fix"></div></div></div>
+        <div class="hw-item"><div class="hw-q">الخبر</div><div class="hw-field"><input class="hw-input" type="text" data-answer="ماهران|ماهران" placeholder="اكتب الإجابة" autocomplete="off"><div class="hw-fix"></div></div></div>
+        <div class="hw-item"><div class="hw-q">علامة رفع الخبر</div><div class="hw-field"><select class="hw-select" data-answer="1"><option value="">اختر</option><option value="0">الضمة</option><option value="1">الألف</option><option value="2">الواو</option></select><div class="hw-fix"></div></div></div>
+        <div class="hw-score"></div>
+        <button class="btn btn-ghost practice-check" type="button">✅ تحقّقْ من إجاباتي</button>
+      </div>
+      <div class="section-title">السؤال الخامس: أُعرب ما تحته خط: «نجح المجتهدون في الاختبار» — «أبوك ذو خلق فاضل»</div>
+      <div class="practice">
+        <div class="hw-item"><div class="hw-q">المجتهدون</div><div class="hw-field"><select class="hw-select" data-answer="0"><option value="">اختر</option><option value="0">فاعل مرفوع وعلامة رفعه الواو لأنه جمع مذكر سالم</option><option value="1">مبتدأ مرفوع وعلامة رفعه الضمة</option><option value="2">فاعل مرفوع وعلامة رفعه الألف لأنه مثنى</option></select><div class="hw-fix"></div></div></div>
+        <div class="hw-item"><div class="hw-q">أبوك</div><div class="hw-field"><select class="hw-select" data-answer="1"><option value="">اختر</option><option value="0">فاعل مرفوع وعلامة رفعه الضمة</option><option value="1">مبتدأ مرفوع وعلامة رفعه الواو لأنه من الأسماء الخمسة</option><option value="2">خبر مرفوع وعلامة رفعه الواو لأنه من الأسماء الخمسة</option></select><div class="hw-fix"></div></div></div>
+        <div class="hw-item"><div class="hw-q">ذو</div><div class="hw-field"><select class="hw-select" data-answer="0"><option value="">اختر</option><option value="0">خبر مرفوع وعلامة رفعه الواو لأنه من الأسماء الخمسة</option><option value="1">مبتدأ مرفوع وعلامة رفعه الواو</option><option value="2">خبر مرفوع وعلامة رفعه الضمة</option></select><div class="hw-fix"></div></div></div>
+        <div class="hw-score"></div>
+        <button class="btn btn-ghost practice-check" type="button">✅ تحقّقْ من إجاباتي</button>
+      </div>
+      <div class="section-title">السؤال السادس: أضع علامة (صح) أمام العبارة الصحيحة، وعلامة (خطأ) أمام العبارة الخاطئة</div>
+      <div class="practice">
+        <div class="hw-item"><div class="hw-q">كتابة رؤوس الحروف (ق ف ص ض ط ظ) في خط النسخ مطموسة دائمًا.</div><div class="hw-field"><select class="hw-select" data-answer="1"><option value="">اختر</option><option value="0">✔ صح</option><option value="1">✘ خطأ</option></select><div class="hw-fix"></div></div></div>
+        <div class="hw-item"><div class="hw-q">كتابة الحروف (أ ب ت ث ف ك ط ظ) في خط النسخ مرتكز على السطر.</div><div class="hw-field"><select class="hw-select" data-answer="0"><option value="">اختر</option><option value="0">✔ صح</option><option value="1">✘ خطأ</option></select><div class="hw-fix"></div></div></div>
+        <div class="hw-item"><div class="hw-q">علامة الرفع الأصلية هي الضمة.</div><div class="hw-field"><select class="hw-select" data-answer="0"><option value="">اختر</option><option value="0">✔ صح</option><option value="1">✘ خطأ</option></select><div class="hw-fix"></div></div></div>
+        <div class="hw-item"><div class="hw-q">علامة الرفع الفرعية هي (الألف والواو).</div><div class="hw-field"><select class="hw-select" data-answer="0"><option value="">اختر</option><option value="0">✔ صح</option><option value="1">✘ خطأ</option></select><div class="hw-fix"></div></div></div>
+        <div class="hw-score"></div>
+        <button class="btn btn-ghost practice-check" type="button">✅ تحقّقْ من إجاباتي</button>
+      </div>
+      <button class="btn btn-primary p2-back" type="button" style="width:100%;margin-top:14px;">↩️ رجوع إلى النماذج</button>
+    </div>
+  </section>
+
+  <section class="screen" id="screen-p2m2">
+    <div class="card">
+      <div class="lesson-head">
+        <span class="eyebrow-pill">اختبار الفترة الثانية — لغتي، الصف الخامس</span>
+        <h1>النموذج الثاني: الرجل والكلب العطشان</h1>
+        <p>اقرأ النص جيدًا، ثم أجب عن الأسئلة، واضغط «تحقّق من إجاباتي» بعد كل سؤال.</p>
+      </div>
+      <div class="text-box"><p>خرج رجلٌ في يومٍ شديدِ الحرِّ قاصدًا سفرًا بعيدًا، وقد اشتدَّ عليه العطش حتى كاد يهلك، فأخذ يبحث في الصحراء عن ماءٍ يروي به ظمأه، حتى عثر على بئرٍ عميقة، فنزل فيها وشرب حتى ارتوى واستعاد نشاطه.</p><p>وبينما هو خارجٌ من البئر، لمح كلبًا يلهث بشدة ويأكل التراب الرطب من شدة العطش، وقد بدت عليه علامات التعب والإعياء، فتأثر الرجل بحاله وقال في نفسه: لقد بلغ بهذا الكلب من العطش مثل ما بلغ مني. عندئذٍ شعر بالرحمة تجاهه، وفكّر في وسيلةٍ ليسقيه بها رغم صعوبة الموقف، فنزل مرةً أخرى إلى البئر، وملأ حذاءه ماءً، ثم أمسكه بفمه حتى صعد، وسقى الكلب حتى ارتوى.</p><p>ولم يكن هذا العمل بدافع المصلحة، بل كان نابعًا من قلبٍ رحيمٍ يشعر بمعاناة غيره، فجازاه الله تعالى على هذا الإحسان، فغفر له ذنوبه وأثابه خير الجزاء، ليدل ذلك على عظمة الرحمة وأثرها في نيل رضا الله.</p></div>
+      <div class="section-title">السؤال الأول: فهم المقروء — أختار الإجابة الصحيحة</div>
+      <div class="practice">
+        <div class="hw-item"><div class="hw-q">وقعت أحداث هذه القصة في:</div><div class="hw-field"><select class="hw-select" data-answer="0"><option value="">اختر</option><option value="0">الصحراء</option><option value="1">القرية</option><option value="2">المدينة</option><option value="3">الوادي</option></select><div class="hw-fix"></div></div></div>
+        <div class="hw-item"><div class="hw-q">معنى «ظمأه»:</div><div class="hw-field"><select class="hw-select" data-answer="0"><option value="">اختر</option><option value="0">عطشه</option><option value="1">جوعه</option><option value="2">تعبه</option><option value="3">خوفه</option></select><div class="hw-fix"></div></div></div>
+        <div class="hw-item"><div class="hw-q">كيف استطاع الرجل حمل الماء ليسقي الكلب؟</div><div class="hw-field"><select class="hw-select" data-answer="1"><option value="">اختر</option><option value="0">استعمل دلوًا صغيرًا</option><option value="1">ملأ حذاءه ماءً</option><option value="2">استعان بوعاء جلدي</option><option value="3">ملأ كفّيه مضمومة</option></select><div class="hw-fix"></div></div></div>
+        <div class="hw-item"><div class="hw-q">ما الجزاء الإلهي الذي ناله الرجل بسبب صنيعه؟</div><div class="hw-field"><select class="hw-select" data-answer="0"><option value="">اختر</option><option value="0">غفر الله له ذنوبه</option><option value="1">رزقه مالًا</option><option value="2">أعطاه دابة</option><option value="3">أطال عمره في الدنيا</option></select><div class="hw-fix"></div></div></div>
+        <div class="hw-item"><div class="hw-q">ما القيمة الأساسية المستفادة من النص؟</div><div class="hw-field"><select class="hw-select" data-answer="1"><option value="">اختر</option><option value="0">أهمية السفر والترحال</option><option value="1">عظمة الرحمة وأثرها</option><option value="2">ضرورة اقتناء الحيوانات</option><option value="3">كيفية حفر الآبار</option></select><div class="hw-fix"></div></div></div>
+        <div class="hw-score"></div>
+        <button class="btn btn-ghost practice-check" type="button">✅ تحقّقْ من إجاباتي</button>
+      </div>
+      <div class="section-title">السؤال الثاني: الصنف اللغوي</div>
+      <div class="practice">
+        <div class="hw-item"><div class="hw-q">«المخترعون يعملون عملًا متقنًا» الكلمة التي من الأفعال الخمسة في الجملة هي:</div><div class="hw-field"><select class="hw-select" data-answer="1"><option value="">اختر</option><option value="0">المخترعون</option><option value="1">يعملون</option><option value="2">عملًا</option><option value="3">متقنًا</option></select><div class="hw-fix"></div></div></div>
+        <div class="hw-item"><div class="hw-q">جمع المذكر السالم فيما يلي هو:</div><div class="hw-field"><select class="hw-select" data-answer="0"><option value="">اختر</option><option value="0">المسلمون</option><option value="1">العيون</option><option value="2">الغصون</option><option value="3">يكتبون</option></select><div class="hw-fix"></div></div></div>
+        <div class="hw-item"><div class="hw-q">«نعوذ بالله من وساوس الشياطين» كلمة (الشياطين):</div><div class="hw-field"><select class="hw-select" data-answer="1"><option value="">اختر</option><option value="0">جمع مذكر سالم</option><option value="1">جمع تكسير</option><option value="2">جمع مؤنث سالم</option><option value="3">مفرد</option></select><div class="hw-fix"></div></div></div>
+        <div class="hw-score"></div>
+        <button class="btn btn-ghost practice-check" type="button">✅ تحقّقْ من إجاباتي</button>
+      </div>
+      <div class="section-title">السؤال الثالث: الوظيفة النحوية</div>
+      <div class="practice">
+        <div class="hw-item"><div class="hw-q">«يلعب أخوك في الحديقة» علامة إعراب (أخوك):</div><div class="hw-field"><select class="hw-select" data-answer="2"><option value="">اختر</option><option value="0">الضمة</option><option value="1">الألف</option><option value="2">الواو</option><option value="3">الفتحة</option></select><div class="hw-fix"></div></div></div>
+        <div class="hw-item"><div class="hw-q">علامة رفع الفاعل الألف إذا كان:</div><div class="hw-field"><select class="hw-select" data-answer="0"><option value="">اختر</option><option value="0">مثنى</option><option value="1">مفردًا</option><option value="2">جمع تكسير</option><option value="3">جمع مؤنث سالمًا</option></select><div class="hw-fix"></div></div></div>
+        <div class="hw-item"><div class="hw-q">«يمارس محمد رياضة المشي» الفاعل في الجملة السابقة:</div><div class="hw-field"><select class="hw-select" data-answer="1"><option value="">اختر</option><option value="0">يمارس</option><option value="1">محمد</option><option value="2">رياضة</option><option value="3">المشي</option></select><div class="hw-fix"></div></div></div>
+        <div class="hw-item"><div class="hw-q">أكمل إعراب «المتسابقان» في جملة «فاز المتسابقان»: ...... مرفوع وعلامة رفعه ...... لأنه مثنى</div><div class="hw-field"><input class="hw-input" type="text" data-answer="فاعلٌ مرفوعٌ وعلامة رفعه الألف لأنه مثنى.|فاعل الألف|فاعل، الألف|فاعل و الألف|فاعل والألف" placeholder="اكتب الإجابة" autocomplete="off"><div class="hw-fix"></div></div></div>
+        <div class="hw-score"></div>
+        <button class="btn btn-ghost practice-check" type="button">✅ تحقّقْ من إجاباتي</button>
+      </div>
+      <div class="section-title">السؤال الرابع: الأسلوب اللغوي</div>
+      <div class="practice">
+        <div class="hw-item"><div class="hw-q">عند النداء على الطالبة نقول:</div><div class="hw-field"><select class="hw-select" data-answer="2"><option value="">اختر</option><option value="0">يا الطالبة</option><option value="1">يا أيها الطالبة</option><option value="2">يا أيتها الطالبة</option></select><div class="hw-fix"></div></div></div>
+        <div class="hw-item"><div class="hw-q">الجملة التي بها أسلوب تفضيل:</div><div class="hw-field"><select class="hw-select" data-answer="2"><option value="">اختر</option><option value="0">الطائرة سريعة</option><option value="1">ما أسرع الطائرة</option><option value="2">الطائرة أسرع من السيارة</option></select><div class="hw-fix"></div></div></div>
+        <div class="hw-score"></div>
+        <button class="btn btn-ghost practice-check" type="button">✅ تحقّقْ من إجاباتي</button>
+      </div>
+      <div class="section-title">السؤال الخامس: الظاهرة الإملائية</div>
+      <div class="practice">
+        <div class="hw-item"><div class="hw-q">الكلمة التي بها همزة متوسطة على الألف:</div><div class="hw-field"><select class="hw-select" data-answer="1"><option value="">اختر</option><option value="0">أخذ</option><option value="1">سأل</option><option value="2">شاطئ</option><option value="3">بدأ</option></select><div class="hw-fix"></div></div></div>
+        <div class="hw-item"><div class="hw-q">«الحفاظ على البيئة مسؤولية الجميع» كُتبت الهمزة على الواو في (مسؤولية) لأنها:</div><div class="hw-field"><select class="hw-select" data-answer="3"><option value="">اختر</option><option value="0">مضمومة وقبلها مضموم</option><option value="1">مفتوحة وقبلها مضموم</option><option value="2">مفتوحة وقبلها مفتوح</option><option value="3">مضمومة وقبلها ساكن</option></select><div class="hw-fix"></div></div></div>
+        <div class="hw-item"><div class="hw-q">صوّب الخطأ في الجملة: «لا تأجل عمل اليوم إلى الغد»</div><div class="hw-field"><input class="hw-input" type="text" data-answer="تؤجّل|تؤجل|لا تؤجل" placeholder="اكتب الإجابة" autocomplete="off"><div class="hw-fix"></div></div></div>
+        <div class="hw-item"><div class="hw-q">عند وصل هذه الحروف (م – ء – ج – و – ر) تُكتب:</div><div class="hw-field"><input class="hw-input" type="text" data-answer="مأجور|مأجور" placeholder="اكتب الإجابة" autocomplete="off"><div class="hw-fix"></div></div></div>
+        <div class="hw-score"></div>
+        <button class="btn btn-ghost practice-check" type="button">✅ تحقّقْ من إجاباتي</button>
+      </div>
+      <div class="section-title">السؤال السادس: الرسم الكتابي</div>
+      <div class="practice">
+        <p class="hw-q" style="margin:6px 0">أكتب ما يلي بخط النسخ</p><div class="pad-wrap"><div class="pad-guide">وطنك لحمك ودمك فحافظ عليه.</div><canvas class="draw-pad" width="600" height="320"></canvas><div class="pad-tools"><button type="button" class="pad-color" data-c="#1f1747" style="background:#1f1747"></button><button type="button" class="pad-color" data-c="#d63a3a" style="background:#d63a3a"></button><button type="button" class="pad-color" data-c="#2a6fb0" style="background:#2a6fb0"></button><button type="button" class="pad-color" data-c="#2f7a4f" style="background:#2f7a4f"></button><button class="btn btn-ghost pad-clear" type="button">🧽 امسحْ اللوحَ</button></div></div>
+      </div>
+      <button class="btn btn-primary p2-back" type="button" style="width:100%;margin-top:14px;">↩️ رجوع إلى النماذج</button>
+    </div>
+  </section>
+
+  <section class="screen" id="screen-p2m3">
+    <div class="card">
+      <div class="lesson-head">
+        <span class="eyebrow-pill">اختبار الفترة الثانية — لغتي، الصف الخامس</span>
+        <h1>النموذج الثالث: بالتعاون ننجح</h1>
+        <p>اقرأ النص جيدًا، ثم أجب عن الأسئلة، واضغط «تحقّق من إجاباتي» بعد كل سؤال.</p>
+      </div>
+      <div class="text-box"><p>نظَّم أهل الحي مبادرة لتنظيف الحديقة يوم السبت. شارك فهد مع أبيه، فجمع الأوراق المتساقطة، بينما سقى المتطوعون الأشجار. تعاون الجميع حتى أصبحت الحديقة نظيفة وجميلة. وفي نهاية العمل، شكر المشرف المشاركين وقال: العمل الجماعي يوفِّر الوقت والجهد. عاد فهد مسرورًا، وقرر أن يشارك في المبادرات القادمة.</p></div>
+      <div class="section-title">السؤال الأول: فهم المقروء — أقرأ النص، ثم أختار الإجابة الصحيحة</div>
+      <div class="practice">
+        <div class="hw-item"><div class="hw-q">ما المكان الذي نظّفه أهل الحي؟</div><div class="hw-field"><select class="hw-select" data-answer="1"><option value="">اختر</option><option value="0">المدرسة</option><option value="1">الحديقة</option><option value="2">المكتبة</option></select><div class="hw-fix"></div></div></div>
+        <div class="hw-item"><div class="hw-q">متى أُقيمت المبادرة؟</div><div class="hw-field"><select class="hw-select" data-answer="2"><option value="">اختر</option><option value="0">يوم الأحد</option><option value="1">يوم الخميس</option><option value="2">يوم السبت</option></select><div class="hw-fix"></div></div></div>
+        <div class="hw-item"><div class="hw-q">معنى كلمة «مسرورًا» هو:</div><div class="hw-field"><select class="hw-select" data-answer="0"><option value="">اختر</option><option value="0">فرحًا</option><option value="1">حزينًا</option><option value="2">متعبًا</option></select><div class="hw-fix"></div></div></div>
+        <div class="hw-item"><div class="hw-q">لماذا شكر المشرف المشاركين؟</div><div class="hw-field"><select class="hw-select" data-answer="2"><option value="">اختر</option><option value="0">لتأخرهم عن العمل</option><option value="1">لتركهم الحديقة</option><option value="2">لتعاونهم في العمل</option></select><div class="hw-fix"></div></div></div>
+        <div class="hw-item"><div class="hw-q">ما العنوان الأنسب للنص؟</div><div class="hw-field"><select class="hw-select" data-answer="1"><option value="">اختر</option><option value="0">رحلة إلى المكتبة</option><option value="1">بالتعاون ننجح</option><option value="2">فوائد السفر</option></select><div class="hw-fix"></div></div></div>
+        <div class="hw-score"></div>
+        <button class="btn btn-ghost practice-check" type="button">✅ تحقّقْ من إجاباتي</button>
+      </div>
+      <div class="section-title">السؤال الثاني: المبتدأ والخبر — أستخرج المبتدأ والخبر، وأبيّن علامة رفع كلٍّ منهما: «الصَّانِعَانِ مَاهِرَانِ»</div>
+      <div class="practice">
+        <div class="hw-item"><div class="hw-q">المبتدأ</div><div class="hw-field"><input class="hw-input" type="text" data-answer="الصانعان|الصانعان" placeholder="اكتب الإجابة" autocomplete="off"><div class="hw-fix"></div></div></div>
+        <div class="hw-item"><div class="hw-q">علامة رفع المبتدأ</div><div class="hw-field"><select class="hw-select" data-answer="1"><option value="">اختر</option><option value="0">الضمة</option><option value="1">الألف</option><option value="2">الواو</option></select><div class="hw-fix"></div></div></div>
+        <div class="hw-item"><div class="hw-q">الخبر</div><div class="hw-field"><input class="hw-input" type="text" data-answer="ماهران|ماهران" placeholder="اكتب الإجابة" autocomplete="off"><div class="hw-fix"></div></div></div>
+        <div class="hw-item"><div class="hw-q">علامة رفع الخبر</div><div class="hw-field"><select class="hw-select" data-answer="1"><option value="">اختر</option><option value="0">الضمة</option><option value="1">الألف</option><option value="2">الواو</option></select><div class="hw-fix"></div></div></div>
+        <div class="hw-score"></div>
+        <button class="btn btn-ghost practice-check" type="button">✅ تحقّقْ من إجاباتي</button>
+      </div>
+      <div class="section-title">السؤال الثالث: الفاعل وإعرابه</div>
+      <div class="practice">
+        <div class="hw-item"><div class="hw-q">الفاعل في «شارك المتطوعون في الحملة» هو:</div><div class="hw-field"><select class="hw-select" data-answer="0"><option value="">اختر</option><option value="0">المتطوعون</option><option value="1">الحملة</option><option value="2">شارك</option></select><div class="hw-fix"></div></div></div>
+        <div class="hw-item"><div class="hw-q">علامة رفع الفاعل في «حضر الطالبان مبكرًا» هي:</div><div class="hw-field"><select class="hw-select" data-answer="1"><option value="">اختر</option><option value="0">الضمة</option><option value="1">الألف</option><option value="2">الواو</option></select><div class="hw-fix"></div></div></div>
+        <div class="hw-item"><div class="hw-q">أكمل إعراب «أخوك» في «حَضَرَ أَخُوكَ مُبَكِّرًا»: ...... مرفوع، وعلامة رفعه ...... لأنه من الأسماء الخمسة</div><div class="hw-field"><input class="hw-input" type="text" data-answer="فاعلٌ مرفوعٌ، وعلامة رفعه الواو؛ لأنه من الأسماء الخمسة.|فاعل الواو|فاعل، الواو|فاعل والواو" placeholder="اكتب الإجابة" autocomplete="off"><div class="hw-fix"></div></div></div>
+        <div class="hw-score"></div>
+        <button class="btn btn-ghost practice-check" type="button">✅ تحقّقْ من إجاباتي</button>
+      </div>
+      <div class="section-title">السؤال الرابع: الظاهرة الإملائية</div>
+      <div class="practice">
+        <div class="hw-item"><div class="hw-q">أكتب الكلمة كاملة مكمّلًا همزتها: رَ..س</div><div class="hw-field"><input class="hw-input" type="text" data-answer="رأس|رأس" placeholder="اكتب الإجابة" autocomplete="off"><div class="hw-fix"></div></div></div>
+        <div class="hw-item"><div class="hw-q">أكتب الكلمة كاملة مكمّلًا همزتها: مُ..دَّب</div><div class="hw-field"><input class="hw-input" type="text" data-answer="مؤدَّب|مؤدب" placeholder="اكتب الإجابة" autocomplete="off"><div class="hw-fix"></div></div></div>
+        <div class="hw-item"><div class="hw-q">أكتب الكلمة كاملة مكمّلًا همزتها: فُ..اد</div><div class="hw-field"><input class="hw-input" type="text" data-answer="فؤاد|فؤاد" placeholder="اكتب الإجابة" autocomplete="off"><div class="hw-fix"></div></div></div>
+        <div class="hw-item"><div class="hw-q">كُتبت همزة «سَأَلَ» على الألف؛ لأنها:</div><div class="hw-field"><select class="hw-select" data-answer="0"><option value="">اختر</option><option value="0">مفتوحة وقبلها مفتوح</option><option value="1">ساكنة وقبلها مضموم</option><option value="2">مضمومة وقبلها ساكن</option></select><div class="hw-fix"></div></div></div>
+        <div class="hw-item"><div class="hw-q">أقوى الحركتين في الهمزة وما قبلها في «مُؤَدَّب» هي:</div><div class="hw-field"><select class="hw-select" data-answer="1"><option value="">اختر</option><option value="0">الكسرة</option><option value="1">الضمة</option><option value="2">الفتحة</option></select><div class="hw-fix"></div></div></div>
+        <div class="hw-score"></div>
+        <button class="btn btn-ghost practice-check" type="button">✅ تحقّقْ من إجاباتي</button>
+      </div>
+      <div class="section-title">السؤال الخامس: الرسم الكتابي</div>
+      <div class="practice">
+        <p class="hw-q" style="margin:6px 0">أكتب العبارة الآتية مرة واحدة بخط النسخ</p><div class="pad-wrap"><div class="pad-guide">التَّعَاوُنُ يُسَاعِدُ عَلَى نَجَاحِ العَمَلِ.</div><canvas class="draw-pad" width="600" height="320"></canvas><div class="pad-tools"><button type="button" class="pad-color" data-c="#1f1747" style="background:#1f1747"></button><button type="button" class="pad-color" data-c="#d63a3a" style="background:#d63a3a"></button><button type="button" class="pad-color" data-c="#2a6fb0" style="background:#2a6fb0"></button><button type="button" class="pad-color" data-c="#2f7a4f" style="background:#2f7a4f"></button><button class="btn btn-ghost pad-clear" type="button">🧽 امسحْ اللوحَ</button></div></div>
+      </div>
+      <button class="btn btn-primary p2-back" type="button" style="width:100%;margin-top:14px;">↩️ رجوع إلى النماذج</button>
+    </div>
+  </section>
+
+  <section class="screen" id="screen-p2m4">
+    <div class="card">
+      <div class="lesson-head">
+        <span class="eyebrow-pill">اختبار الفترة الثانية — لغتي، الصف الخامس</span>
+        <h1>النموذج الرابع: الطبيب الأمين حُنين بن إسحاق</h1>
+        <p>اقرأ النص جيدًا، ثم أجب عن الأسئلة، واضغط «تحقّق من إجاباتي» بعد كل سؤال.</p>
+      </div>
+      <div class="text-box"><p>استدعى الخليفة المتوكل يومًا الطبيب حُنَيْن بن إسحاق، فلما دخل عليه فُوجِئ بالخليفة المتوكل يعرض عليه مكافأة كبيرة إذا هو أعدَّ سمًّا في السِّر، يقضي به على عدوّ له. اندهش حنين وردّ: «يا أمير المؤمنين، إني لم أتعلم إلا صناعة الأدوية النافعة، وما علمت أنكم تطلبون مني غيرها!»</p><p>قال الخليفة: «أنا أريد السُّم فورًا». ورغم إلحاح الخليفة، فإن الطبيب لم يزد إلا إصرارًا على عدم مخالفة ضميره، واليمين التي أقسمها حين بدأ يمارس مهمته، وعندما لم يتراجع حنين عن قراره، أمر الخليفة أن يلقى به في السجن عامًا.</p><p>وحين انتهى العام، استدعى الطبيب من جديد أمام الخليفة، فحاول الخليفة إقناعه بالترغيب والترهيب، ففشل. هنا أطلق المتوكل سراحه وهو يقول: «إنما أردت أن أختبر صدقك وأمانتك، وأنت منذ اليوم طبيبي، لا أتناول دواء إلا من يديك».</p></div>
+      <div class="section-title">السؤال الأول: فهم المقروء — أختار الإجابة الصحيحة</div>
+      <div class="practice">
+        <div class="hw-item"><div class="hw-q">لماذا استدعى الخليفة المتوكل الطبيب حنين؟</div><div class="hw-field"><select class="hw-select" data-answer="2"><option value="">اختر</option><option value="0">ليكافئه على عمل طبي</option><option value="1">ليعالجه من مرض</option><option value="2">ليكلفه بصنع سمّ لعدوّه</option></select><div class="hw-fix"></div></div></div>
+        <div class="hw-item"><div class="hw-q">ماذا كان ردّ الطبيب حنين عندما طُلب منه صنع السم؟</div><div class="hw-field"><select class="hw-select" data-answer="2"><option value="">اختر</option><option value="0">وافق فورًا</option><option value="1">اعتذر لأنه مشغول</option><option value="2">قال إنه لا يصنع إلا الأدوية النافعة</option></select><div class="hw-fix"></div></div></div>
+        <div class="hw-item"><div class="hw-q">أي الصفات التي تميّز الطبيب حنين؟</div><div class="hw-field"><select class="hw-select" data-answer="2"><option value="">اختر</option><option value="0">المهارة في الطب</option><option value="1">التحدي والعناد</option><option value="2">الشجاعة والتمسّك بالمبدأ</option></select><div class="hw-fix"></div></div></div>
+        <div class="hw-item"><div class="hw-q">ما النتيجة التي حصل عليها حنين في النهاية؟</div><div class="hw-field"><select class="hw-select" data-answer="0"><option value="">اختر</option><option value="0">أصبح طبيبًا خاصًّا للخليفة</option><option value="1">عوقب مرة أخرى</option><option value="2">ترك الطب</option></select><div class="hw-fix"></div></div></div>
+        <div class="hw-item"><div class="hw-q">ما الدرس المستفاد من القصة؟</div><div class="hw-field"><select class="hw-select" data-answer="2"><option value="">اختر</option><option value="0">ضرورة السمع والطاعة</option><option value="1">أن الطب يحتاج إلى القوة والشدة</option><option value="2">أن الأخلاق والمبادئ تُكسب الإنسان احترام الآخرين</option></select><div class="hw-fix"></div></div></div>
+        <div class="hw-item"><div class="hw-q">ما القيمة التي تؤكدها القصة؟</div><div class="hw-field"><select class="hw-select" data-answer="1"><option value="">اختر</option><option value="0">الإحسان</option><option value="1">الأمانة والصدق</option><option value="2">الرحمة</option></select><div class="hw-fix"></div></div></div>
+        <div class="hw-score"></div>
+        <button class="btn btn-ghost practice-check" type="button">✅ تحقّقْ من إجاباتي</button>
+      </div>
+      <div class="section-title">السؤال الثاني: الصنف اللغوي</div>
+      <div class="practice">
+        <div class="hw-item"><div class="hw-q">قال تعالى: <span class="p2-qv" data-ref="51:15">﴿ … ﴾</span> — نوع الجمع في كلمتي (المتقين وجنات) على الترتيب:</div><div class="hw-field"><select class="hw-select" data-answer="0"><option value="">اختر</option><option value="0">جمع مذكر سالم، جمع مؤنث سالم</option><option value="1">جمع مذكر سالم، جمع تكسير</option><option value="2">جمع مؤنث سالم، جمع تكسير</option><option value="3">جمع تكسير، جمع مؤنث سالم</option></select><div class="hw-fix"></div></div></div>
+        <div class="hw-item"><div class="hw-q">أحد الجموع الآتية ليس جمع تكسير:</div><div class="hw-field"><select class="hw-select" data-answer="1"><option value="">اختر</option><option value="0">كتب</option><option value="1">مكتبات</option><option value="2">كتائب</option><option value="3">مكاتب</option></select><div class="hw-fix"></div></div></div>
+        <div class="hw-item"><div class="hw-q">«المخترعون يعملون بجد وإتقان» من الأفعال الخمسة في الجملة السابقة:</div><div class="hw-field"><select class="hw-select" data-answer="1"><option value="">اختر</option><option value="0">المخترعون</option><option value="1">يعملون</option><option value="2">بجد</option><option value="3">وإتقان</option></select><div class="hw-fix"></div></div></div>
+        <div class="hw-item"><div class="hw-q">ما دلّ على أكثر من اثنتين بزيادة «ات» على مفرده:</div><div class="hw-field"><select class="hw-select" data-answer="1"><option value="">اختر</option><option value="0">جمع مذكر سالم</option><option value="1">جمع مؤنث سالم</option><option value="2">جمع تكسير</option><option value="3">منتهى الجموع</option></select><div class="hw-fix"></div></div></div>
+        <div class="hw-score"></div>
+        <button class="btn btn-ghost practice-check" type="button">✅ تحقّقْ من إجاباتي</button>
+      </div>
+      <div class="section-title">السؤال الثالث: الوظيفة النحوية</div>
+      <div class="practice">
+        <div class="hw-item"><div class="hw-q">«يلعب أخوك في الحديقة» علامة إعراب (أخوك):</div><div class="hw-field"><select class="hw-select" data-answer="2"><option value="">اختر</option><option value="0">الضمة</option><option value="1">الألف</option><option value="2">الواو</option><option value="3">الفتحة</option></select><div class="hw-fix"></div></div></div>
+        <div class="hw-item"><div class="hw-q">«يشكو ...... البنية الضعيفة من قلة الشهية» الكلمة المناسبة في الفراغ:</div><div class="hw-field"><select class="hw-select" data-answer="0"><option value="">اختر</option><option value="0">ذو</option><option value="1">ذا</option><option value="2">ذي</option><option value="3">ذوي</option></select><div class="hw-fix"></div></div></div>
+        <div class="hw-item"><div class="hw-q">«الساعون في الخير مشكورون» علامة رفع المبتدأ في الجملة السابقة:</div><div class="hw-field"><select class="hw-select" data-answer="2"><option value="">اختر</option><option value="0">الضمة</option><option value="1">الألف</option><option value="2">الواو</option><option value="3">الفتحة</option></select><div class="hw-fix"></div></div></div>
+        <div class="hw-item"><div class="hw-q">التاجران ......</div><div class="hw-field"><select class="hw-select" data-answer="3"><option value="">اختر</option><option value="0">رابحٌ</option><option value="1">رابحون</option><option value="2">رابحين</option><option value="3">رابحان</option></select><div class="hw-fix"></div></div></div>
+        <div class="hw-score"></div>
+        <button class="btn btn-ghost practice-check" type="button">✅ تحقّقْ من إجاباتي</button>
+      </div>
+      <div class="section-title">السؤال الرابع: الظاهرة الإملائية</div>
+      <div class="practice">
+        <div class="hw-item"><div class="hw-q">«اطمأن الطفل» كُتبت الهمزة على الألف في «اطمأن» لأن:</div><div class="hw-field"><select class="hw-select" data-answer="0"><option value="">اختر</option><option value="0">الهمزة مفتوحة وقبلها مفتوح</option><option value="1">الهمزة مفتوحة وقبلها مضموم</option><option value="2">الهمزة ساكنة وما قبلها مفتوح</option></select><div class="hw-fix"></div></div></div>
+        <div class="hw-item"><div class="hw-q">أكمل: «شرّ الناس من غلب ...... صوابه»</div><div class="hw-field"><select class="hw-select" data-answer="1"><option value="">اختر</option><option value="0">خطأه</option><option value="1">خطؤه</option><option value="2">خطئه</option></select><div class="hw-fix"></div></div></div>
+        <div class="hw-item"><div class="hw-q">اكتشف الخطأ في العبارة ثم صوّبه: «لا تأجل عمل اليوم إلى الغد»</div><div class="hw-field"><input class="hw-input" type="text" data-answer="تؤجّل|تؤجل|لا تؤجل" placeholder="اكتب الإجابة" autocomplete="off"><div class="hw-fix"></div></div></div>
+        <div class="hw-item"><div class="hw-q">عند وصل هذه الحروف (م – د – ف – ء – ة) تُكتب:</div><div class="hw-field"><input class="hw-input" type="text" data-answer="مدفأة|مدفأة" placeholder="اكتب الإجابة" autocomplete="off"><div class="hw-fix"></div></div></div>
+        <div class="hw-score"></div>
+        <button class="btn btn-ghost practice-check" type="button">✅ تحقّقْ من إجاباتي</button>
+      </div>
+      <div class="section-title">السؤال الخامس: الرسم الكتابي</div>
+      <div class="practice">
+        <p class="hw-q" style="margin:6px 0">أكتب ما يلي بخط النسخ</p><div class="pad-wrap"><div class="pad-guide">إنما الأمم الأخلاق ما بقيت ... فإن هم ذهبت أخلاقهم ذهبوا</div><canvas class="draw-pad" width="600" height="320"></canvas><div class="pad-tools"><button type="button" class="pad-color" data-c="#1f1747" style="background:#1f1747"></button><button type="button" class="pad-color" data-c="#d63a3a" style="background:#d63a3a"></button><button type="button" class="pad-color" data-c="#2a6fb0" style="background:#2a6fb0"></button><button type="button" class="pad-color" data-c="#2f7a4f" style="background:#2f7a4f"></button><button class="btn btn-ghost pad-clear" type="button">🧽 امسحْ اللوحَ</button></div></div>
+      </div>
+      <button class="btn btn-primary p2-back" type="button" style="width:100%;margin-top:14px;">↩️ رجوع إلى النماذج</button>
+    </div>
+  </section>
+
+  <section class="screen" id="screen-p2m5">
+    <div class="card">
+      <div class="lesson-head">
+        <span class="eyebrow-pill">اختبار الفترة الثانية — لغتي، الصف الخامس</span>
+        <h1>النموذج الخامس: الماء نعمة</h1>
+        <p>اقرأ النص جيدًا، ثم أجب عن الأسئلة، واضغط «تحقّق من إجاباتي» بعد كل سؤال.</p>
+      </div>
+      <div class="text-box"><p>الماء نعمة نحتاج إليها كل يوم للشرب والنظافة وسقي النباتات. والمحافظة عليه تكون باستعماله بقدر الحاجة. فإذا فرغنا من استعمال الصنبور أغلقناه جيدًا، وإذا رأينا تسرُّبًا للماء أخبرنا شخصًا كبيرًا ليعالجه. وفي المدرسة، وضع الطلاب لوحات تذكِّر الجميع بعدم الإسراف. وهكذا يسهم كل واحد منا في حفظ هذه النعمة.</p></div>
+      <div class="section-title">السؤال الأول: فهم المقروء — أ) أجيب بإجابة قصيرة من النص</div>
+      <div class="practice">
+        <div class="hw-item"><div class="hw-q">اذكر استخدامًا واحدًا للماء ورد في النص.</div><div class="hw-field"><input class="hw-input" type="text" data-answer="الشرب، أو النظافة، أو سقي النباتات.|الشرب|النظافة|سقي النباتات|للشرب|للنظافة|لسقي النباتات" placeholder="اكتب الإجابة" autocomplete="off"><div class="hw-fix"></div></div></div>
+        <div class="hw-item"><div class="hw-q">ماذا نفعل إذا رأينا تسرُّبًا للماء؟</div><div class="hw-field"><textarea class="hw-area" rows="2" placeholder="اكتب إجابتك"></textarea></div></div><div class="reveal r-green"><h4>نموذج الإجابة</h4><div class="ans">نخبر شخصًا كبيرًا ليعالجه.</div></div>
+        <div class="hw-item"><div class="hw-q">لماذا وضع الطلاب اللوحات في المدرسة؟</div><div class="hw-field"><textarea class="hw-area" rows="2" placeholder="اكتب إجابتك"></textarea></div></div><div class="reveal r-green"><h4>نموذج الإجابة</h4><div class="ans">للتذكير بعدم الإسراف في الماء.</div></div>
+        <div class="hw-score"></div>
+        <button class="btn btn-ghost practice-check" type="button">✅ تحقّقْ من إجاباتي</button>
+      </div>
+      <div class="section-title">ب) أضع (صح) للصحيح و(خطأ) للخطأ وفق النص</div>
+      <div class="practice">
+        <div class="hw-item"><div class="hw-q">نغلق الصنبور بعد استعماله.</div><div class="hw-field"><select class="hw-select" data-answer="0"><option value="">اختر</option><option value="0">✔ صح</option><option value="1">✘ خطأ</option></select><div class="hw-fix"></div></div></div>
+        <div class="hw-item"><div class="hw-q">المحافظة على الماء تعني عدم استعماله.</div><div class="hw-field"><select class="hw-select" data-answer="1"><option value="">اختر</option><option value="0">✔ صح</option><option value="1">✘ خطأ</option></select><div class="hw-fix"></div></div></div>
+        <div class="hw-score"></div>
+        <button class="btn btn-ghost practice-check" type="button">✅ تحقّقْ من إجاباتي</button>
+      </div>
+      <div class="section-title">السؤال الثاني: إكمال الجمل — أُكمل كل جملة بالخبر المناسب من الكلمات: (نظيفة – ذو – مخلصون – مجتهدان)</div>
+      <div class="practice">
+        <div class="hw-item"><div class="hw-q">الطالبان ......</div><div class="hw-field"><select class="hw-select" data-answer="3"><option value="">اختر</option><option value="0">نظيفة</option><option value="1">ذو</option><option value="2">مخلصون</option><option value="3">مجتهدان</option></select><div class="hw-fix"></div></div></div>
+        <div class="hw-item"><div class="hw-q">المعلمون ......</div><div class="hw-field"><select class="hw-select" data-answer="2"><option value="">اختر</option><option value="0">نظيفة</option><option value="1">ذو</option><option value="2">مخلصون</option><option value="3">مجتهدان</option></select><div class="hw-fix"></div></div></div>
+        <div class="hw-item"><div class="hw-q">أبوك ...... خلقٍ حسنٍ.</div><div class="hw-field"><select class="hw-select" data-answer="1"><option value="">اختر</option><option value="0">نظيفة</option><option value="1">ذو</option><option value="2">مخلصون</option><option value="3">مجتهدان</option></select><div class="hw-fix"></div></div></div>
+        <div class="hw-item"><div class="hw-q">المدرسة ......</div><div class="hw-field"><select class="hw-select" data-answer="0"><option value="">اختر</option><option value="0">نظيفة</option><option value="1">ذو</option><option value="2">مخلصون</option><option value="3">مجتهدان</option></select><div class="hw-fix"></div></div></div>
+        <div class="hw-score"></div>
+        <button class="btn btn-ghost practice-check" type="button">✅ تحقّقْ من إجاباتي</button>
+      </div>
+      <div class="section-title">السؤال الثالث: تحويل الفاعل — أحوّل الفاعل إلى الصيغة المطلوبة، ثم أكتب علامة رفعه</div>
+      <div class="practice">
+        <div class="hw-item"><div class="hw-q">«يَسْقِي الفلّاحُ الزرعَ» — أحوّل الفاعل إلى المثنى</div><div class="hw-field"><input class="hw-input" type="text" data-answer="الفلّاحان|الفلاحان" placeholder="اكتب الإجابة" autocomplete="off"><div class="hw-fix"></div></div></div>
+        <div class="hw-item"><div class="hw-q">علامة رفع «الفلّاحان»</div><div class="hw-field"><select class="hw-select" data-answer="1"><option value="">اختر</option><option value="0">الضمة</option><option value="1">الألف</option><option value="2">الواو</option></select><div class="hw-fix"></div></div></div>
+        <div class="hw-item"><div class="hw-q">«يُنَظِّفُ العاملُ المكانَ» — أحوّل الفاعل إلى جمع المذكر السالم</div><div class="hw-field"><input class="hw-input" type="text" data-answer="العاملون|العاملون" placeholder="اكتب الإجابة" autocomplete="off"><div class="hw-fix"></div></div></div>
+        <div class="hw-item"><div class="hw-q">علامة رفع «العاملون»</div><div class="hw-field"><select class="hw-select" data-answer="2"><option value="">اختر</option><option value="0">الضمة</option><option value="1">الألف</option><option value="2">الواو</option></select><div class="hw-fix"></div></div></div>
+        <div class="hw-score"></div>
+        <button class="btn btn-ghost practice-check" type="button">✅ تحقّقْ من إجاباتي</button>
+      </div>
+      <div class="section-title">السؤال الرابع: تصحيح الهمزة وتعليلها — أ) أصحّح الهمزة في الكلمة التي تحتها خط</div>
+      <div class="practice">
+        <div class="hw-item"><div class="hw-q">الولد «مُأَدَّب».</div><div class="hw-field"><input class="hw-input" type="text" data-answer="مُؤَدَّب|مؤدب" placeholder="اكتب الإجابة" autocomplete="off"><div class="hw-fix"></div></div></div>
+        <div class="hw-item"><div class="hw-q">«سَؤَلَ» الطالبُ معلمَه.</div><div class="hw-field"><input class="hw-input" type="text" data-answer="سَأَلَ|سأل" placeholder="اكتب الإجابة" autocomplete="off"><div class="hw-fix"></div></div></div>
+        <div class="hw-item"><div class="hw-q">هذا «فُأَادٌ».</div><div class="hw-field"><input class="hw-input" type="text" data-answer="فُؤَاد|فؤاد" placeholder="اكتب الإجابة" autocomplete="off"><div class="hw-fix"></div></div></div>
+        <div class="hw-score"></div>
+        <button class="btn btn-ghost practice-check" type="button">✅ تحقّقْ من إجاباتي</button>
+      </div>
+      <div class="section-title">ب) أضع (صح) للتعليل الصحيح و(خطأ) للتعليل الخطأ</div>
+      <div class="practice">
+        <div class="hw-item"><div class="hw-q">كُتبت همزة «رَأْس» على الألف؛ لأنها ساكنة وقبلها مفتوح.</div><div class="hw-field"><select class="hw-select" data-answer="0"><option value="">اختر</option><option value="0">✔ صح</option><option value="1">✘ خطأ</option></select><div class="hw-fix"></div></div></div>
+        <div class="hw-item"><div class="hw-q">كُتبت همزة «مُؤْمِن» على الواو؛ لأنها ساكنة وقبلها مفتوح.</div><div class="hw-field"><select class="hw-select" data-answer="1"><option value="">اختر</option><option value="0">✔ صح</option><option value="1">✘ خطأ</option></select><div class="hw-fix"></div></div></div>
+        <div class="hw-score"></div>
+        <button class="btn btn-ghost practice-check" type="button">✅ تحقّقْ من إجاباتي</button>
+      </div>
+      <div class="section-title">السؤال الخامس: الرسم الكتابي</div>
+      <div class="practice">
+        <p class="hw-q" style="margin:6px 0">أكتب العبارة الآتية مرة واحدة بخط النسخ</p><div class="pad-wrap"><div class="pad-guide">الماءُ نِعْمَةٌ نُحافِظُ عليها.</div><canvas class="draw-pad" width="600" height="320"></canvas><div class="pad-tools"><button type="button" class="pad-color" data-c="#1f1747" style="background:#1f1747"></button><button type="button" class="pad-color" data-c="#d63a3a" style="background:#d63a3a"></button><button type="button" class="pad-color" data-c="#2a6fb0" style="background:#2a6fb0"></button><button type="button" class="pad-color" data-c="#2f7a4f" style="background:#2f7a4f"></button><button class="btn btn-ghost pad-clear" type="button">🧽 امسحْ اللوحَ</button></div></div>
+      </div>
+      <button class="btn btn-primary p2-back" type="button" style="width:100%;margin-top:14px;">↩️ رجوع إلى النماذج</button>
+    </div>
+  </section>
+
+  <section class="screen" id="screen-p2m6">
+    <div class="card">
+      <div class="lesson-head">
+        <span class="eyebrow-pill">اختبار الفترة الثانية — لغتي، الصف الخامس</span>
+        <h1>النموذج السادس: الجمل الشاكي</h1>
+        <p>اقرأ النص جيدًا، ثم أجب عن الأسئلة، واضغط «تحقّق من إجاباتي» بعد كل سؤال.</p>
+      </div>
+      <div class="text-box"><p>عَنْ عَبْدِاللهِ بْنِ جَعْفَرٍ قَالَ: أَرْدَفَنِي رَسُولُ اللهِ ﷺ خَلْفَهُ ذَاتَ يَوْمٍ فَأَسَرَّ إِلَيَّ حَدِيثًا لا أُحَدِّثُ بِهِ أَحَدًا مِنَ النَّاسِ ... فَدَخَلَ حَائِطًا لِرَجُلٍ مِنَ الأَنْصَارِ فَإِذَا جَمَلٌ. فَلَمَّا رَأَى النَّبِيَّ ﷺ حَنَّ وَذَرَفَتْ عَيْنَاهُ. فَأَتَاهُ النَّبِيُّ ﷺ فَمَسَحَ ذِفْرَاهُ فَسَكَتَ، فَقَالَ: «مَنْ رَبُّ هَذَا الجَمَلِ؟» فَجَاءَ فَتًى مِنَ الأَنْصَارِ، فَقَالَ: لِي يَا رَسُولَ اللهِ. فَقَالَ: «أَفَلا تَتَّقِي اللهَ فِي هَذِهِ البَهِيمَةِ الَّتِي مَلَّكَكَ اللهُ إِيَّاهَا؟ فَإِنَّهُ شَكَا إِلَيَّ أَنَّكَ تُجِيعُهُ وَتُدْئِبُهُ».</p></div>
+      <div class="section-title">السؤال الأول: فهم المقروء واستيعابه وتذوقه — أختار الإجابة الصحيحة</div>
+      <div class="practice">
+        <div class="hw-item"><div class="hw-q">معنى كلمة (حائطًا):</div><div class="hw-field"><select class="hw-select" data-answer="0"><option value="">اختر</option><option value="0">بستان</option><option value="1">منزل</option><option value="2">مدرسة</option><option value="3">مصنع</option></select><div class="hw-fix"></div></div></div>
+        <div class="hw-item"><div class="hw-q">معنى كلمة (ذِفْرَاه):</div><div class="hw-field"><select class="hw-select" data-answer="1"><option value="">اختر</option><option value="0">قدماه</option><option value="1">مؤخرة رأسه</option><option value="2">سنام الجمل</option><option value="3">عين الجمل</option></select><div class="hw-fix"></div></div></div>
+        <div class="hw-item"><div class="hw-q">المقصود بـ (مَنْ رَبُّ هذا الجمل؟):</div><div class="hw-field"><select class="hw-select" data-answer="2"><option value="">اختر</option><option value="0">من هو الصحابي الجليل؟</option><option value="1">الجمل نفسه</option><option value="2">من صاحب هذا الجمل؟</option><option value="3">سنام الجمل</option></select><div class="hw-fix"></div></div></div>
+        <div class="hw-item"><div class="hw-q">من خلال قراءة القصة أتعلم منها:</div><div class="hw-field"><select class="hw-select" data-answer="3"><option value="">اختر</option><option value="0">التعاون</option><option value="1">حسن الجوار</option><option value="2">الشجاعة</option><option value="3">الرفق بالحيوان</option></select><div class="hw-fix"></div></div></div>
+        <div class="hw-item"><div class="hw-q">عدد شخصيات النص:</div><div class="hw-field"><select class="hw-select" data-answer="1"><option value="">اختر</option><option value="0">شخصيتان</option><option value="1">ثلاث شخصيات</option><option value="2">أربع شخصيات</option><option value="3">خمس شخصيات</option></select><div class="hw-fix"></div></div></div>
+        <div class="hw-item"><div class="hw-q">كان الجمل يشكو للرسول ﷺ من:</div><div class="hw-field"><select class="hw-select" data-answer="2"><option value="">اختر</option><option value="0">المرض</option><option value="1">الظلم</option><option value="2">الجوع</option><option value="3">الناس</option></select><div class="hw-fix"></div></div></div>
+        <div class="hw-item"><div class="hw-q">نوع النص:</div><div class="hw-field"><select class="hw-select" data-answer="2"><option value="">اختر</option><option value="0">معلوماتي</option><option value="1">إعلاني</option><option value="2">قصصي</option><option value="3">أدبي</option></select><div class="hw-fix"></div></div></div>
+        <div class="hw-score"></div>
+        <button class="btn btn-ghost practice-check" type="button">✅ تحقّقْ من إجاباتي</button>
+      </div>
+      <div class="section-title">السؤال الثاني: الظاهرة الإملائية — أ) أختار الكلمة التي تحوي همزة متوسطة على الواو، وأعلّل رسمها</div>
+      <div class="practice">
+        <div class="hw-item"><div class="hw-q">«نَقْصُ الأكلِ يُؤَثِّرُ على الصحة» — الكلمة التي فيها همزة متوسطة على الواو</div><div class="hw-field"><input class="hw-input" type="text" data-answer="يُؤَثِّر|يؤثر" placeholder="اكتب الإجابة" autocomplete="off"><div class="hw-fix"></div></div></div>
+        <div class="hw-item"><div class="hw-q">سبب رسمها على الواو</div><div class="hw-field"><textarea class="hw-area" rows="2" placeholder="اكتب إجابتك"></textarea></div></div><div class="reveal r-green"><h4>نموذج الإجابة</h4><div class="ans">الهمزة مفتوحة وما قبلها مضموم، والضمة أقوى، فكُتبت على الواو.</div></div>
+        <div class="hw-item"><div class="hw-q">«لا تُؤَجِّلْ عملَ اليومِ إلى الغد» — الكلمة التي فيها همزة متوسطة على الواو</div><div class="hw-field"><input class="hw-input" type="text" data-answer="تُؤَجِّل|تؤجل" placeholder="اكتب الإجابة" autocomplete="off"><div class="hw-fix"></div></div></div>
+        <div class="hw-item"><div class="hw-q">سبب رسمها على الواو</div><div class="hw-field"><textarea class="hw-area" rows="2" placeholder="اكتب إجابتك"></textarea></div></div><div class="reveal r-green"><h4>نموذج الإجابة</h4><div class="ans">الهمزة مفتوحة وما قبلها مضموم، والضمة أقوى، فكُتبت على الواو.</div></div>
+        <div class="hw-score"></div>
+        <button class="btn btn-ghost practice-check" type="button">✅ تحقّقْ من إجاباتي</button>
+      </div>
+      <div class="section-title">ب) أَصِلُ حروف الكلمات مع مراعاة قواعد الهمزة المتوسطة على الواو</div>
+      <div class="practice">
+        <div class="hw-item"><div class="hw-q">مُ ءْ تَ مَ ر</div><div class="hw-field"><input class="hw-input" type="text" data-answer="مؤتمر|مؤتمر" placeholder="اكتب الإجابة" autocomplete="off"><div class="hw-fix"></div></div></div>
+        <div class="hw-item"><div class="hw-q">يُ ءَ ثِّ رُ</div><div class="hw-field"><input class="hw-input" type="text" data-answer="يؤثّر|يؤثر" placeholder="اكتب الإجابة" autocomplete="off"><div class="hw-fix"></div></div></div>
+        <div class="hw-score"></div>
+        <button class="btn btn-ghost practice-check" type="button">✅ تحقّقْ من إجاباتي</button>
+      </div>
+      <div class="section-title">السؤال الثالث: الوظيفة النحوية — أختار الإجابة الصحيحة</div>
+      <div class="practice">
+        <div class="hw-item"><div class="hw-q">يمكث ...... في معملهما للبحث.</div><div class="hw-field"><select class="hw-select" data-answer="1"><option value="">اختر</option><option value="0">الباحثين</option><option value="1">الباحثان</option></select><div class="hw-fix"></div></div></div>
+        <div class="hw-item"><div class="hw-q">المسلم ...... المسلم.</div><div class="hw-field"><select class="hw-select" data-answer="1"><option value="">اختر</option><option value="0">أخا</option><option value="1">أخو</option><option value="2">أخي</option></select><div class="hw-fix"></div></div></div>
+        <div class="hw-item"><div class="hw-q">يسهم ...... في تدهور الحياة الفطرية.</div><div class="hw-field"><select class="hw-select" data-answer="0"><option value="">اختر</option><option value="0">الصيادون</option><option value="1">الصيادين</option></select><div class="hw-fix"></div></div></div>
+        <div class="hw-item"><div class="hw-q">...... متحابون.</div><div class="hw-field"><select class="hw-select" data-answer="0"><option value="">اختر</option><option value="0">المؤمنون</option><option value="1">المؤمنين</option></select><div class="hw-fix"></div></div></div>
+        <div class="hw-item"><div class="hw-q">علامة رفع الفاعل إذا كان جمع تكسير:</div><div class="hw-field"><select class="hw-select" data-answer="1"><option value="">اختر</option><option value="0">الفتحة</option><option value="1">الضمة</option><option value="2">الكسرة</option></select><div class="hw-fix"></div></div></div>
+        <div class="hw-item"><div class="hw-q">«حموك محبّ للخير» إعراب (حموك):</div><div class="hw-field"><select class="hw-select" data-answer="0"><option value="">اختر</option><option value="0">مبتدأ مرفوع</option><option value="1">خبر مرفوع</option><option value="2">فاعل مرفوع</option></select><div class="hw-fix"></div></div></div>
+        <div class="hw-score"></div>
+        <button class="btn btn-ghost practice-check" type="button">✅ تحقّقْ من إجاباتي</button>
+      </div>
+      <div class="section-title">السؤال الرابع: الرسم الكتابي</div>
+      <div class="practice">
+        <p class="hw-q" style="margin:6px 0">أكتب ما يلي مراعيًا قواعد خط النسخ مرة واحدة</p><div class="pad-wrap"><div class="pad-guide">الأخلاقُ الحسنةُ تُميِّزُ المؤمنَ عن غيره.</div><canvas class="draw-pad" width="600" height="320"></canvas><div class="pad-tools"><button type="button" class="pad-color" data-c="#1f1747" style="background:#1f1747"></button><button type="button" class="pad-color" data-c="#d63a3a" style="background:#d63a3a"></button><button type="button" class="pad-color" data-c="#2a6fb0" style="background:#2a6fb0"></button><button type="button" class="pad-color" data-c="#2f7a4f" style="background:#2f7a4f"></button><button class="btn btn-ghost pad-clear" type="button">🧽 امسحْ اللوحَ</button></div></div>
+      </div>
+      <button class="btn btn-primary p2-back" type="button" style="width:100%;margin-top:14px;">↩️ رجوع إلى النماذج</button>
+    </div>
+  </section>
+
+  <section class="screen" id="screen-p2m7">
+    <div class="card">
+      <div class="lesson-head">
+        <span class="eyebrow-pill">اختبار الفترة الثانية — لغتي، الصف الخامس</span>
+        <h1>النموذج السابع: الطبيب خالد ورد الجميل</h1>
+        <p>اقرأ النص جيدًا، ثم أجب عن الأسئلة، واضغط «تحقّق من إجاباتي» بعد كل سؤال.</p>
+      </div>
+      <div class="text-box"><p>خالد طبيب يعمل في إحدى المستشفيات بالولايات المتحدة منذ عشر سنين، وقد بلغه أن الوباء قد حل بقريته، وفي تلك الأجواء المملوءة بالخطر قرر الطبيب خالد العودة إلى القرية.</p><p>استقبله أخوه عمر قائلًا: حمدًا لله على سلامتك، ألم تخشَ العودة والمرض الغامض الذي يصيب الجلد يملأ القرية؟! قال له خالد: «وإن لم أعد أنا في هذه الظروف فمتى أعود؟! لقد ساعدني بلدي وأرسلني في منحة لدراسة الطب بـ(الولايات المتحدة) فحصلت على الدكتوراة، وتمكنت من العمل في أشهر المستشفيات، لكني لا أنسى أنني ابن هذه القرية؛ لذا كان الواجب يحتم عليّ أن أعود لأسهم في إنقاذ أهلها ورد الجميل لها؛ فلا خير في إنسان لا يحفظ الجميل».</p><p>توجه الطبيب خالد إلى المستوصف، وساعد في الكشف على أبناء القرية، ومن خلال فريق طبي معد مسبقًا من وزارة الصحة شارك معهم، وتمكن الفريق من تشخيص المرض الغامض وتحديد العلاج المناسب... تعاون الجميع فتعافى كل المرضى، واحتفلت القرية بالفريق الطبي المتميز.</p></div>
+      <div class="section-title">السؤال الأول: فهم المقروء — أختار الإجابة الصحيحة</div>
+      <div class="practice">
+        <div class="hw-item"><div class="hw-q">كانت القرية تعيش أجواء مليئة بـ ...</div><div class="hw-field"><select class="hw-select" data-answer="1"><option value="">اختر</option><option value="0">الفرح</option><option value="1">الخطر</option><option value="2">الغضب</option></select><div class="hw-fix"></div></div></div>
+        <div class="hw-item"><div class="hw-q">انتشر في القرية مرض ...... غامض</div><div class="hw-field"><select class="hw-select" data-answer="0"><option value="">اختر</option><option value="0">جلدي</option><option value="1">صدري</option><option value="2">عقلي</option></select><div class="hw-fix"></div></div></div>
+        <div class="hw-item"><div class="hw-q">قرر الطبيب خالد الرجوع إلى قريته؛ لكي ......</div><div class="hw-field"><select class="hw-select" data-answer="1"><option value="">اختر</option><option value="0">يتمتع بجوها</option><option value="1">يساعد أهلها</option><option value="2">يكمل دراسته</option></select><div class="hw-fix"></div></div></div>
+        <div class="hw-item"><div class="hw-q">ساعدت الدولة الطبيب خالد بمنحه ......</div><div class="hw-field"><select class="hw-select" data-answer="1"><option value="">اختر</option><option value="0">وظيفة</option><option value="1">بعثة دراسية</option><option value="2">جائزة</option></select><div class="hw-fix"></div></div></div>
+        <div class="hw-item"><div class="hw-q">العنوان المناسب للموضوع:</div><div class="hw-field"><select class="hw-select" data-answer="2"><option value="">اختر</option><option value="0">الصديق وقت الضيق</option><option value="1">حكمة طبيب</option><option value="2">رد الجميل</option></select><div class="hw-fix"></div></div></div>
+        <div class="hw-score"></div>
+        <button class="btn btn-ghost practice-check" type="button">✅ تحقّقْ من إجاباتي</button>
+      </div>
+      <div class="section-title">السؤال الثاني: الصنف اللغوي</div>
+      <div class="practice">
+        <div class="hw-item"><div class="hw-q">قال تعالى: <span class="p2-qv" data-ref="51:15">﴿ … ﴾</span> — نوع الجمع في كلمتي (جنات وعيون) على الترتيب:</div><div class="hw-field"><select class="hw-select" data-answer="2"><option value="">اختر</option><option value="0">جمع مذكر سالم، جمع مؤنث سالم</option><option value="1">جمع مذكر سالم، جمع تكسير</option><option value="2">جمع مؤنث سالم، جمع تكسير</option><option value="3">جمع تكسير، جمع مؤنث سالم</option></select><div class="hw-fix"></div></div></div>
+        <div class="hw-item"><div class="hw-q">ما دلّ على أكثر من اثنين بزيادة واو ونون أو ياء ونون على مفرده:</div><div class="hw-field"><select class="hw-select" data-answer="0"><option value="">اختر</option><option value="0">جمع مذكر سالم</option><option value="1">جمع تكسير</option><option value="2">جمع مؤنث سالم</option><option value="3">مفرد</option></select><div class="hw-fix"></div></div></div>
+        <div class="hw-item"><div class="hw-q">الكلمة التي ليست من الأفعال الخمسة:</div><div class="hw-field"><select class="hw-select" data-answer="3"><option value="">اختر</option><option value="0">تعملين</option><option value="1">يعملون</option><option value="2">تعملان</option><option value="3">تعملن</option></select><div class="hw-fix"></div></div></div>
+        <div class="hw-score"></div>
+        <button class="btn btn-ghost practice-check" type="button">✅ تحقّقْ من إجاباتي</button>
+      </div>
+      <div class="section-title">السؤال الثالث: الوظيفة النحوية</div>
+      <div class="practice">
+        <div class="hw-item"><div class="hw-q">«محمد ذو خلق رفيع» كلمة (ذو) خبر مرفوع وعلامة رفعه:</div><div class="hw-field"><select class="hw-select" data-answer="2"><option value="">اختر</option><option value="0">الضمة</option><option value="1">الألف</option><option value="2">الواو</option><option value="3">الكسرة</option></select><div class="hw-fix"></div></div></div>
+        <div class="hw-item"><div class="hw-q">أحدّد الجملة التي يُرفع فيها المبتدأ والخبر وعلامة رفعه (الواو):</div><div class="hw-field"><select class="hw-select" data-answer="0"><option value="">اختر</option><option value="0">المتصدقون مثابون</option><option value="1">المتصدقان مثابان</option><option value="2">المتصدقات مثابات</option><option value="3">المتصدق مثاب</option></select><div class="hw-fix"></div></div></div>
+        <div class="hw-item"><div class="hw-q">«يساهم ...... في الحفاظ على البيئة» (أكمل بفاعل مناسب)</div><div class="hw-field"><select class="hw-select" data-answer="2"><option value="">اختر</option><option value="0">الولدَ</option><option value="1">الولدين</option><option value="2">الولدان</option></select><div class="hw-fix"></div></div></div>
+        <div class="hw-item"><div class="hw-q">«جمع الفلاح الثمار» — حوّل المفرد (الفلاح) إلى جمع مذكر سالم، واكتب الجملة</div><div class="hw-field"><input class="hw-input" type="text" data-answer="جمع الفلاحون الثمار.|جمع الفلاحون الثمار" placeholder="اكتب الإجابة" autocomplete="off"><div class="hw-fix"></div></div></div>
+        <div class="hw-score"></div>
+        <button class="btn btn-ghost practice-check" type="button">✅ تحقّقْ من إجاباتي</button>
+      </div>
+      <div class="section-title">السؤال الرابع: الأسلوب اللغوي</div>
+      <div class="practice">
+        <div class="hw-item"><div class="hw-q">عند النداء على المعلم نقول:</div><div class="hw-field"><select class="hw-select" data-answer="2"><option value="">اختر</option><option value="0">يا المعلم</option><option value="1">يا معلم</option><option value="2">يا أيها المعلم</option></select><div class="hw-fix"></div></div></div>
+        <div class="hw-item"><div class="hw-q">اسم يدل على أن شيئين اشتركا في صفة وزاد أحدهما على الآخر في هذه الصفة:</div><div class="hw-field"><select class="hw-select" data-answer="0"><option value="">اختر</option><option value="0">أسلوب التفضيل</option><option value="1">أسلوب التعجب</option><option value="2">أسلوب الاستفهام</option></select><div class="hw-fix"></div></div></div>
+        <div class="hw-score"></div>
+        <button class="btn btn-ghost practice-check" type="button">✅ تحقّقْ من إجاباتي</button>
+      </div>
+      <div class="section-title">السؤال الخامس: الظاهرة الإملائية</div>
+      <div class="practice">
+        <div class="hw-item"><div class="hw-q">«رؤية المملكة ٢٠٣٠» كُتبت الهمزة على الواو لأن ......</div><div class="hw-field"><select class="hw-select" data-answer="2"><option value="">اختر</option><option value="0">الهمزة مكسورة وقبلها مكسور</option><option value="1">الهمزة مفتوحة وقبلها مضموم</option><option value="2">الهمزة ساكنة وما قبلها مضموم</option></select><div class="hw-fix"></div></div></div>
+        <div class="hw-item"><div class="hw-q">أكمل: «شرّ الناس من غلب ...... صوابه»</div><div class="hw-field"><select class="hw-select" data-answer="1"><option value="">اختر</option><option value="0">خطأه</option><option value="1">خطؤه</option><option value="2">خطئه</option></select><div class="hw-fix"></div></div></div>
+        <div class="hw-item"><div class="hw-q">صوّب الخطأ في الجملة: «يَئخذ الناس حقوقهم»</div><div class="hw-field"><input class="hw-input" type="text" data-answer="يأخذ الناسُ حقوقَهم.|يأخذ|يأخذ الناس حقوقهم" placeholder="اكتب الإجابة" autocomplete="off"><div class="hw-fix"></div></div></div>
+        <div class="hw-item"><div class="hw-q">عند وصل هذه الحروف (ت – ب – ا – طُ – ءَ – ك) تُكتب:</div><div class="hw-field"><input class="hw-input" type="text" data-answer="تباطؤك|تباطؤك" placeholder="اكتب الإجابة" autocomplete="off"><div class="hw-fix"></div></div></div>
+        <div class="hw-score"></div>
+        <button class="btn btn-ghost practice-check" type="button">✅ تحقّقْ من إجاباتي</button>
+      </div>
+      <div class="section-title">السؤال السادس: الرسم الكتابي</div>
+      <div class="practice">
+        <p class="hw-q" style="margin:6px 0">أكتب ما يلي بخط النسخ</p><div class="pad-wrap"><div class="pad-guide">من حافظ على بيئته حافظ على صحته، ونظافة البيئة لك عنوان.</div><canvas class="draw-pad" width="600" height="320"></canvas><div class="pad-tools"><button type="button" class="pad-color" data-c="#1f1747" style="background:#1f1747"></button><button type="button" class="pad-color" data-c="#d63a3a" style="background:#d63a3a"></button><button type="button" class="pad-color" data-c="#2a6fb0" style="background:#2a6fb0"></button><button type="button" class="pad-color" data-c="#2f7a4f" style="background:#2f7a4f"></button><button class="btn btn-ghost pad-clear" type="button">🧽 امسحْ اللوحَ</button></div></div>
+      </div>
+      <button class="btn btn-primary p2-back" type="button" style="width:100%;margin-top:14px;">↩️ رجوع إلى النماذج</button>
+    </div>
+  </section>
+
   <!-- SCREEN 6: RESULT -->
   <section class="screen" id="screen-result">
     <div class="card result-wrap">
@@ -4501,6 +4936,8 @@ const I18N = {
     reviewSectionDesc: "7 دروس جاهزة للمراجعة",
     unit1SectionTitle: "الوحدة الأولى",
     unit1SectionDesc: "دروس الوحدة الأولى من الكتاب",
+    p2TestTitle: "اختبار الفترة الثانية",
+    p2TestDesc: "سبعة نماذج — اختر نموذجًا وابدأ",
     lessonNumU1L1: "١",
     lessonU1L1CardTitle: "الدرس الأول: اللسان",
     lessonU1L1CardDesc: "قصة الطبيب وتلميذه، وأفعال اللسان الجيدة والسيئة",
@@ -5033,6 +5470,8 @@ const I18N = {
     reviewSectionDesc: "7 lessons ready to review",
     unit1SectionTitle: "Unit 1",
     unit1SectionDesc: "Unit 1 lessons from the textbook",
+    p2TestTitle: "Second Period Test",
+    p2TestDesc: "Seven models — pick one and start",
     lessonNumU1L1: "1",
     lessonU1L1CardTitle: "Lesson 1: اللسان (The Tongue)",
     lessonU1L1CardDesc: "The doctor and his student, and the tongue's good and bad deeds",
@@ -7205,6 +7644,21 @@ document.getElementById("categoryReviewBtn").addEventListener("click", ()=>{
 document.getElementById("categoryUnit1Btn").addEventListener("click", ()=>{
   showScreen("screen-category-unit1");
 });
+
+/* ---------- اختبار الفترة الثانية ---------- */
+document.getElementById("categoryP2TestBtn").addEventListener("click", ()=>{ showScreen("screen-p2test"); });
+document.querySelectorAll(".p2-open").forEach(b=>b.addEventListener("click", ()=>{
+  const id = "screen-p2m" + b.dataset.p2;
+  showScreen(id);
+  // الآيات تُجلب من alquran.cloud ولا تُكتب باليد
+  document.querySelectorAll("#" + id + " .p2-qv:not([data-done])").forEach(el=>{
+    el.dataset.done = "1";
+    fetch("https://api.alquran.cloud/v1/ayah/" + el.dataset.ref + "/quran-uthmani").then(r=>r.json()).then(j=>{
+      el.textContent = "﴿" + j.data.text + "﴾";
+    }).catch(()=>{ el.removeAttribute("data-done"); el.textContent = "⚠️ تعذّر تحميل الآية، حدّث الصفحة"; });
+  });
+}));
+document.querySelectorAll(".p2-back").forEach(b=>b.addEventListener("click", ()=>{ document.getElementById("backBtn").click(); }));
 
 /* ---------- menu -> lesson 1 / lesson 2 ---------- */
 document.getElementById("lesson1ReviewBtn").addEventListener("click", ()=>{

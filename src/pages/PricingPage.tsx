@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import { usePackages } from '../hooks/usePackages';
 import { useAcademySettings, formatMoney } from '../hooks/useAcademySettings';
-import { PROGRAMS, ProgramId, PricePackage, unitLabel, billingLabel } from '../services/packagesService';
+import { PROGRAMS, ProgramId, PricePackage, unitLabel, billingLabel, offerDurationNote } from '../services/packagesService';
 import { Clock, CalendarDays, User, Users, GraduationCap, Gift } from 'lucide-react';
 
 interface PricingPageProps {
@@ -94,6 +94,7 @@ export const PricingPage: React.FC<PricingPageProps> = ({ navigate }) => {
         <div className="mt-6 pt-5 border-t border-[#0B3B2C]/20 space-y-2">
           {p.individualPrice !== undefined && <Row icon={User} label={tr('Individual', 'فردي')} now={p.individualPrice} was={p.individualOriginal} />}
           {p.groupPrice !== undefined && <Row icon={Users} label={tr('Group (per student)', 'مجموعة (للطالب)')} now={p.groupPrice} was={p.groupOriginal} />}
+          <p className="px-3 py-2 rounded-xl bg-red-600 text-white text-xs font-extrabold leading-relaxed">⏳ {offerDurationNote(p, isAr)}</p>
           <button
             onClick={() => navigate('register')}
             className="w-full mt-2 py-3 rounded-xl font-bold text-sm flex items-center justify-center gap-2 active:scale-95 transition-all bg-[#0B3B2C] text-white shadow-lg"

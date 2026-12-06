@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Gift, X, ArrowLeft, User, Users } from 'lucide-react';
 import { usePackages } from '../../hooks/usePackages';
 import { useAcademySettings, formatMoney } from '../../hooks/useAcademySettings';
-import { unitLabel } from '../../services/packagesService';
+import { unitLabel, offerDurationNote } from '../../services/packagesService';
 
 interface Props {
   language: string;
@@ -85,6 +85,7 @@ export const OfferBubble: React.FC<Props> = ({ language, navigate }) => {
         {offer.groupPrice !== undefined && <Row icon={Users} label={ar ? 'مجموعة (للطالب)' : 'Group (per student)'} now={offer.groupPrice} was={offer.groupOriginal} />}
         <p className="text-[10px] text-gray-400 text-end">{unit}</p>
       </div>
+      <p className="mt-2 px-2.5 py-1.5 rounded-lg bg-red-600/90 text-white text-[11px] font-bold leading-relaxed">⏳ {offerDurationNote(offer, ar)}</p>
       <button
         onClick={() => { close(); navigate('pricing'); }}
         className="mt-2 w-full py-2 rounded-xl bg-gradient-to-r from-[#C9A04F] to-[#F3E3B8] text-[#0B3B2C] font-bold text-sm flex items-center justify-center gap-1.5"

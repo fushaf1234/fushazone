@@ -3,7 +3,9 @@ import { getStoredRefCode } from '../services/referralService';
 import { useAuth } from '../context/AuthContext';
 import { useLanguage } from '../context/LanguageContext';
 import { CEFR_LEVELS_INFO, LEVEL_CODES, levelLabel } from '../data/academyData';
-import { useAcademySettings, whatsappWithText } from '../hooks/useAcademySettings';
+import { useAcademySettings, whatsappWithText, formatMoney } from '../hooks/useAcademySettings';
+import { usePackages } from '../hooks/usePackages';
+import { offerDurationNote, unitLabel } from '../services/packagesService';
 import { studentDataService } from '../services/studentDataService';
 import { CEFRLevel, LearningFormat, RegistrationFormData } from '../types';
 import { 
@@ -28,6 +30,9 @@ interface RegistrationPageProps {
 
 export const RegistrationPage: React.FC<RegistrationPageProps> = ({ navigate, initialLevel }) => {
   const contacts = useAcademySettings();
+  // العرض الحالي يظهر بوضوح في أعلى الاستمارة مع مدته
+  const { packages } = usePackages();
+  const offerPkg = packages.find((p) => p.offer && p.active !== false);
   const { t, language } = useLanguage();
   const { isAuthenticated, firebaseUser, registerVisitor, user, updateProfile } = useAuth();
   // كلمة مرور حساب الدخول: يُنشأ الحساب مع الطلب، فلا خطوة إضافية بعده
@@ -291,6 +296,27 @@ export const RegistrationPage: React.FC<RegistrationPageProps> = ({ navigate, in
               </a>
               )}
             </div>
+
+            {offerPkg && (
+              <div dir={language === 'ar' ? 'rtl' : 'ltr'} className="p-4 rounded-2xl bg-gradient-to-br from-[#E6C67E] via-[#C9A04F] to-[#B08A3A] border-2 border-[#0B3B2C]/30 space-y-2">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="px-2.5 py-0.5 rounded-full bg-[#0B3B2C] text-white text-[11px] font-bold">🎁 {language === 'ar' ? 'العرض الحالي' : 'Current offer'}</span>
+                  {(language === 'ar' ? offerPkg.offerBadgeAr : offerPkg.offerBadgeEn) && (
+                    <span className="px-2.5 py-0.5 rounded-full bg-red-600 text-white text-[11px] font-extrabold">{language === 'ar' ? offerPkg.offerBadgeAr : offerPkg.offerBadgeEn}</span>
+                  )}
+                </div>
+                <h4 className="font-bold text-base text-[#0B3B2C]">{language === 'ar' ? offerPkg.titleAr : offerPkg.titleEn}</h4>
+                <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs font-bold text-[#0B3B2C]">
+                  {offerPkg.individualPrice !== undefined && (
+                    <span>{language === 'ar' ? 'فردي: ' : 'Individual: '}<span dir="ltr">{formatMoney(offerPkg.individualPrice, contacts.currency)}</span> {unitLabel(offerPkg.unit, language === 'ar')}</span>
+                  )}
+                  {offerPkg.groupPrice !== undefined && (
+                    <span>{language === 'ar' ? 'مجموعة (للطالب): ' : 'Group (per student): '}<span dir="ltr">{formatMoney(offerPkg.groupPrice, contacts.currency)}</span> {unitLabel(offerPkg.unit, language === 'ar')}</span>
+                  )}
+                </div>
+                <p className="px-3 py-2 rounded-xl bg-red-600 text-white text-xs font-extrabold leading-relaxed">⏳ {offerDurationNote(offerPkg, language === 'ar')}</p>
+              </div>
+            )}
 
             <div className="relative text-center">
               <span className="bg-white px-4 text-xs font-bold text-gray-400 uppercase tracking-widest relative z-10">

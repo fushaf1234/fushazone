@@ -205,6 +205,10 @@ export const AdminPackagesManager: React.FC<Props> = ({ isAr, onNotice }) => {
               <input className={inputCls} dir="ltr" placeholder="30% off" value={editing.offerBadgeEn || ''} onChange={(e) => set({ offerBadgeEn: e.target.value })} />
             </div>
             <div>
+              <label className={labelCls}>{tr('Offer: discounted months from subscription start (empty = 2)', 'العرض: عدد أشهر السعر المخفّض من بداية الاشتراك (فارغ = شهران)')}</label>
+              <input type="number" min="1" className={inputCls} value={editing.offerMonths ?? ''} onChange={(e) => set({ offerMonths: numOrUndef(e.target.value) })} />
+            </div>
+            <div>
               <label className={labelCls}>{tr('Order on the page', 'الترتيب في الصفحة')}</label>
               <input type="number" className={inputCls} value={editing.order} onChange={(e) => set({ order: Number(e.target.value) || 0 })} />
             </div>

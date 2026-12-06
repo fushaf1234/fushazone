@@ -32,6 +32,7 @@ export interface PricePackage {
   offer?: boolean; // يظهر في فقاعة «العرض الحالي»
   offerBadgeAr?: string; // مثل: خصم 30%
   offerBadgeEn?: string;
+  offerMonths?: number; // مدة السعر المخفّض بالأشهر من بداية الاشتراك (فارغ = شهران)
   unit: 'month' | 'session' | 'hour';
   free?: boolean;
   featured?: boolean;
@@ -41,6 +42,16 @@ export interface PricePackage {
 }
 
 const clean = <T extends object>(obj: T): T => JSON.parse(JSON.stringify(obj));
+
+/** مدة العرض: السعر المخفّض لأول أشهر الاشتراك فقط (الافتراضي شهران) */
+export const offerMonthsOf = (p: PricePackage): number => (p.offerMonths && p.offerMonths > 0 ? p.offerMonths : 2);
+const monthsAr = (n: number) => (n === 1 ? 'شهر واحد' : n === 2 ? 'شهرين' : n <= 10 ? `${n} أشهر` : `${n} شهرًا`);
+export const offerDurationNote = (p: PricePackage, ar: boolean): string => {
+  const n = offerMonthsOf(p);
+  return ar
+    ? `السعر المخفّض لأول ${monthsAr(n)} فقط من الاشتراك، ثم يعود السعر العادي.`
+    : `Discounted price for the first ${n === 1 ? 'month' : `${n} months`} of the subscription only, then the regular price applies.`;
+};
 
 // الباقات التي اعتمدتها الإدارة (تُضاف بضغطة زر من لوحة الإدارة عندما تكون القائمة فارغة، ثم تُعدَّل من هناك)
 export const APPROVED_PACKAGES: Omit<PricePackage, 'updatedAt'>[] = [
@@ -59,6 +70,7 @@ export const APPROVED_PACKAGES: Omit<PricePackage, 'updatedAt'>[] = [
     offer: true,
     offerBadgeAr: 'خصم 30%',
     offerBadgeEn: '30% off',
+    offerMonths: 2,
     featured: true,
     order: 0,
     active: true

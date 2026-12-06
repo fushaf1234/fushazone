@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أحب اللغة العربية — المستوى الأول</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{ --teal:#2f6f68; --teal-dark:#204d48; --cream:#faf6ee; --paper:#fff; --gold:#d9a441; --red:#c0483f; --ink:#22302c; --ink-soft:#5b6a63; --line:#e4ddc9; --good:#2f7a4f; --bad:#c0483f; }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{font-family:'Cairo',sans-serif;background:var(--cream);color:var(--ink);min-height:100vh;display:flex;justify-content:center;padding:24px 14px 90px;}
+  .app{width:100%;max-width:680px;}
+  .topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;gap:8px;}
+  .brand{display:flex;align-items:center;gap:10px;}
+  .brand-badge{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#e0453a,#f39c12);color:#fff;font-weight:900;font-size:22px;display:flex;align-items:center;justify-content:center;font-family:'Amiri',serif;}
+  .brand b{display:block;font-size:17px;} .brand small{display:block;font-size:12px;color:var(--ink-soft);font-weight:600;}
+  .tb-btn{border:1.5px solid var(--line);background:#fff;color:var(--teal-dark);font-family:inherit;font-weight:800;border-radius:100px;padding:6px 14px;cursor:pointer;}
+  .card{background:var(--paper);border-radius:20px;padding:22px;box-shadow:0 8px 24px rgba(40,50,40,.07);margin-bottom:16px;}
+  .hero{text-align:center;} .hero h1{margin:0 0 4px;font-size:26px;color:var(--teal-dark);} .hero p{margin:0;color:var(--ink-soft);font-weight:600;}
+  .lessons{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:16px;}
+  .lesson-btn{border:2px solid var(--line);background:#fff;border-radius:16px;padding:12px;cursor:pointer;font-family:inherit;text-align:center;transition:transform .15s,border-color .15s;}
+  .lesson-btn:hover{transform:translateY(-3px);border-color:var(--gold);}
+  .lesson-btn .num{display:inline-flex;width:30px;height:30px;border-radius:50%;background:var(--teal);color:#fff;font-weight:800;align-items:center;justify-content:center;font-size:14px;}
+  .lesson-btn .ttl{display:block;font-size:18px;font-weight:800;margin:6px 0 2px;font-family:'Amiri',serif;}
+  .lesson-btn .lt{display:block;font-size:22px;color:var(--red);font-weight:900;letter-spacing:6px;}
+  .pill{display:inline-block;background:var(--teal);color:#fff;font-size:12.5px;font-weight:700;padding:4px 14px;border-radius:100px;margin-bottom:8px;}
+  .lesson-head{text-align:center;} .lesson-head h1{margin:4px 0;font-size:34px;font-family:'Amiri',serif;color:var(--red);}
+  .tabs{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:12px 0 4px;}
+  .tab{border:2px solid var(--line);background:#fff;border-radius:100px;padding:6px 12px;font-family:inherit;font-weight:800;font-size:13px;cursor:pointer;color:var(--teal-dark);}
+  .tab.on{background:var(--teal);border-color:var(--teal);color:#fff;}
+  .sec-title{font-weight:900;font-size:18px;color:var(--teal-dark);margin:0 0 12px;display:flex;align-items:center;gap:8px;}
+  .say{border:none;background:#fff3d6;border-radius:50%;width:34px;height:34px;cursor:pointer;font-size:16px;flex-shrink:0;}
+  .say:active{transform:scale(.92);}
+  .dlg{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;margin-bottom:8px;background:#f7f3e8;}
+  .dlg.b{background:#eef4fd;}
+  .dlg .who{font-weight:900;color:var(--red);min-width:58px;font-family:'Amiri',serif;font-size:20px;}
+  .dlg .txt{font-family:'Amiri',serif;font-size:24px;font-weight:700;flex:1;}
+  .vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;}
+  .vcard{border:2px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;cursor:pointer;text-align:center;padding:0;font-family:inherit;}
+  .vcard img{width:100%;height:110px;object-fit:contain;background:#fff;display:block;padding:6px;}
+  .vcard span{display:block;font-family:'Amiri',serif;font-size:22px;font-weight:700;padding:4px 4px 8px;border-top:2px dashed var(--line);}
+  .vcard:active{transform:scale(.97);}
+  .letter-forms{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:6px 0 14px;}
+  .lform{width:84px;height:84px;border-radius:50%;background:#ffd84d;box-shadow:inset 0 -6px 0 rgba(0,0,0,.08);display:flex;align-items:center;justify-content:center;font-family:'Amiri',serif;font-size:46px;color:var(--red);font-weight:700;}
+  .lform small{display:block;}
+  .lwords{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:14px;}
+  .lword{display:flex;align-items:center;gap:6px;background:#f7f3e8;border-radius:100px;padding:4px 6px 4px 14px;font-family:'Amiri',serif;font-size:26px;font-weight:700;}
+  .hl{color:var(--red);}
+  .syl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0;}
+  .syl button{font-family:'Amiri',serif;font-size:32px;font-weight:700;color:var(--red);background:#fff;border:2px solid var(--line);border-radius:14px;min-width:64px;padding:2px 10px;cursor:pointer;}
+  .pad-wrap{position:relative;margin-top:10px;}
+  .pad-guide{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Amiri',serif;font-size:150px;color:rgba(192,72,63,.13);pointer-events:none;letter-spacing:30px;}
+  .draw-pad{width:100%;aspect-ratio:600/300;border-radius:14px;touch-action:none;cursor:crosshair;background:repeating-linear-gradient(#fff 0 48px,#e9e3d3 48px 50px);border:2px solid var(--line);display:block;}
+  .pad-tools{display:flex;gap:8px;align-items:center;margin-top:6px;}
+  .pad-color{width:28px;height:28px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1.5px var(--line);cursor:pointer;}
+  .pad-color.on{box-shadow:0 0 0 3px var(--gold);}
+  .btn{font-family:inherit;font-weight:800;border-radius:12px;padding:10px 16px;border:none;cursor:pointer;font-size:14px;}
+  .btn-ghost{background:#fff;border:1.5px solid var(--line);color:var(--teal-dark);}
+  .btn-primary{background:var(--teal);color:#fff;}
+  .ex{border:2px solid var(--line);border-radius:16px;padding:14px;margin-bottom:14px;background:#fffdf8;}
+  .ex h3{margin:0 0 10px;font-size:16px;color:var(--teal-dark);}
+  .q{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px;border-radius:12px;background:#fff;border:1.5px solid var(--line);margin-bottom:8px;}
+  .q .qimg{width:84px;height:70px;object-fit:contain;}
+  .q .qtxt{font-family:'Amiri',serif;font-size:26px;font-weight:700;}
+  .opts{display:flex;flex-wrap:wrap;gap:8px;flex:1;justify-content:flex-start;}
+  .opt{font-family:'Amiri',serif;font-size:22px;font-weight:700;background:#fff;border:2px solid var(--line);border-radius:12px;padding:2px 14px;cursor:pointer;min-width:56px;}
+  .opt.pic{padding:4px;} .opt.pic img{width:84px;height:66px;object-fit:contain;display:block;}
+  .opt.ok{background:#e3f4e8;border-color:var(--good);} .opt.bad{background:#fbe6e3;border-color:var(--bad);}
+  .opt:disabled{cursor:default;}
+  .tok{font-family:'Amiri',serif;font-size:24px;font-weight:700;background:#fff;border:2px solid var(--line);border-radius:12px;padding:2px 12px;cursor:pointer;}
+  .tok.on{background:#fff3d6;border-color:var(--gold);} .tok.ok{background:#e3f4e8;border-color:var(--good);} .tok.bad{background:#fbe6e3;border-color:var(--bad);} .tok.miss{border-style:dashed;border-color:var(--bad);}
+  .score{margin-top:8px;font-weight:900;color:var(--teal-dark);text-align:center;}
+  .total{position:sticky;bottom:10px;background:var(--teal-dark);color:#fff;border-radius:100px;padding:8px 16px;text-align:center;font-weight:900;margin-top:10px;}
+  .reveal{border:2px dashed var(--gold);background:#fdf6e3;border-radius:14px;padding:12px;margin-bottom:8px;cursor:pointer;}
+  .reveal .ans{display:none;font-family:'Amiri',serif;font-size:22px;font-weight:700;margin-top:6px;color:#8a6416;}
+  .reveal.open .ans{display:block;}
+  .pages img{width:100%;border-radius:12px;margin-bottom:10px;border:1px solid var(--line);}
+  details summary{cursor:pointer;font-weight:900;color:var(--teal-dark);padding:6px 0;}
+  .note{font-size:12.5px;color:var(--ink-soft);font-weight:600;margin:0 0 10px;}
+  .mem{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;}
+  .mem button{aspect-ratio:1;border-radius:14px;border:2px solid var(--line);background:linear-gradient(135deg,#2f6f68,#3f8f86);cursor:pointer;font-family:'Amiri',serif;font-size:20px;font-weight:700;color:transparent;padding:4px;overflow:hidden;}
+  .mem button img{width:100%;height:100%;object-fit:contain;visibility:hidden;}
+  .mem button.open,.mem button.done{background:#fff;color:var(--ink);} .mem button.open img,.mem button.done img{visibility:visible;}
+  .mem button.done{border-color:var(--good);opacity:.75;}
+  @media (max-width:420px){ .mem{grid-template-columns:repeat(3,1fr);} .lform{width:70px;height:70px;font-size:38px;} }
+  html[dir=ltr] .brand-text, html[dir=ltr] .sec-title, html[dir=ltr] .ex h3{direction:ltr;}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="topbar">
+    <div class="brand">
+      <div class="brand-badge">أ</div>
+      <div class="brand-text"><b data-t="brand">أحب اللغة العربية</b><small data-t="level">المستوى الأول — ٦ إلى ٧ سنوات</small></div>
+    </div>
+    <button class="tb-btn" id="langBtn" type="button">EN</button>
+  </div>
+  <div id="app"></div>
+</div>
+
+<a id="fzBack" href="/#/curriculum" style="position:fixed;bottom:16px;inset-inline-start:16px;z-index:60;display:inline-flex;align-items:center;gap:6px;padding:12px 18px;border-radius:999px;background:#0B3B2C;color:#F3E3B8;font-weight:800;font-size:15px;text-decoration:none;box-shadow:0 8px 22px rgba(0,0,0,.28);border:2px solid #C9A24B;font-family:inherit">→ رجوع</a>
+
+<script src="ahb1-data.js?v=1"></script>
+<script>
+(function(){
+  var D = window.AHB1 || [];
+  var app = document.getElementById('app');
+  var en = false;
+  var T = {
+    brand:['أحب اللغة العربية','I Love Arabic'], level:['المستوى الأول — ٦ إلى ٧ سنوات','Level 1 — ages 6–7'],
+    homeT:['دروس المستوى الأول','Level 1 lessons'], homeP:['اختر درسًا لتبدأ','Choose a lesson to start'],
+    lesson:['الدرس','Lesson'], back:['→ رجوع','← Back'], backHome:['↩️ رجوع إلى الدروس','↩️ Back to lessons'],
+    tDialog:['الحوار','Dialogue'], tVocab:['المفردات','Vocabulary'], tTalk:['الكلام','Speaking'], tLetters:['الأصوات والحروف','Sounds & letters'],
+    tGames:['ألعاب','Games'], tEx:['تمارين','Exercises'], tPages:['صفحات الكتاب','Book pages'],
+    dialogNote:['انظر واستمع وردّد. اضغط 🔊 لتسمع الجملة.','Look, listen and repeat. Tap 🔊 to hear the sentence.'],
+    vocabNote:['المس الصورة لتسمع الكلمة.','Tap a picture to hear the word.'],
+    talkNote:['تبادل الحوار مع صديقك.','Practise the dialogue with a friend.'],
+    forms:['أشكال الحرف','Letter shapes'], read:['أقرأ: المس المقطع لتسمعه','Read: tap a syllable to hear it'],
+    write:['أكتب الحرف بإصبعي','Write the letter with your finger'], clear:['🧽 امسح','🧽 Clear'],
+    memT:['لعبة الذاكرة: طابق الصورة مع كلمتها','Memory game: match each picture with its word'], memAgain:['🔄 العب مرة أخرى','🔄 Play again'], memDone:['أحسنت! أنهيت اللعبة 🎉','Well done! You finished 🎉'],
+    exListen:['فهم المسموع: اضغط 🔊، ثم اختر الصورة التي سمعت اسمها','Listening: tap 🔊, then choose the picture you heard'],
+    exListenNoTts:['اقرأ الكلمة، ثم اختر صورتها','Read the word, then choose its picture'],
+    exPic:['المفردات: اختر الكلمة المناسبة للصورة','Vocabulary: choose the word for the picture'],
+    exPos:['أين صوت ({L}) في الكلمة؟ في أولها، أم وسطها، أم آخرها؟','Where is the sound ({L}) in the word: start, middle or end?'],
+    exFind:['الإدراك البصري: المس كل كلمة فيها حرف ({L})، ثم اضغط «تحقّق»','Find every word that has the letter ({L}), then press "Check"'],
+    exFill:['الكتابة: اختر الحرف الناقص','Writing: choose the missing letter'],
+    exOral:['التعبير الشفهي: كوّن جملًا كما في المثال (المس لترى المثال)','Speaking: make sentences like the example (tap to see it)'],
+    first:['أول','start'], mid:['وسط','middle'], last:['آخر','end'],
+    check:['✅ تحقّق','✅ Check'], again:['🔄 أعد التمارين','🔄 Redo exercises'],
+    score:['نتيجتك: {s} من {t}','Your score: {s} of {t}'], great:['ممتاز! 🌟','Excellent! 🌟'],
+    pagesBook:['كتاب التلميذ','Student book'], pagesWork:['كراسة التمارين','Workbook'],
+    noTts:['جهازك لا يدعم النطق الصوتي بالعربية؛ اقرأ الكلمات بنفسك.','Your device has no Arabic voice; read the words yourself.']
+  };
+  function t(k, r){ var s = T[k] ? T[k][en ? 1 : 0] : k; if(r) Object.keys(r).forEach(function(x){ s = s.replace('{' + x + '}', r[x]); }); return s; }
+  function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function ar(n){ return String(n).replace(/\d/g, function(d){ return '٠١٢٣٤٥٦٧٨٩'[d]; }); }
+  function shuffle(a){ a = a.slice(); for(var i = a.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)), x = a[i]; a[i] = a[j]; a[j] = x; } return a; }
+  var HARAKAT = /[ً-ْٰـ]/g;
+  function bare(w){ return String(w).replace(HARAKAT, ''); }
+  // الحروف التي لا تتصل بما بعدها
+  var NOJOIN = 'اأإآدذرزوؤة';
+  function forms(l){ var j = NOJOIN.indexOf(l) < 0; return j ? [l + 'ـ', 'ـ' + l + 'ـ', 'ـ' + l] : [l, 'ـ' + l]; }
+  function same(a, b){ var n = function(c){ return 'أإآء'.indexOf(c) >= 0 ? 'ا' : c; }; return a === b || n(a) === n(b) && 'أإآءا'.indexOf(b) >= 0 && 'أإآءا'.indexOf(a) >= 0 && (b !== 'ا' || a === 'ا'); }
+  function hasL(w, l){ return bare(w).split('').some(function(c){ return c === l || (l === 'أ' && 'أإآء'.indexOf(c) >= 0) || (l === 'ء' && 'ءأإؤئ'.indexOf(c) >= 0); }); }
+  function isL(c, l){ return c === l || (l === 'أ' && 'أإآء'.indexOf(c) >= 0) || (l === 'ء' && 'ءأإؤئ'.indexOf(c) >= 0); }
+  // يلوّن الحرف (مع حركاته) بالأحمر
+  function hl(w, l){
+    var out = '', i = 0, s = String(w);
+    while(i < s.length){
+      var c = s[i], j = i + 1; while(j < s.length && /[ً-ْٰ]/.test(s[j])) j++;
+      var seg = s.slice(i, j); out += isL(c, l) ? '<span class="hl">' + esc(seg) + '</span>' : esc(seg); i = j;
+    }
+    return out;
+  }
+  function pos(w, l){
+    var b = bare(w).replace(/^ال/, ''), idx = -1;
+    for(var i = 0; i < b.length; i++) if(isL(b[i], l)){ idx = i; break; }
+    if(idx < 0) return null; if(idx === 0) return 'first'; if(idx === b.length - 1 || (idx === b.length - 2 && b[b.length - 1] === 'ة' && false)) return 'last'; return 'mid';
+  }
+
+  /* ---------- النطق الصوتي (من الجهاز) ---------- */
+  var VOICE = null, TTS = 'speechSynthesis' in window;
+  function pickVoice(){ if(!TTS) return; var v = speechSynthesis.getVoices().filter(function(x){ return /^ar/i.test(x.lang); }); VOICE = v[0] || null; }
+  if(TTS){ pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+  function say(txt){
+    if(!TTS) return;
+    try { speechSynthesis.cancel(); var u = new SpeechSynthesisUtterance(txt); u.lang = 'ar-SA'; if(VOICE) u.voice = VOICE; u.rate = .8; speechSynthesis.speak(u); } catch(e){}
+  }
+  function hasVoice(){ return TTS && (VOICE || speechSynthesis.getVoices().length === 0); }
+  function sayBtn(txt){ return TTS ? '<button type="button" class="say" data-say="' + esc(txt) + '" aria-label="🔊">🔊</button>' : ''; }
+
+  /* ---------- الشاشات ---------- */
+  var view = { s:'home' }, tab = 'dialog';
+  function go(v){ view = v; if(v.s === 'lesson') tab = v.tab || 'dialog'; try { history.pushState(v, '', v.s === 'lesson' ? '#l' + v.n : '#'); } catch(e){} render(); window.scrollTo({ top:0, behavior:'smooth' }); }
+  window.addEventListener('popstate', function(e){ view = (e.state && e.state.s) ? e.state : { s:'home' }; if(view.s === 'lesson') tab = 'dialog'; render(); });
+
+  function home(){
+    var h = '<div class="card hero"><h1>' + t('homeT') + '</h1><p>' + t('homeP') + '</p><div class="lessons">';
+    D.forEach(function(L){
+      h += '<button class="lesson-btn" type="button" data-go="' + L.n + '"><span class="num">' + ar(L.n) + '</span><span class="ttl">' + esc(L.title) + '</span><span class="lt">' + L.letters.map(function(x){ return esc(x.l); }).join(' ') + '</span></button>';
+    });
+    return h + '</div></div>';
+  }
+
+  var TABS = [['dialog','tDialog'],['vocab','tVocab'],['talk','tTalk'],['letters','tLetters'],['games','tGames'],['ex','tEx'],['pages','tPages']];
+  function lessonView(L){
+    var h = '<div class="card lesson-head"><span class="pill">' + t('lesson') + ' ' + ar(L.n) + '</span><h1>' + esc(L.title) + '</h1><div class="tabs">';
+    TABS.forEach(function(x){ h += '<button type="button" class="tab' + (tab === x[0] ? ' on' : '') + '" data-tab="' + x[0] + '">' + t(x[1]) + '</button>'; });
+    h += '</div></div><div class="card" id="pane">' + pane(L) + '</div>';
+    h += '<button class="btn btn-primary" type="button" data-home="1" style="width:100%">' + t('backHome') + '</button>';
+    return h;
+  }
+
+  function pane(L){
+    if(tab === 'dialog'){
+      var h = '<div class="sec-title">💬 ' + t('tDialog') + '</div><p class="note">' + t('dialogNote') + '</p>', who = {};
+      L.dialog.forEach(function(d){ if(!(d[0] in who)) who[d[0]] = Object.keys(who).length % 2; h += '<div class="dlg' + (who[d[0]] ? ' b' : '') + '"><span class="who">' + esc(d[0]) + ':</span><span class="txt">' + esc(d[1]) + '</span>' + sayBtn(d[1]) + '</div>'; });
+      return h;
+    }
+    if(tab === 'vocab'){
+      var h = '<div class="sec-title">🖼️ ' + t('tVocab') + '</div><p class="note">' + t('vocabNote') + '</p><div class="vgrid">';
+      L.vocab.forEach(function(v){ h += '<button type="button" class="vcard" data-say="' + esc(v[0]) + '"><img src="ahb1/' + v[1] + '" alt="" loading="lazy"><span>' + esc(v[0]) + '</span></button>'; });
+      return h + '</div>';
+    }
+    if(tab === 'talk'){
+      var h = '<div class="sec-title">🗣️ ' + t('tTalk') + '</div><p class="note">' + t('talkNote') + '</p>';
+      L.talk.forEach(function(g){ g.forEach(function(s, i){ h += '<div class="dlg' + (i % 2 ? ' b' : '') + '"><span class="who">' + (i % 2 ? '—' : '—') + '</span><span class="txt">' + esc(s) + '</span>' + sayBtn(s) + '</div>'; }); h += '<div style="height:8px"></div>'; });
+      return h;
+    }
+    if(tab === 'letters'){
+      var h = '';
+      L.letters.forEach(function(x, k){
+        h += '<div class="sec-title">🔤 ' + t('tLetters') + ': <span class="hl" style="font-family:Amiri,serif;font-size:30px">' + esc(x.l) + '</span></div>';
+        h += '<div class="letter-forms">' + forms(x.l).map(function(f){ return '<div class="lform">' + esc(f) + '</div>'; }).join('') + '</div>';
+        h += '<div class="lwords">' + x.words.map(function(w){ return '<span class="lword"><span>' + hl(w, x.l) + '</span>' + sayBtn(w) + '</span>'; }).join('') + '</div>';
+        var base = x.l === 'ء' ? 'أ' : x.l;
+        var syl = [base + 'َ', base + 'ُ', base + 'ِ', base + 'ا', base + 'و', base + 'ي'];
+        h += '<p class="note">' + t('read') + '</p><div class="syl">' + syl.map(function(s){ return '<button type="button" data-say="' + esc(s) + '">' + esc(s) + '</button>'; }).join('') + '</div>';
+        h += '<p class="note" style="margin-top:12px">✍️ ' + t('write') + '</p>' + pad(x.l);
+        if(k < L.letters.length - 1) h += '<hr style="border:none;border-top:2px dashed var(--line);margin:22px 0">';
+      });
+      return h;
+    }
+    if(tab === 'games') return '<div class="sec-title">🧠 ' + t('memT') + '</div><div class="mem" id="mem"></div><div class="score" id="memMsg"></div><button class="btn btn-ghost" type="button" data-mem="1" style="width:100%;margin-top:10px">' + t('memAgain') + '</button>';
+    if(tab === 'ex') return exercises(L);
+    if(tab === 'pages'){
+      var h = '<div class="sec-title">📖 ' + t('tPages') + '</div><details open><summary>' + t('pagesBook') + '</summary><div class="pages">';
+      L.bpages.forEach(function(p){ h += '<img loading="lazy" src="ahb1/b' + (p < 10 ? '0' : '') + p + '.webp" alt="">'; });
+      h += '</div></details><details><summary>' + t('pagesWork') + '</summary><div class="pages">';
+      L.wpages.forEach(function(p){ h += '<img loading="lazy" src="ahb1/w' + (p < 10 ? '0' : '') + p + '.webp" alt="">'; });
+      return h + '</div></details>';
+    }
+    return '';
+  }
+  function pad(l){
+    var cols = ['#1f1747','#d63a3a','#2a6fb0','#2f7a4f'];
+    return '<div class="pad-wrap"><div class="pad-guide">' + esc(l) + ' ' + esc(l) + '</div><canvas class="draw-pad" width="600" height="300"></canvas></div><div class="pad-tools">' +
+      cols.map(function(c, i){ return '<button type="button" class="pad-color' + (i ? '' : ' on') + '" data-c="' + c + '" style="background:' + c + '"></button>'; }).join('') +
+      '<button type="button" class="btn btn-ghost pad-clear">' + t('clear') + '</button></div>';
+  }
+  function bindPads(root){
+    root.querySelectorAll('.draw-pad').forEach(function(cv){
+      var ctx = cv.getContext('2d'), drawing = false, color = '#1f1747';
+      ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.lineWidth = 9;
+      var P = function(e){ var r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * cv.width / r.width, (e.clientY - r.top) * cv.height / r.height]; };
+      cv.addEventListener('pointerdown', function(e){ drawing = true; cv.setPointerCapture(e.pointerId); var p = P(e); ctx.strokeStyle = color; ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.lineTo(p[0] + .1, p[1] + .1); ctx.stroke(); });
+      cv.addEventListener('pointermove', function(e){ if(!drawing) return; var p = P(e); ctx.lineTo(p[0], p[1]); ctx.stroke(); });
+      ['pointerup','pointercancel','pointerleave'].forEach(function(ev){ cv.addEventListener(ev, function(){ drawing = false; }); });
+      var tools = cv.parentNode.nextElementSibling;
+      tools.querySelectorAll('.pad-color').forEach(function(b){ b.addEventListener('click', function(){ color = b.dataset.c; tools.querySelectorAll('.pad-color').forEach(function(x){ x.classList.toggle('on', x === b); }); }); });
+      tools.querySelector('.pad-clear').addEventListener('click', function(){ ctx.clearRect(0, 0, cv.width, cv.height); });
+    });
+  }
+
+  /* ---------- لعبة الذاكرة ---------- */
+  function memory(L){
+    var box = document.getElementById('mem'); if(!box) return;
+    var pick = shuffle(L.vocab.filter(function(v){ return v[0].indexOf(' ') < 0; })).slice(0, 6), cards = [];
+    pick.forEach(function(v, i){ cards.push({ id:i, h:'<img src="ahb1/' + v[1] + '" alt="">' }); cards.push({ id:i, h:esc(v[0]), w:v[0] }); });
+    cards = shuffle(cards); box.innerHTML = cards.map(function(c, i){ return '<button type="button" data-i="' + i + '">' + c.h + '</button>'; }).join('');
+    var open = [], done = 0, busy = false; document.getElementById('memMsg').textContent = '';
+    box.onclick = function(e){
+      var b = e.target.closest('button'); if(!b || busy || b.classList.contains('open') || b.classList.contains('done')) return;
+      var c = cards[+b.dataset.i]; b.classList.add('open'); if(c.w) say(c.w); open.push(b);
+      if(open.length === 2){
+        var a = cards[+open[0].dataset.i], z = cards[+open[1].dataset.i];
+        if(a.id === z.id){ open.forEach(function(x){ x.classList.remove('open'); x.classList.add('done'); }); open = []; done++; if(done === pick.length) document.getElementById('memMsg').textContent = t('memDone'); }
+        else { busy = true; setTimeout(function(){ open.forEach(function(x){ x.classList.remove('open'); }); open = []; busy = false; }, 900); }
+      }
+    };
+  }
+
+  /* ---------- التمارين (تُولَّد من مفردات الدرس وحروفه) ---------- */
+  var EX = null;
+  function exercises(L){
+    EX = { items:[] };
+    var V = L.vocab.filter(function(v){ return v[0].indexOf(' ') < 0; }), h = '', voice = TTS;
+    function add(q){ EX.items.push(q); return EX.items.length - 1; }
+    function optsHtml(id, list, isPic){ return '<div class="opts">' + list.map(function(o, k){ return '<button type="button" class="opt' + (isPic ? ' pic' : '') + '" data-q="' + id + '" data-k="' + k + '">' + (isPic ? '<img src="ahb1/' + o + '" alt="">' : esc(o)) + '</button>'; }).join('') + '</div>'; }
+    // ١) فهم المسموع
+    h += '<div class="ex"><h3>👂 ' + (voice ? t('exListen') : t('exListenNoTts')) + '</h3>';
+    shuffle(V).slice(0, 4).forEach(function(v){
+      var others = shuffle(V.filter(function(x){ return x !== v; })).slice(0, 2), list = shuffle([v].concat(others)), id = add({ a:list.indexOf(v) });
+      h += '<div class="q">' + (voice ? sayBtn(v[0]) : '<span class="qtxt">' + esc(v[0]) + '</span>') + optsHtml(id, list.map(function(x){ return x[1]; }), true) + '</div>';
+    });
+    h += '</div>';
+    // ٢) الصورة والكلمة
+    h += '<div class="ex"><h3>🖼️ ' + t('exPic') + '</h3>';
+    shuffle(V).slice(0, 4).forEach(function(v){
+      var others = shuffle(V.filter(function(x){ return x !== v; })).slice(0, 2), list = shuffle([v].concat(others)), id = add({ a:list.indexOf(v) });
+      h += '<div class="q"><img class="qimg" src="ahb1/' + v[1] + '" alt="">' + optsHtml(id, list.map(function(x){ return x[0]; })) + '</div>';
+    });
+    h += '</div>';
+    var allL = []; D.forEach(function(x){ if(x.n <= L.n) x.letters.forEach(function(y){ allL.push(y.l); }); });
+    L.letters.forEach(function(x){
+      // ٣) مكان الصوت
+      var pw = []; V.forEach(function(v){ if(pos(v[0], x.l)) pw.push({ w:v[0], img:v[1] }); });
+      x.words.concat(x.fill || []).forEach(function(w){ if(pos(w, x.l) && !pw.some(function(p){ return bare(p.w) === bare(w); })) pw.push({ w:w }); });
+      pw = shuffle(pw).slice(0, 4);
+      if(pw.length){
+        h += '<div class="ex"><h3>📍 ' + t('exPos', { L:x.l }) + '</h3>';
+        pw.forEach(function(p){
+          var keys = ['first','mid','last'], id = add({ a:keys.indexOf(pos(p.w, x.l)) });
+          h += '<div class="q">' + (p.img ? '<img class="qimg" src="ahb1/' + p.img + '" alt="">' : '') + '<span class="qtxt">' + esc(p.w) + '</span>' + sayBtn(p.w) + optsHtml(id, keys.map(function(k){ return t(k); })) + '</div>';
+        });
+        h += '</div>';
+      }
+      // ٤) الإدراك البصري
+      if(x.find && x.find.length){
+        var fid = add({ find:true, l:x.l, words:shuffle(x.find) });
+        h += '<div class="ex"><h3>👁️ ' + t('exFind', { L:x.l }) + '</h3><div class="opts" data-find="' + fid + '">' +
+          EX.items[fid].words.map(function(w, k){ return '<button type="button" class="tok" data-k="' + k + '">' + esc(w) + '</button>'; }).join('') +
+          '</div><button type="button" class="btn btn-ghost" data-findchk="' + fid + '" style="margin-top:8px">' + t('check') + '</button><div class="score" id="fs' + fid + '"></div></div>';
+      }
+      // ٥) الحرف الناقص
+      var fw = (x.fill || x.words).filter(function(w){ return hasL(w, x.l); }).slice(0, 5);
+      if(fw.length){
+        h += '<div class="ex"><h3>✏️ ' + t('exFill') + '</h3>';
+        fw.forEach(function(w){
+          var masked = '', s = String(w), i = 0, did = false;
+          while(i < s.length){ var c = s[i], j = i + 1; while(j < s.length && /[ً-ْٰ]/.test(s[j])) j++; if(!did && isL(c, x.l)){ masked += '<span class="hl">◌</span>'; did = true; } else masked += esc(s.slice(i, j)); i = j; }
+          var pool = shuffle(allL.filter(function(y){ return y !== x.l && !hasL(w, y); })).slice(0, 2), list = shuffle([x.l].concat(pool)), id = add({ a:list.indexOf(x.l) });
+          h += '<div class="q"><span class="qtxt">' + masked + '</span>' + sayBtn(w) + optsHtml(id, list) + '</div>';
+        });
+        h += '</div>';
+      }
+    });
+    // ٦) التعبير الشفهي
+    if(L.oral && L.oral.length){
+      h += '<div class="ex"><h3>🗣️ ' + t('exOral') + '</h3>' + L.oral.map(function(o){ return '<div class="reveal"><b>' + (en ? 'Example' : 'المثال') + '</b><div class="ans">' + esc(o) + '</div></div>'; }).join('') + '</div>';
+    }
+    EX.total = EX.items.reduce(function(n, q){ return n + (q.find ? 1 : 1); }, 0); EX.got = 0; EX.done = {};
+    h = '<div class="sec-title">📝 ' + t('tEx') + '</div>' + h + '<div class="total" id="exTotal">' + t('score', { s:ar(0), t:ar(EX.total) }) + '</div><button type="button" class="btn btn-ghost" data-redo="1" style="width:100%;margin-top:10px">' + t('again') + '</button>';
+    return h;
+  }
+  function updTotal(){ var el = document.getElementById('exTotal'); if(el) el.textContent = t('score', { s:ar(EX.got), t:ar(EX.total) }) + (EX.got === EX.total ? ' — ' + t('great') : ''); }
+
+  function render(){
+    document.documentElement.lang = en ? 'en' : 'ar'; document.documentElement.dir = en ? 'ltr' : 'rtl';
+    document.querySelectorAll('[data-t]').forEach(function(el){ el.textContent = t(el.dataset.t); });
+    document.getElementById('fzBack').textContent = t('back');
+    if(view.s === 'lesson'){
+      var L = D.filter(function(x){ return x.n === view.n; })[0];
+      if(!L){ view = { s:'home' }; return render(); }
+      app.innerHTML = lessonView(L); bindPads(app); if(tab === 'games') memory(L);
+    } else app.innerHTML = home();
+  }
+
+  app.addEventListener('click', function(e){
+    var b;
+    if((b = e.target.closest('[data-say]'))){ say(b.dataset.say); if(!b.classList.contains('opt')) return; }
+    if((b = e.target.closest('[data-go]'))) return go({ s:'lesson', n:+b.dataset.go });
+    if((b = e.target.closest('[data-home]'))) return go({ s:'home' });
+    if((b = e.target.closest('[data-tab]'))){ tab = b.dataset.tab; var L = D.filter(function(x){ return x.n === view.n; })[0]; app.innerHTML = lessonView(L); bindPads(app); if(tab === 'games') memory(L); return; }
+    if((b = e.target.closest('[data-mem]'))){ memory(D.filter(function(x){ return x.n === view.n; })[0]); return; }
+    if((b = e.target.closest('[data-redo]'))){ var L2 = D.filter(function(x){ return x.n === view.n; })[0]; document.getElementById('pane').innerHTML = exercises(L2); return; }
+    if((b = e.target.closest('.reveal'))){ b.classList.toggle('open'); return; }
+    if((b = e.target.closest('.opt'))){
+      var id = +b.dataset.q, q = EX.items[id]; if(EX.done[id]) return; EX.done[id] = true;
+      var ok = +b.dataset.k === q.a; b.classList.add(ok ? 'ok' : 'bad');
+      b.parentNode.querySelectorAll('.opt').forEach(function(x){ x.disabled = true; if(+x.dataset.k === q.a) x.classList.add('ok'); });
+      if(ok) EX.got++; updTotal(); return;
+    }
+    if((b = e.target.closest('.tok'))){ var box = b.closest('[data-find]'); if(EX.done[+box.dataset.find]) return; b.classList.toggle('on'); return; }
+    if((b = e.target.closest('[data-findchk]'))){
+      var fid = +b.dataset.findchk, fq = EX.items[fid], fb = app.querySelector('[data-find="' + fid + '"]'); if(EX.done[fid]) return; EX.done[fid] = true;
+      var all = true;
+      fb.querySelectorAll('.tok').forEach(function(tk){ var w = fq.words[+tk.dataset.k], should = hasL(w, fq.l), on = tk.classList.contains('on');
+        tk.classList.remove('on'); if(should && on) tk.classList.add('ok'); else if(!should && on){ tk.classList.add('bad'); all = false; } else if(should && !on){ tk.classList.add('miss'); all = false; }
+        if(should) tk.innerHTML = hl(w, fq.l); });
+      if(all) EX.got++; document.getElementById('fs' + fid).textContent = all ? t('great') : '✗'; b.disabled = true; updTotal(); return;
+    }
+  });
+  document.getElementById('langBtn').onclick = function(){ en = !en; this.textContent = en ? 'ع' : 'EN'; render(); };
+  var m = /^#l(\d+)$/.exec(location.hash); if(m) { view = { s:'lesson', n:+m[1] }; }
+  try { history.replaceState(view, '', location.hash || '#'); } catch(e){}
+  render();
+  (function(){ var b = document.getElementById('fzBack'); b.addEventListener('click', function(e){ if(view.s === 'lesson'){ e.preventDefault(); go({ s:'home' }); return; } try{ if(document.referrer && new URL(document.referrer).origin === location.origin && history.length > 1){ e.preventDefault(); history.back(); } }catch(x){} }); })();
+})();
+</script>
+<script src="/quran-kids/access.js"></script>
+<script>if(window.FZAccess) FZAccess.guard();</script>
+</body>
+</html>

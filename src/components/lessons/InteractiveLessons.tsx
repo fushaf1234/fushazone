@@ -26,7 +26,7 @@ const LESSON_TRACKS: LessonTrack[] = [
     id: 'arabic', icon: Languages, ar: 'العربية للناطقين بغيرها', en: 'Arabic for Non-Native Speakers',
     descAr: 'مناهج معتمدة لتعليم العربية لغير العرب.', descEn: 'Established curricula for teaching Arabic to non-Arabs.',
     items: [
-      { ar: 'منهج أحب العربية', en: "'I Love Arabic' Curriculum" },
+      { ar: 'منهج أحب العربية – المستوى الأول', en: "'I Love Arabic' Curriculum – Level 1", href: '/quran-kids/ahb1.html', noteAr: 'الحوار والمفردات والحروف مع ألعاب وتمارين', noteEn: 'Dialogues, vocabulary and letters with games and exercises' },
       { ar: 'منهج المدينة', en: 'Madinah Arabic Curriculum' },
       { ar: 'العربية بين يديك – اختبار تحديد المستوى (المستوى الثالث)', en: "Arabic Between Your Hands – Placement Test (Level 3)", href: '/quran-kids/abyy3-placement.html', noteAr: 'المفردات، القواعد، القراءة، الكتابة، الثقافة', noteEn: 'Vocabulary, grammar, reading, writing, culture' },
       { ar: 'العربية بين يديك – المستوى الثالث – الجزء الأول', en: "Arabic Between Your Hands – Level 3 – Part 1", href: '/quran-kids/abyy3-1.html', noteAr: 'ثماني وحدات مع تسجيلات الاستماع', noteEn: 'Eight units with listening recordings' }

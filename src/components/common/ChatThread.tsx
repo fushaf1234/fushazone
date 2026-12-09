@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Send, Flag, Trash2, MicOff, Loader2 } from 'lucide-react';
+import { Send, Flag, Trash2, MicOff, Loader2, ImagePlus, X } from 'lucide-react';
+import { compressImage } from '../../services/chatService';
 import { StudentMessage } from '../../services/studentHubService';
 import { VoiceRecorder, MessageAudioPlayer, RecordedAudio } from './VoiceRecorder';
 
@@ -14,8 +15,10 @@ export interface Bubble {
   at: string;
   audioParts?: number;
   audioSeconds?: number;
+  image?: string;
 }
 
+const IMAGE_TEXT = '🖼️ صورة';
 const DELETED_AUDIO_TEXTS = ['🎙️ رسالة صوتية', '🎙️ رد صوتي'];
 
 // تحويل مستندات الرسائل إلى فقاعات مرتبة زمنيًا
@@ -30,7 +33,8 @@ export const toBubbles = (items: StudentMessage[]): Bubble[] => {
       text: m.message,
       at: m.submittedAt || '',
       audioParts: m.audioParts,
-      audioSeconds: m.audioSeconds
+      audioSeconds: m.audioSeconds,
+      image: m.imageDataUrl
     });
     if (m.reply) {
       out.push({
@@ -63,7 +67,7 @@ interface Props {
   title: string;
   subtitle?: string;
   emptyText?: string;
-  onSend: (text: string, audio: RecordedAudio | null) => Promise<void>;
+  onSend: (text: string, audio: RecordedAudio | null, image?: string | null) => Promise<void>;
   // الأكاديمية فقط
   moderator?: boolean;
   onDeleteAudio?: (b: Bubble) => Promise<void>;
@@ -92,6 +96,8 @@ export const ChatThread: React.FC<Props> = ({
 }) => {
   const [text, setText] = useState('');
   const [audio, setAudio] = useState<RecordedAudio | null>(null);
+  const [image, setImage] = useState<string | null>(null);
+  const [viewImg, setViewImg] = useState<string | null>(null);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState('');
   const [busyKey, setBusyKey] = useState('');
@@ -102,14 +108,25 @@ export const ChatThread: React.FC<Props> = ({
     endRef.current?.scrollIntoView({ block: 'end' });
   }, [bubbles.length]);
 
+  const pickImage = async (f?: File) => {
+    if (!f) return;
+    setError('');
+    try {
+      setImage(await compressImage(f));
+    } catch {
+      setError(isAr ? 'تعذّر تجهيز الصورة؛ {جرّب|جرّبي} صورة أصغر.' : 'Could not prepare the image; try a smaller one.');
+    }
+  };
+
   const send = async () => {
-    if ((!text.trim() && !audio) || sending) return;
+    if ((!text.trim() && !audio && !image) || sending) return;
     setSending(true);
     setError('');
     try {
-      await onSend(text, audio);
+      await onSend(text, audio, image);
       setText('');
       setAudio(null);
+      setImage(null);
     } catch (err: any) {
       console.error(err);
       setError(
@@ -149,7 +166,7 @@ export const ChatThread: React.FC<Props> = ({
         )}
         {bubbles.map((b) => {
           const mine = b.from === me;
-          const showText = !(b.audioParts && DELETED_AUDIO_TEXTS.includes(b.text));
+          const showText = !(b.audioParts && DELETED_AUDIO_TEXTS.includes(b.text)) && !(b.image && b.text === IMAGE_TEXT);
           const audioGone = !b.audioParts && b.msg.audioDeleted && DELETED_AUDIO_TEXTS.includes(b.text);
           return (
             <div key={b.key} className={`flex ${mine ? 'justify-end' : 'justify-start'}`}>
@@ -160,6 +177,11 @@ export const ChatThread: React.FC<Props> = ({
               >
                 {!mine && <div className={`text-[10px] font-bold ${b.from === 'academy' ? 'text-[#9A772E]' : b.from === 'teacher' ? 'text-indigo-700' : 'text-emerald-700'}`}>{b.from === 'student' ? b.msg.name || who(b.from) : who(b.from)}</div>}
                 {mine && me !== 'student' && b.from !== 'student' && <div className="text-[10px] font-bold text-gray-500">{who(b.from)}</div>}
+                {b.image ? (
+                  <button type="button" onClick={() => setViewImg(b.image!)} className="block">
+                    <img src={b.image} alt="" className="rounded-xl max-h-60 w-auto object-contain bg-white" loading="lazy" />
+                  </button>
+                ) : null}
                 {b.audioParts ? (
                   <MessageAudioPlayer messageId={b.msg.id} kind={b.isReply ? 'reply' : 'msg'} parts={b.audioParts} seconds={b.audioSeconds} isAr={isAr} />
                 ) : null}
@@ -209,8 +231,28 @@ export const ChatThread: React.FC<Props> = ({
         <div ref={endRef} />
       </div>
 
+      {viewImg && (
+        <div className="fixed inset-0 z-[80] bg-black/80 flex items-center justify-center p-4" onClick={() => setViewImg(null)}>
+          <img src={viewImg} alt="" className="max-w-full max-h-full rounded-xl" />
+          <button type="button" className="absolute top-4 end-4 w-10 h-10 rounded-full bg-white/90 flex items-center justify-center" aria-label={isAr ? 'إغلاق' : 'Close'}>
+            <X className="w-5 h-5" />
+          </button>
+        </div>
+      )}
+
       <div className="border-t border-gray-200 p-2 space-y-2 bg-white">
         {error && <p className="text-[11px] text-red-600 px-1">{error}</p>}
+        {image && !audio && (
+          <div className="flex items-center gap-2 px-1">
+            <div className="relative">
+              <img src={image} alt="" className="h-20 w-auto rounded-xl border border-gray-200" />
+              <button type="button" onClick={() => setImage(null)} className="absolute -top-2 -end-2 w-6 h-6 rounded-full bg-red-600 text-white flex items-center justify-center" title={isAr ? 'إزالة الصورة' : 'Remove image'}>
+                <X className="w-3.5 h-3.5" />
+              </button>
+            </div>
+            <span className="text-[11px] text-gray-500">{isAr ? '{اكتب|اكتبي} تعليقًا إن {شئت|شئتِ}، ثم {اضغط|اضغطي} إرسال.' : 'Add a caption if you like, then press send.'}</span>
+          </div>
+        )}
         {audio ? (
           <div className="flex items-center gap-2">
             <div className="flex-1">
@@ -222,6 +264,10 @@ export const ChatThread: React.FC<Props> = ({
           </div>
         ) : (
           <div className="flex items-end gap-2">
+            <label className="w-11 h-11 rounded-full border border-gray-200 text-[#9A772E] flex items-center justify-center cursor-pointer hover:bg-[#FAF7EF] shrink-0" title={isAr ? 'إرسال صورة' : 'Send an image'}>
+              <ImagePlus className="w-5 h-5" />
+              <input type="file" accept="image/*" className="hidden" disabled={sending} onChange={(e) => { pickImage(e.target.files?.[0]); e.target.value = ''; }} />
+            </label>
             <textarea
               rows={1}
               value={text}
@@ -235,7 +281,7 @@ export const ChatThread: React.FC<Props> = ({
               placeholder={isAr ? '{اكتب|اكتبي} رسالة...' : 'Type a message...'}
               className="flex-1 resize-none px-4 py-2.5 rounded-3xl border border-gray-300 text-sm max-h-32 focus:outline-none focus:border-[#C9A04F]"
             />
-            {text.trim() ? (
+            {text.trim() || image ? (
               <button onClick={send} disabled={sending} className="w-11 h-11 rounded-full bg-[#0B3B2C] text-[#F3E3B8] flex items-center justify-center disabled:opacity-50 shrink-0" title={isAr ? 'إرسال' : 'Send'}>
                 {sending ? <Loader2 className="w-4 h-4 animate-spin" /> : <Send className="w-4 h-4 text-[#C9A04F] rtl:rotate-180" />}
               </button>

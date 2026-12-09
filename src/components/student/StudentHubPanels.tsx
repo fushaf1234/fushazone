@@ -162,10 +162,10 @@ export const StudentMessages: React.FC<{ uid: string; name: string; email: strin
     return unsub;
   }, [uid]);
 
-  const send = async (text: string, audio: RecordedAudio | null) => {
-    await sendChatMessage({ from: 'student', studentId: uid, teacherId, name, email, text, audio });
+  const send = async (text: string, audio: RecordedAudio | null, image?: string | null) => {
+    await sendChatMessage({ from: 'student', studentId: uid, teacherId, name, email, text, audio, image });
     // تنبيه المعلمة والأكاديمية بالبريد
-    const preview = text.trim() || '🎙️ رسالة صوتية';
+    const preview = text.trim() || (image ? '🖼️ صورة' : '🎙️ رسالة صوتية');
     if (teacherId && teacherEmail) notifyNewMessage({ toEmail: teacherEmail, toName: teacherName, fromName: name, preview });
     getAcademyNotifyEmail().then((to) => notifyNewMessage({ toEmail: to, toName: 'Fusha Zone', fromName: name, preview }));
   };
@@ -184,7 +184,7 @@ export const StudentMessages: React.FC<{ uid: string; name: string; email: strin
         me="student"
         items={items}
         title={isAr ? (teacherId ? `محادثتي مع ${teacherName ? `المعلمة ${teacherName}` : 'معلمتي'} والأكاديمية` : 'محادثتي مع الأكاديمية') : 'My chat'}
-        subtitle={isAr ? '{اكتب|اكتبي} أو {سجّل|سجّلي} صوتك (حتى 10 دقائق). الأكاديمية تطّلع على المحادثة.' : 'Type or record (up to 10 min). The academy can see this chat.'}
+        subtitle={isAr ? '{اكتب|اكتبي}، أو {أرسل|أرسلي} صورة، أو {سجّل|سجّلي} صوتك (حتى 10 دقائق). الأكاديمية تطّلع على المحادثة.' : 'Type, send an image, or record (up to 10 min). The academy can see this chat.'}
         onSend={send}
         onReport={report}
       />

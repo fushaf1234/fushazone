@@ -70,6 +70,8 @@ export interface StudentMessage {
   from?: 'student' | 'teacher' | 'academy';
   audioDeleted?: boolean;
   seenByAcademy?: boolean;
+  // صورة مضغوطة داخل الرسالة نفسها (مجاني، بلا تخزين خارجي)
+  imageDataUrl?: string;
 }
 
 /* ---------- Voice messages: أجزاء base64 في message_audio ---------- */
@@ -136,6 +138,7 @@ export const sendChatMessage = async (p: {
   email: string;
   text: string;
   audio?: { blob: Blob; mime: string; seconds: number } | null;
+  image?: string | null;
 }): Promise<StudentMessage> => {
   const id = newId('MSG');
   const audioParts = p.audio ? await saveMessageAudio(id, 'msg', p.audio, { studentId: p.studentId, teacherId: p.teacherId }) : 0;
@@ -144,13 +147,14 @@ export const sendChatMessage = async (p: {
     name: (p.name.trim() || (p.from === 'academy' ? 'Fusha Zone' : '—')).slice(0, 100),
     email: (p.email.trim() || '—').slice(0, 150),
     subject: '',
-    message: (p.text.trim() || '🎙️ رسالة صوتية').slice(0, 3000),
+    message: (p.text.trim() || (p.image ? '🖼️ صورة' : '🎙️ رسالة صوتية')).slice(0, 3000),
     status: 'new',
     submittedAt: new Date().toISOString(),
     studentId: p.studentId,
     from: p.from,
     ...(p.teacherId ? { teacherId: p.teacherId } : {}),
-    ...(audioParts ? { audioParts, audioSeconds: Math.min(3600, Math.max(1, p.audio!.seconds)) } : {})
+    ...(audioParts ? { audioParts, audioSeconds: Math.min(3600, Math.max(1, p.audio!.seconds)) } : {}),
+    ...(p.image ? { imageDataUrl: p.image } : {})
   };
   await setDoc(doc(db, 'contact_messages', id), data);
   return data as StudentMessage;

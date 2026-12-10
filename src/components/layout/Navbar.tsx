@@ -119,9 +119,9 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, navigate }) => {
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between gap-2 min-w-0">
           {/* Brand Logo */}
-          <Logo variant="dark" onClick={() => handleNav('home')} />
+          <Logo variant="dark" className="min-w-0 shrink" onClick={() => handleNav('home')} />
 
           {/* Desktop Navigation */}
           <nav className="hidden xl:flex items-center gap-1">
@@ -269,7 +269,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, navigate }) => {
           </div>
 
           {/* Mobile Menu Button */}
-          <div className="flex items-center gap-2 md:hidden">
+          <div className="flex items-center gap-1.5 md:hidden shrink-0">
             <a
               href="https://english-zone-academy.englishzoneabc123.workers.dev/#/durus"
               target="_blank"

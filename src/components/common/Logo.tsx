@@ -61,14 +61,14 @@ export const Logo: React.FC<LogoProps> = ({ className = '', variant = 'light', s
       </div>
       <div className="flex flex-col justify-center">
         <span
-          className={`font-serif-luxury font-bold tracking-wider ${sizeMap.title} leading-none transition-colors duration-200 ${
+          className={`font-serif-luxury font-bold tracking-wider ${sizeMap.title} leading-none whitespace-nowrap max-[400px]:text-base transition-colors duration-200 ${
             isDarkBg ? 'text-white group-hover:text-[#F3E3B8]' : 'text-[#0B3B2C] group-hover:text-[#9A772E]'
           }`}
         >
           FUSHA ZONE
         </span>
         {showSlogan && (
-          <span className={`${sizeMap.slogan} mt-1 leading-none uppercase tracking-[0.18em] font-semibold text-[#C9A04F]`}>{SLOGAN}</span>
+          <span className={`${sizeMap.slogan} mt-1 leading-none uppercase tracking-[0.18em] font-semibold text-[#C9A04F] whitespace-nowrap max-sm:hidden`}>{SLOGAN}</span>
         )}
       </div>
     </div>

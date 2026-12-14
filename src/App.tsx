@@ -27,6 +27,7 @@ import { storeRefCode } from './services/referralService';
 import { StaffLoginPage } from './pages/StaffLoginPage';
 import { WorkshopPage } from './pages/WorkshopPage';
 import { VerifyCertificatePage } from './pages/VerifyCertificatePage';
+import { EventPage } from './pages/EventPage';
 import { VisitorJoinPage } from './pages/VisitorJoinPage';
 import { AdminLoginPage } from './pages/AdminLoginPage';
 import { VoiceRoomsPage } from './pages/VoiceRoomsPage';
@@ -248,6 +249,10 @@ function MainApp() {
         // صفحة الورشة العامة وصفحة التحقق من الشهادة
         if (currentRoute.startsWith('room/')) {
           return <VoiceRoomPage key={currentRoute} roomId={currentRoute.slice('room/'.length).split(/[/?]/)[0]} navigate={navigate} />;
+        }
+        if (currentRoute.startsWith('event/')) {
+          const [eid, eqs] = currentRoute.slice('event/'.length).split('?');
+          return <EventPage key={currentRoute} eventId={decodeURIComponent(eid)} params={eqs || ''} navigate={navigate} />;
         }
         if (currentRoute.startsWith('workshop/')) {
           return <WorkshopPage workshopId={currentRoute.slice('workshop/'.length)} navigate={navigate} />;

@@ -1,0 +1,112 @@
+rules_version = '2';
+
+// قواعد مشروع الفعاليات fushazone-events (الورش والدورات والشهادات)
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isAdmin() {
+      return request.auth != null &&
+        request.auth.token.email == 'fushazone@gmail.com' &&
+        request.auth.token.email_verified == true;
+    }
+    function d() {
+      return request.resource.data;
+    }
+    function ev(id) {
+      return get(/databases/$(database)/documents/events/$(id)).data;
+    }
+    // معرّف التسجيل: الفعالية + البريد (نفس الحساب في eventsService.regId)
+    function regIdOf(eventId, email) {
+      return eventId + '_e_' + email.replace('[^a-z0-9]', '_');
+    }
+
+    // الفعالية: قراءة عامة (صفحة التسجيل والشهادة)، والإدارة فقط تكتب
+    match /events/{eventId} {
+      allow get: if true;
+      allow list, write: if isAdmin();
+    }
+
+    // كود التفعيل: الإدارة تنشئه، والزائر يتحقق منه بكتابته فقط (لا يمكن سرد الأكواد)
+    match /codes/{codeId} {
+      allow get: if true;
+      allow list, write: if isAdmin();
+    }
+
+    // بيانات التسجيل الخاصة (البريد والواتساب والتقييم): يُنشئها الزائر مرة واحدة، ولا يقرؤها إلا الإدارة
+    match /regs/{regId} {
+      allow create: if d().keys().hasOnly(['eventId', 'name', 'email', 'whatsapp', 'rating', 'review', 'createdAt']) &&
+        d().eventId is string &&
+        exists(/databases/$(database)/documents/events/$(d().eventId)) &&
+        ev(d().eventId).active == true &&
+        d().email is string && d().email.size() >= 5 && d().email.size() <= 150 &&
+        d().email == d().email.lower() && d().email.matches('^[^@ ]+@[^@ ]+[.][^@ ]+$') &&
+        regId == regIdOf(d().eventId, d().email) &&
+        d().name is string && d().name.size() >= 3 && d().name.size() <= 80 &&
+        d().whatsapp is string && d().whatsapp.size() >= 6 && d().whatsapp.size() <= 30 &&
+        d().rating is int && d().rating >= 1 && d().rating <= 5 &&
+        d().review is string && d().review.size() <= 1500 &&
+        d().createdAt == request.time;
+      // تصحيح الاسم بنفسه: يتبع الاسم الجديد في claims
+      allow update: if isAdmin() || (
+        d().diff(resource.data).affectedKeys().hasOnly(['name']) &&
+        getAfter(/databases/$(database)/documents/claims/$(regId)).data.name == d().name);
+      allow get, list, delete: if isAdmin();
+    }
+
+    // الاسم ورقم الشهادة: يقرؤه من يعرف البريد ليستلم شهادته
+    match /claims/{regId} {
+      allow get: if true;
+      allow create: if d().keys().hasOnly(['eventId', 'name', 'serial', 'certAt', 'nameEdits', 'code']) &&
+        existsAfter(/databases/$(database)/documents/regs/$(regId)) &&
+        getAfter(/databases/$(database)/documents/regs/$(regId)).data.eventId == d().eventId &&
+        getAfter(/databases/$(database)/documents/regs/$(regId)).data.name == d().name &&
+        d().serial == '' && d().certAt == '' && d().nameEdits == 0 && d().code == '';
+      // استلام الشهادة مرة واحدة: بكود التفعيل إن كانت محجوبة
+      allow update: if resource.data.serial == '' &&
+        d().diff(resource.data).affectedKeys().hasOnly(['serial', 'certAt', 'code']) &&
+        d().serial is string && d().serial.matches('^FZ-[0-9]{4}-[A-Z0-9]{6}$') &&
+        d().certAt is string && d().certAt.size() == 10 &&
+        d().code is string && d().code.size() <= 20 &&
+        (ev(resource.data.eventId).hold == false ||
+          exists(/databases/$(database)/documents/codes/$(resource.data.eventId + '_' + d().code))) &&
+        existsAfter(/databases/$(database)/documents/certs/$(d().serial));
+      // تصحيح الاسم بنفسه: مرتان كحد أقصى، وبعد استلام الشهادة
+      allow update: if resource.data.serial != '' &&
+        d().diff(resource.data).affectedKeys().hasOnly(['name', 'nameEdits']) &&
+        d().name is string && d().name.size() >= 3 && d().name.size() <= 80 &&
+        d().nameEdits == resource.data.nameEdits + 1 && d().nameEdits <= 2;
+      allow list, update, delete: if isAdmin();
+    }
+
+    // الشهادة: بيانات التحقق العامة (الاسم والفعالية والتاريخ)
+    match /certs/{serial} {
+      allow get: if true;
+      allow create: if serial.matches('^FZ-[0-9]{4}-[A-Z0-9]{6}$') &&
+        d().keys().hasOnly(['serial', 'eventId', 'claimId', 'name', 'title', 'titleEn', 'date', 'trainer', 'trainerEn', 'issuedAt']) &&
+        d().serial == serial &&
+        getAfter(/databases/$(database)/documents/claims/$(d().claimId)).data.serial == serial &&
+        getAfter(/databases/$(database)/documents/claims/$(d().claimId)).data.name == d().name &&
+        getAfter(/databases/$(database)/documents/claims/$(d().claimId)).data.eventId == d().eventId &&
+        ev(d().eventId).title == d().title && ev(d().eventId).titleEn == d().titleEn &&
+        ev(d().eventId).date == d().date &&
+        ev(d().eventId).trainer == d().trainer && ev(d().eventId).trainerEn == d().trainerEn &&
+        d().issuedAt is string && d().issuedAt.size() == 10;
+      // الشهادة تتبع الاسم المصحّح
+      allow update: if isAdmin() || (
+        d().diff(resource.data).affectedKeys().hasOnly(['name']) &&
+        getAfter(/databases/$(database)/documents/claims/$(resource.data.claimId)).data.name == d().name);
+      allow list, delete: if isAdmin();
+    }
+
+    // التقييمات المنشورة في صفحة المنصة
+    match /public_reviews/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // كل ما عدا ذلك: الإدارة فقط
+    match /{document=**} {
+      allow read, write: if isAdmin();
+    }
+  }
+}

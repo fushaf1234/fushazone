@@ -2,6 +2,7 @@ import React from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import { StudentReviewsSection } from '../components/reviews/StudentReviewsSection';
 import { VerifiedTestimonials } from '../components/reviews/VerifiedTestimonials';
+import { EventReviews } from '../components/reviews/EventReviews';
 
 interface TestimonialsPageProps {
   navigate: (route: string) => void;
@@ -15,6 +16,8 @@ export const TestimonialsPage: React.FC<TestimonialsPageProps> = ({ navigate }) 
       <StudentReviewsSection showHeader={true} />
 
       <VerifiedTestimonials />
+
+      <EventReviews />
 
       {/* Call to join */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">

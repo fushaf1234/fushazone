@@ -59,6 +59,7 @@ import { QuranKidsManager } from '../../components/admin/QuranKidsManager';
 import { InteractiveLessons } from '../../components/lessons/InteractiveLessons';
 import { LessonHomeworkResults } from '../../components/admin/LessonHomeworkResults';
 import { AdminWorkshops } from '../../components/admin/AdminWorkshops';
+import { AdminEvents } from '../../components/admin/AdminEvents';
 import { AdminReferrals } from '../../components/admin/AdminReferrals';
 import { AdminVoiceRooms } from '../../components/admin/AdminVoiceRooms';
 import { AdminDailyChallenge } from '../../components/admin/AdminDailyChallenge';
@@ -81,6 +82,7 @@ type TabId =
   | 'blog'
   | 'messages'
   | 'workshops'
+  | 'workshops_old'
   | 'referrals'
   | 'voicerooms'
   | 'challenge'
@@ -723,6 +725,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ navigate }) => {
     { id: 'english_club', labelEn: 'Conversation Club Config', labelAr: 'إعدادات نادي المحادثة' },
     { id: 'stars_audit', labelEn: 'Stars Audit Ledger', labelAr: 'سجل تدقيق النجوم' },
     { id: 'workshops', labelEn: 'Workshops & Certificates', labelAr: 'الورش والشهادات' },
+    { id: 'workshops_old', labelEn: 'Old certificates (before the events database)', labelAr: 'الشهادات القديمة (قبل قاعدة الفعاليات)' },
     { id: 'referrals', labelEn: 'Referrals & Rewards', labelAr: 'الدعوات والمكافآت' },
     { id: 'voicerooms', labelEn: 'Voice rooms', labelAr: 'الغرف الصوتية' },
     { id: 'challenge', labelEn: 'Daily challenge', labelAr: 'تحدّي اليوم' },
@@ -1062,7 +1065,8 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ navigate }) => {
         {activeTab === 'chats' && firebaseUser && (
           <ChatHub key={chatInitial || 'hub'} me={{ uid: firebaseUser.uid, name: adminName, role: 'admin' }} isAr={isAr} initial={chatInitial} />
         )}
-        {activeTab === 'workshops' && <AdminWorkshops isAr={isAr} onNotice={(msg) => notify(msg, 4000)} />}
+        {activeTab === 'workshops' && <AdminEvents isAr={isAr} onNotice={(msg) => notify(msg, 4000)} />}
+        {activeTab === 'workshops_old' && <AdminWorkshops isAr={isAr} onNotice={(msg) => notify(msg, 4000)} />}
         {activeTab === 'referrals' && <AdminReferrals isAr={isAr} onNotice={(msg) => notify(msg, 4000)} />}
         {activeTab === 'voicerooms' && <AdminVoiceRooms isAr={isAr} navigate={navigate} />}
         {activeTab === 'challenge' && <AdminDailyChallenge isAr={isAr} onNotice={(msg) => notify(msg, 4000)} />}

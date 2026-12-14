@@ -97,10 +97,8 @@
   // رابط المشاركة (تنسخه الإدارة/المعلمة من صفحة المناهج): يفتح الدرس بلا تسجيل دخول
   function shareToken(id){ var s = id + '|fz-share-2026', h = 5381; for(var i = 0; i < s.length; i++) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0; return h.toString(36); }
   function shared(){
-    var id = pageId(location.pathname), k = 'fz_share_' + id, q = null;
-    try { q = new URLSearchParams(location.search).get('s'); } catch(e){}
-    if(q && q === shareToken(id)){ try { sessionStorage.setItem(k, '1'); } catch(e){} return true; }
-    try { return sessionStorage.getItem(k) === '1'; } catch(e){ return false; }
+    var q = null; try { q = new URLSearchParams(location.search).get('s'); } catch(e){}
+    return !!q && q === shareToken(pageId(location.pathname));
   }
 
   // صفحة الدرس: تُقفل إن لم يكن للزائر صلاحية

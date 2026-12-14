@@ -377,7 +377,8 @@
   var m = /^#l(\d+)$/.exec(location.hash); if(m) { view = { s:'lesson', n:+m[1] }; }
   try { history.replaceState(view, '', location.hash || '#'); } catch(e){}
   render();
-  (function(){ var b = document.getElementById('fzBack'); b.addEventListener('click', function(e){ if(view.s === 'lesson'){ e.preventDefault(); go({ s:'home' }); return; } try{ if(document.referrer && new URL(document.referrer).origin === location.origin && history.length > 1){ e.preventDefault(); history.back(); } }catch(x){} }); })();
+  (function(){var d=0,p=history.pushState.bind(history);history.pushState=function(s,t,u){d++;return p(s,t,u);};window.addEventListener('popstate',function(){if(d>0)d--;});window.__fzDepth=function(){return d;};})();
+  (function(){ var b = document.getElementById('fzBack'); b.addEventListener('click', function(e){ if(view.s === 'lesson'){ e.preventDefault(); go({ s:'home' }); return; } try{ if(document.referrer && new URL(document.referrer).origin === location.origin && history.length > 1){ e.preventDefault(); history.go(-(window.__fzDepth() + 1)); } }catch(x){} }); })();
 })();
 </script>
 <script src="/quran-kids/access.js"></script>

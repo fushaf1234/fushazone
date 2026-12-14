@@ -94,8 +94,18 @@
     });
   }
 
+  // رابط المشاركة (تنسخه الإدارة/المعلمة من صفحة المناهج): يفتح الدرس بلا تسجيل دخول
+  function shareToken(id){ var s = id + '|fz-share-2026', h = 5381; for(var i = 0; i < s.length; i++) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0; return h.toString(36); }
+  function shared(){
+    var id = pageId(location.pathname), k = 'fz_share_' + id, q = null;
+    try { q = new URLSearchParams(location.search).get('s'); } catch(e){}
+    if(q && q === shareToken(id)){ try { sessionStorage.setItem(k, '1'); } catch(e){} return true; }
+    try { return sessionStorage.getItem(k) === '1'; } catch(e){ return false; }
+  }
+
   // صفحة الدرس: تُقفل إن لم يكن للزائر صلاحية
   function guard(){
+    if(shared()){ document.body.classList.add('fz-share'); var fb = document.getElementById('fzBack'); if(fb) fb.style.display = 'none'; return; }
     var lv = levelOf(location.pathname);
     if(lv === 'free') return;
     document.body.classList.add('fz-checking');
@@ -121,5 +131,5 @@
     });
   }
 
-  window.FZAccess = { levelOf: levelOf, tier: tier, session: function(){ return tier().then(function(t){ return { tier:t, db:FB.db, user:FB.user }; }); }, markLinks: markLinks, guard: guard, badgeHtml: badgeHtml };
+  window.FZAccess = { levelOf: levelOf, tier: tier, session: function(){ return tier().then(function(t){ return { tier:t, db:FB.db, user:FB.user }; }); }, markLinks: markLinks, guard: guard, shared: shared, badgeHtml: badgeHtml };
 })();

@@ -9068,6 +9068,51 @@ document.addEventListener("click", (ev)=>{
     box.querySelectorAll(".hw-fix").forEach(f=>{ f.textContent = ""; });
   }
 });
+
+/* ---------- حفظ نتائج الواجب في المنصّة (lessonHomework) — يعمل أيضًا برابط المشاركة بلا تسجيل دخول ---------- */
+function hwSid(){
+  const k = "fz_hw_sid_" + (studentName || ""); let v = ""; try { v = localStorage.getItem(k) || ""; } catch(e){}
+  if (!/^[A-Za-z0-9]{16}$/.test(v)){ const c = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789"; v = ""; for (let i = 0; i < 16; i++) v += c[Math.floor(Math.random() * c.length)]; try { localStorage.setItem(k, v); } catch(e){} }
+  return v;
+}
+function hwCollect(box){
+  const out = []; let score = 0, total = 0;
+  box.querySelectorAll(".hw-item, .hw-passage, .race-area").forEach(it=>{
+    if (it.closest(".hw-item") && it !== it.closest(".hw-item") ) return;
+    const qEl = it.querySelector(".hw-q"); const q = qEl ? qEl.textContent.replace(/\s+/g, " ").trim().slice(0, 300) : "";
+    const fields = it.matches(".race-area") ? [it] : it.querySelectorAll(".hw-input, .hw-select, .hw-area");
+    fields.forEach(f=>{
+      let a = f.tagName === "SELECT" ? (f.value === "" ? "" : f.options[f.selectedIndex].text) : f.value;
+      a = String(a || "").trim().slice(0, 1500);
+      let ok = null;
+      if (f.dataset.answer !== undefined){ total++; ok = f.classList.contains("ok"); if (ok) score++; }
+      const ph = f.getAttribute("placeholder") || "";
+      out.push({ q: (q + (ph && fields.length > 1 ? " — " + ph : "")).slice(0, 400), a: a, ok: ok });
+    });
+  });
+  return { answers: out.slice(0, 150), score, total };
+}
+function hwSave(card){
+  if (!window.FZAccess) return;
+  const sec = card.closest("section"), key = sec.id.replace("screen-hw", "");
+  const box = card.querySelector(".hw2-box") || card.querySelector('[id^="hwBox"]'); if (!box) return;
+  const r = hwCollect(box), title = (sec.querySelector("h1") || {}).textContent || key;
+  let note = card.querySelector(".hw-saved");
+  if (!note){ note = document.createElement("div"); note.className = "hw-saved"; note.style.cssText = "text-align:center;font-weight:700;font-size:13px;margin:8px 0;color:var(--ink-soft);"; card.querySelector(".hw-score").after(note); }
+  note.textContent = "⏳ جارٍ إرسالُ إجاباتِك…";
+  FZAccess.session().then(ses=>{
+    if (!ses.db) throw new Error("db");
+    return ses.db.collection("lessonHomework").doc("lg5_" + hwSid() + "_" + key).set({
+      page: "lughati-g5", pageTitle: "لغتي الجميلة – الصف الخامس", hw: key, hwTitle: title.trim().slice(0, 120),
+      name: (studentName || "بدون اسم").slice(0, 60), score: r.score, total: r.total, answers: r.answers,
+      shared: !!(FZAccess.shared && FZAccess.shared()), updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+    });
+  }).then(()=>{ note.textContent = "✅ وصلتْ إجاباتُك إلى معلّمتِك"; }, ()=>{ note.textContent = "⚠️ لم تُرسَلْ الإجاباتُ، تأكّدْ من الإنترنت ثم اضغطْ «تحقّقْ» مرّةً أخرى"; });
+}
+document.addEventListener("click", (ev)=>{
+  const b = ev.target.closest('.hw2-check, [id^="hwCheckBtn"]');
+  if (b) setTimeout(()=>hwSave(b.closest(".card")), 0);
+});
 /* ---------- الواجب: الهمزة المتوسطة على الواو ---------- */
 document.getElementById("hwBtnU1L14").addEventListener("click", ()=>{ showScreen("screen-hwU1L14"); });
 document.getElementById("hwCheckBtnU1L14").addEventListener("click", ()=>{

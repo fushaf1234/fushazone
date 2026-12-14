@@ -320,6 +320,20 @@ service cloud.firestore {
       allow list, write: if isTeacher();
     }
 
+    // نتائج واجبات الدروس التفاعلية (لغتي...): يرسلها الطالب ولو بلا تسجيل دخول عبر رابط المشاركة، وتقرؤها الإدارة والمعلمة فقط
+    match /lessonHomework/{docId} {
+      allow get, list, delete: if isTeacher();
+      allow create, update: if docId.matches('^[a-z0-9]{2,8}_[A-Za-z0-9]{16}_[A-Za-z0-9]{1,8}$') &&
+        request.resource.data.keys().hasOnly(['page', 'pageTitle', 'hw', 'hwTitle', 'name', 'score', 'total', 'answers', 'shared', 'updatedAt']) &&
+        request.resource.data.name is string && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 60 &&
+        request.resource.data.page is string && request.resource.data.page.size() <= 40 &&
+        request.resource.data.hw is string && request.resource.data.hw.size() <= 12 &&
+        request.resource.data.score is int && request.resource.data.total is int &&
+        request.resource.data.score >= 0 && request.resource.data.score <= request.resource.data.total && request.resource.data.total <= 300 &&
+        request.resource.data.answers is list && request.resource.data.answers.size() <= 150 &&
+        request.resource.data.updatedAt == request.time;
+    }
+
     match /quranKids/{docId} {
       allow get, list: if true;
       allow write: if isTeacher() && isValidId(docId) &&
@@ -349,7 +363,8 @@ service cloud.firestore {
     match /contact_messages/{messageId} {
       // المعلمة أو الأكاديمية ترسل رسالة في محادثة طالبة
       allow create: if isValidId(messageId) && isSignedIn() &&
-        request.resource.data.keys().hasOnly(['id', 'name', 'email', 'subject', 'message', 'status', 'submittedAt', 'studentId', 'teacherId', 'audioParts', 'audioSeconds', 'from']) &&
+        request.resource.data.keys().hasOnly(['id', 'name', 'email', 'subject', 'message', 'status', 'submittedAt', 'studentId', 'teacherId', 'audioParts', 'audioSeconds', 'from', 'imageDataUrl']) &&
+        (!('imageDataUrl' in request.resource.data) || (request.resource.data.imageDataUrl is string && request.resource.data.imageDataUrl.size() <= 400000 && request.resource.data.imageDataUrl.matches('^data:image/(jpeg|png|webp);base64,.*') && 'studentId' in request.resource.data)) &&
         request.resource.data.studentId is string && request.resource.data.studentId.size() > 0 &&
         request.resource.data.status == 'new' &&
         request.resource.data.message is string && request.resource.data.message.size() > 0 && request.resource.data.message.size() <= 3000 &&
@@ -363,7 +378,8 @@ service cloud.firestore {
       // الزائرة من صفحة التواصل، أو الطالبة في محادثتها
       allow create: if isValidId(messageId) &&
         request.resource.data.get('from', 'student') == 'student' &&
-        request.resource.data.keys().hasOnly(['id', 'name', 'email', 'subject', 'message', 'status', 'submittedAt', 'studentId', 'teacherId', 'audioParts', 'audioSeconds', 'from']) &&
+        request.resource.data.keys().hasOnly(['id', 'name', 'email', 'subject', 'message', 'status', 'submittedAt', 'studentId', 'teacherId', 'audioParts', 'audioSeconds', 'from', 'imageDataUrl']) &&
+        (!('imageDataUrl' in request.resource.data) || (request.resource.data.imageDataUrl is string && request.resource.data.imageDataUrl.size() <= 400000 && request.resource.data.imageDataUrl.matches('^data:image/(jpeg|png|webp);base64,.*') && 'studentId' in request.resource.data)) &&
         (!('audioParts' in request.resource.data) || (request.resource.data.audioParts is int && request.resource.data.audioParts >= 1 && request.resource.data.audioParts <= 6 && 'studentId' in request.resource.data)) &&
         (!('teacherId' in request.resource.data) || (isSignedIn() && request.resource.data.teacherId == myProfile().get('teacherId', ''))) &&
         request.resource.data.status == 'new' &&

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { LogOut, Users, Star, MessageSquare, Globe2, UserRound, Mic, PenLine, MessagesSquare, BookOpen } from 'lucide-react';
+import { LogOut, Users, Star, MessageSquare, Globe2, UserRound, Mic, PenLine, MessagesSquare, BookOpen, ClipboardList } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 import { useAuth } from '../../context/AuthContext';
 import { FushaZoneEmblem } from '../../components/common/Logo';
@@ -15,12 +15,13 @@ import { ChatHub } from '../../components/chat/ChatHub';
 import { TeacherProfileEditor } from '../../components/teacher/TeacherProfileEditor';
 import { QuranKidsManager } from '../../components/admin/QuranKidsManager';
 import { InteractiveLessons } from '../../components/lessons/InteractiveLessons';
+import { LessonHomeworkResults } from '../../components/admin/LessonHomeworkResults';
 
 interface TeacherDashboardProps {
   navigate: (route: string) => void;
 }
 
-type Tab = 'students' | 'ledger' | 'messages' | 'chats' | 'community' | 'curriculum' | 'quran_kids' | 'profile';
+type Tab = 'students' | 'ledger' | 'messages' | 'chats' | 'community' | 'curriculum' | 'hw_results' | 'quran_kids' | 'profile';
 
 // لوحة المعلم: طلاب مجموعاته فقط، بدون صلاحيات الإدارة
 export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ navigate }) => {
@@ -44,6 +45,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ navigate }) 
     { id: 'chats', ar: 'المحادثات', en: 'Chats', icon: MessagesSquare },
     { id: 'community', ar: 'مجتمع الطلاب', en: 'Community', icon: Globe2 },
     { id: 'curriculum', ar: 'المناهج (كل الدروس)', en: 'Curricula (all lessons)', icon: BookOpen },
+    { id: 'hw_results', ar: 'نتائج الواجبات', en: 'Homework results', icon: ClipboardList },
     { id: 'quran_kids', ar: 'دروس القرآن للأطفال', en: "Kids' Qur'an lessons", icon: BookOpen },
     { id: 'profile', ar: 'بياناتي الشخصية', en: 'My profile', icon: UserRound }
   ];
@@ -143,7 +145,8 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({ navigate }) 
         {tab === 'students' && <AdminStudentsManager onNotice={notify} teacherMode />}
         {tab === 'ledger' && <AdminStarsLedger onNotice={notify} teacherMode />}
         {tab === 'messages' && <AdminMessagesManager onNotice={notify} teacherMode />}
-        {tab === 'curriculum' && <InteractiveLessons isAr={isAr} />}
+        {tab === 'curriculum' && <InteractiveLessons isAr={isAr} canShare />}
+        {tab === 'hw_results' && <LessonHomeworkResults isAr={isAr} onNotice={notify} />}
         {tab === 'quran_kids' && <QuranKidsManager isAr={isAr} onNotice={notify} />}
         {tab === 'profile' && firebaseUser && (
           <div className="bg-white rounded-3xl p-6 border border-gray-200 shadow-sm">

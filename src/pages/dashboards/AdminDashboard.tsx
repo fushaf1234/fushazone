@@ -57,6 +57,7 @@ import { useUnreadMessages } from '../../hooks/useUnreadMessages';
 import { AdminPackagesManager } from '../../components/admin/AdminPackagesManager';
 import { QuranKidsManager } from '../../components/admin/QuranKidsManager';
 import { InteractiveLessons } from '../../components/lessons/InteractiveLessons';
+import { LessonHomeworkResults } from '../../components/admin/LessonHomeworkResults';
 import { AdminWorkshops } from '../../components/admin/AdminWorkshops';
 import { AdminReferrals } from '../../components/admin/AdminReferrals';
 import { AdminVoiceRooms } from '../../components/admin/AdminVoiceRooms';
@@ -90,6 +91,7 @@ type TabId =
   | 'pricing'
   | 'quran_kids'
   | 'curriculum'
+  | 'hw_results'
   | 'stars_audit'
   | 'settings'
   | 'english_club'
@@ -703,6 +705,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ navigate }) => {
 
   const tabs: { id: TabId; labelEn: string; labelAr: string }[] = [
     { id: 'curriculum', labelEn: 'Curricula (all lessons)', labelAr: 'المناهج (كل الدروس)' },
+    { id: 'hw_results', labelEn: 'Homework results', labelAr: 'نتائج الواجبات' },
     { id: 'overview', labelEn: 'Overview & Metrics', labelAr: 'الإحصائيات العامة' },
     { id: 'registrations', labelEn: `Course registrants (${pendingRegistrations.length})`, labelAr: `المسجّلون على الكورس (${pendingRegistrations.length})` },
     { id: 'students', labelEn: `Students (${students.length})`, labelAr: `الطلاب (${students.length})` },
@@ -1044,7 +1047,8 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ navigate }) => {
 
         {/* PACKAGES & PRICES */}
         {activeTab === 'pricing' && <AdminPackagesManager isAr={isAr} onNotice={(msg) => notify(msg, 4000)} />}
-        {activeTab === 'curriculum' && <InteractiveLessons isAr={isAr} />}
+        {activeTab === 'curriculum' && <InteractiveLessons isAr={isAr} canShare />}
+        {activeTab === 'hw_results' && <LessonHomeworkResults isAr={isAr} onNotice={(m) => notify(m)} />}
         {activeTab === 'quran_kids' && <QuranKidsManager isAr={isAr} onNotice={(msg) => notify(msg, 4000)} />}
 
         {/* STARS AUDIT */}

@@ -1,5 +1,6 @@
-import React from 'react';
-import { BookOpen, GraduationCap, Mic, Languages, School, ArrowUpRight } from 'lucide-react';
+import React, { useState } from 'react';
+import { BookOpen, GraduationCap, Mic, Languages, School, ArrowUpRight, Link2, Check } from 'lucide-react';
+import { shareLink } from '../../services/lessonHomeworkService';
 
 // الدروس التفاعلية (صفحات ثابتة داخل public/quran-kids). عند توفر ملف درس: ضعي رابطه في href.
 type LessonItem = { ar: string; en: string; href?: string; noteAr?: string; noteEn?: string };
@@ -43,7 +44,16 @@ const LESSON_TRACKS: LessonTrack[] = [
 ];
 
 // الدروس التفاعلية: تُعرض في صفحة المنهج ولوحة الطالب ولوحة الزائر
-export const InteractiveLessons: React.FC<{ isAr: boolean; className?: string }> = ({ isAr, className = '' }) => (
+// canShare: للإدارة والمعلمة فقط — زر نسخ رابطٍ يفتح الدرس بلا تسجيل دخول
+export const InteractiveLessons: React.FC<{ isAr: boolean; className?: string; canShare?: boolean }> = ({ isAr, className = '', canShare = false }) => {
+  const [copied, setCopied] = useState('');
+  const copy = async (href: string) => {
+    const url = shareLink(href);
+    try { await navigator.clipboard.writeText(url); } catch { window.prompt(isAr ? 'انسخي الرابط:' : 'Copy the link:', url); }
+    setCopied(href);
+    window.setTimeout(() => setCopied(''), 2500);
+  };
+  return (
   <div className={`space-y-4 ${className}`}>
     <h2 className="font-serif-luxury font-bold text-2xl text-[#0B3B2C] flex items-center gap-2">
       <GraduationCap className="w-6 h-6 text-[#C9A04F]" />
@@ -66,8 +76,19 @@ export const InteractiveLessons: React.FC<{ isAr: boolean; className?: string }>
             <div className="space-y-2">
               {track.items.map((item) =>
                 item.href ? (
+                  <div key={item.en} className="space-y-1">
+                  {canShare && /\.html/.test(item.href) && (
+                    <button
+                      type="button"
+                      onClick={() => copy(item.href!)}
+                      className="flex items-center gap-1 text-[11px] font-bold px-2.5 py-1 rounded-full border border-[#C9A04F]/60 bg-white text-[#9A772E] hover:bg-[#FAF7EF]"
+                      title={isAr ? 'نسخ رابط يفتح الدرس دون تسجيل دخول' : 'Copy a link that opens the lesson without login'}
+                    >
+                      {copied === item.href ? <Check className="w-3.5 h-3.5" /> : <Link2 className="w-3.5 h-3.5" />}
+                      {copied === item.href ? (isAr ? 'تم نسخ الرابط' : 'Link copied') : (isAr ? 'نسخ الرابط' : 'Copy link')}
+                    </button>
+                  )}
                   <a
-                    key={item.en}
                     href={item.href}
                     className="flex items-center justify-between gap-3 p-3 rounded-2xl bg-[#FAF7EF] border border-[#C9A04F]/40 hover:border-[#C9A04F] transition-all"
                   >
@@ -80,6 +101,7 @@ export const InteractiveLessons: React.FC<{ isAr: boolean; className?: string }>
                       <ArrowUpRight className="w-4 h-4" />
                     </span>
                   </a>
+                  </div>
                 ) : (
                   <div key={item.en} className="flex items-center justify-between gap-3 p-3 rounded-2xl bg-gray-50 border border-gray-200 opacity-70">
                     <span className="text-sm font-bold text-[#0B3B2C]">{isAr ? item.ar : item.en}</span>
@@ -96,3 +118,4 @@ export const InteractiveLessons: React.FC<{ isAr: boolean; className?: string }>
     </div>
   </div>
 );
+};

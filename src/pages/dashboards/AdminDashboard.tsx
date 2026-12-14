@@ -702,6 +702,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ navigate }) => {
   /* ------------------------------ Static config ------------------------------ */
 
   const tabs: { id: TabId; labelEn: string; labelAr: string }[] = [
+    { id: 'curriculum', labelEn: 'Curricula (all lessons)', labelAr: 'المناهج (كل الدروس)' },
     { id: 'overview', labelEn: 'Overview & Metrics', labelAr: 'الإحصائيات العامة' },
     { id: 'registrations', labelEn: `Course registrants (${pendingRegistrations.length})`, labelAr: `المسجّلون على الكورس (${pendingRegistrations.length})` },
     { id: 'students', labelEn: `Students (${students.length})`, labelAr: `الطلاب (${students.length})` },
@@ -715,7 +716,6 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ navigate }) => {
     { id: 'content_cms', labelEn: 'Content & Curricula', labelAr: 'إدارة المحتوى والمناهج' },
     { id: 'blog', labelEn: 'Blog', labelAr: 'المدونة' },
     { id: 'pricing', labelEn: 'Packages & prices', labelAr: 'الباقات والأسعار' },
-    { id: 'curriculum', labelEn: 'Curricula (all lessons)', labelAr: 'المناهج (كل الدروس)' },
     { id: 'quran_kids', labelEn: "Kids' Qur'an lessons", labelAr: 'دروس القرآن للأطفال' },
     { id: 'english_club', labelEn: 'Conversation Club Config', labelAr: 'إعدادات نادي المحادثة' },
     { id: 'stars_audit', labelEn: 'Stars Audit Ledger', labelAr: 'سجل تدقيق النجوم' },

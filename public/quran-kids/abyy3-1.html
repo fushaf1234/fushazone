@@ -307,7 +307,9 @@
 
   /* ============ الشاشات ============ */
   var view = { s:'home' };
-  function go(v){ view = v; render(); window.scrollTo(0, 0); try { history.replaceState(null, '', '#' + (v.s === 'unit' ? 'u' + v.u + '-' + v.l : v.s === 'extra' ? v.k : '')); } catch(e){} }
+  function go(v, rep){ view = v; render(); window.scrollTo(0, 0); try { history[rep ? 'replaceState' : 'pushState'](v, '', '#' + (v.s === 'unit' ? 'u' + v.u + '-' + v.l : v.s === 'extra' ? v.k : '')); } catch(e){} }
+  // زرّ الرجوع يرجع شاشةً واحدةً فقط
+  window.addEventListener('popstate', function(e){ view = (e.state && e.state.s) ? e.state : { s:'home' }; render(); window.scrollTo(0, 0); });
   function crumbs(extra){ return '<div class="crumbs"><button type="button" data-go="home">🏠 ' + tr('home') + '</button>' + (extra ? ' / <span>' + extra + '</span>' : '') + '</div>'; }
 
   function renderHome(){
@@ -434,6 +436,7 @@
   // فتح مباشر: #u3-4 (الوحدة ٣، الدرس ٥) أو #test1
   var h0 = (location.hash || '').slice(1), m = h0.match(/^u(\d)-(\d)$/);
   if(m) view = { s:'unit', u:+m[1], l:+m[2] }; else if(EXTRA[h0]) view = { s:'extra', k:h0 };
+  try { history.replaceState(view, '', location.hash || '#'); } catch(e){}
   setWhite(white); render();
   window.addEventListener('load', function(){ ABHW.init().then(function(){ staff = ABHW.state.staff; if(view.s === 'unit') return ABHW.loadMine(view.u); if(view.s === 'extra' && EXTRA[view.k] && EXTRA[view.k].hw) return ABHW.loadMine(EXTRA[view.k].hw); }).then(function(){ render(); }); });
 })();

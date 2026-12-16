@@ -5,12 +5,12 @@ import { initializeFirestore, getFirestore, Firestore } from 'firebase/firestore
 // مشروع Firebase منفصل للورش والدورات والشهادات (fushazone-events):
 // ضغط الزوار في الفعاليات لا يستهلك حصة المنصة الأساسية
 export const eventsConfig = {
-  apiKey: '',
-  authDomain: '',
-  projectId: '',
-  storageBucket: '',
-  messagingSenderId: '',
-  appId: ''
+  apiKey: 'AIzaSyBiG5RcrdRi2lxsKxUnqnFT00FY8M6-G1o',
+  authDomain: 'fushazone-events.firebaseapp.com',
+  projectId: 'fushazone-events',
+  storageBucket: 'fushazone-events.firebasestorage.app',
+  messagingSenderId: '807174770145',
+  appId: '1:807174770145:web:213660d5679673bfeb16a0'
 };
 
 // بريد الإدارة الوحيد الذي يدير الفعاليات (نفسه في قواعد firestore.events.rules)

@@ -1,16 +1,17 @@
 import React, { useEffect, useState } from 'react';
-import { ShieldCheck, ShieldX, Loader2, Search } from 'lucide-react';
+import { ShieldCheck, ShieldX, Loader2, GraduationCap } from 'lucide-react';
+import { Logo } from '../components/common/Logo';
+import { LanguageSwitcher } from '../components/common/LanguageSwitcher';
 import { useLanguage } from '../context/LanguageContext';
 import { workshopService, CertificateRecord, formatCertDate } from '../services/workshopService';
 
 // صفحة التحقق العامة: يفتحها رمز QR على الشهادة
-export const VerifyCertificatePage: React.FC<{ serial: string; navigate: (r: string) => void }> = ({ serial, navigate }) => {
+export const VerifyCertificatePage: React.FC<{ serial: string; navigate: (r: string) => void }> = ({ serial }) => {
   const { language } = useLanguage();
   const isAr = language === 'ar';
   const tr = (en: string, ar: string) => (isAr ? ar : en);
   const [cert, setCert] = useState<CertificateRecord | null>(null);
   const [loading, setLoading] = useState(!!serial);
-  const [q, setQ] = useState(serial);
   // نوع الشهادة: ورشة أو شهادة إنجاز (لا تُكتب «الورشة» لشهادة الإنجاز)
   const [kind, setKind] = useState<'workshop' | 'certificate' | ''>('');
 
@@ -31,23 +32,28 @@ export const VerifyCertificatePage: React.FC<{ serial: string; navigate: (r: str
       .finally(() => setLoading(false));
   }, [serial]);
 
+  // صفحة مستقلة: لا يُضغط فيها إلا «المناهج» وتغيير اللغة (بلا قوائم الموقع ولا الأسعار)
   return (
-    <div className="min-h-[70vh] bg-[#FAF8F5] py-12">
+    <div className="min-h-screen bg-[#FAF8F5]">
+      <header className="bg-[#0B3B2C] px-4 py-3 flex items-center justify-between gap-3" dir="ltr">
+        <Logo variant="dark" size="sm" showSlogan={false} className="min-w-0 shrink pointer-events-none" />
+        <div className="flex items-center gap-2 shrink-0">
+          <a
+            href="https://english-zone-academy.englishzoneabc123.workers.dev/#/durus"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="px-3 py-1.5 text-xs rounded-xl font-bold bg-gradient-to-r from-[#7F1414] to-[#B91C1C] border border-[#C9A04F] text-[#F3E3B8] flex items-center gap-1.5 whitespace-nowrap"
+          >
+            <GraduationCap className="w-4 h-4" />
+            {tr('Curricula', 'المناهج')}
+          </a>
+          <LanguageSwitcher />
+        </div>
+      </header>
+      <div className="py-12">
       <div className="max-w-xl mx-auto px-4 space-y-6">
         <h1 className="font-serif-luxury font-bold text-2xl text-center text-[#0B3B2C]">{tr('Certificate verification', 'التحقق من الشهادة')}</h1>
 
-        <form
-          onSubmit={(e) => {
-            e.preventDefault();
-            if (q.trim()) navigate(`verify/${q.trim().toUpperCase()}`);
-          }}
-          className="flex gap-2"
-        >
-          <input value={q} onChange={(e) => setQ(e.target.value)} dir="ltr" placeholder="FZ-2026-XXXXXX" className="flex-1 px-4 py-3 rounded-xl border border-gray-300 text-sm font-mono" />
-          <button className="px-4 rounded-xl bg-[#0B3B2C] text-[#F3E3B8]" title={tr('Check', 'تحقق')}>
-            <Search className="w-4 h-4" />
-          </button>
-        </form>
 
         {loading ? (
           <div className="flex justify-center py-10">
@@ -83,7 +89,10 @@ export const VerifyCertificatePage: React.FC<{ serial: string; navigate: (r: str
             <div className="font-bold text-red-600">{tr('No certificate found with this number', 'لا توجد شهادة بهذا الرقم')}</div>
             <p className="text-xs text-gray-500">{tr('Check the serial number and try again.', '{تأكد|تأكدي} من الرقم التسلسلي {وحاول|وحاولي} مرة أخرى.')}</p>
           </div>
-        ) : null}
+        ) : (
+          <p className="text-sm text-center text-gray-600">{tr('Open this page by scanning the QR code on the certificate.', 'افتح هذه الصفحة بمسح رمز QR الموجود على الشهادة.')}</p>
+        )}
+      </div>
       </div>
     </div>
   );

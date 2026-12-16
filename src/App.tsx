@@ -137,7 +137,7 @@ function MainApp() {
   // المعلم لا يرى صفحات الموقع العامة (الأسعار والعروض والتسجيل…): لوحته فقط، بلا شعار ولا قوائم
   const teacherOnly = isTeacher && !isAdmin && !isSuperAdmin;
   // الغرفة الصوتية تملأ الشاشة (بلا القائمة العلوية والتذييل)
-  const bare = teacherOnly || currentRoute === 'staff' || currentRoute === 'speak-workshop' || currentRoute.startsWith('join-workshop/') || currentRoute.startsWith('workshop/') || currentRoute.startsWith('room/');
+  const bare = teacherOnly || currentRoute === 'staff' || currentRoute === 'speak-workshop' || currentRoute.startsWith('join-workshop/') || currentRoute.startsWith('workshop/') || currentRoute === 'verify' || currentRoute.startsWith('verify/') || currentRoute.startsWith('room/');
   useEffect(() => {
     if (teacherOnly) document.title = 'لوحة المعلم';
   }, [teacherOnly]);
@@ -294,7 +294,9 @@ function MainApp() {
     isAuthenticated &&
     !isLoading &&
     !['portal', 'student-dashboard', 'teacher-dashboard', 'admin-dashboard', 'admin-login', 'login', 'student-login'].includes(currentRoute) &&
-    !currentRoute.startsWith('room/');
+    !currentRoute.startsWith('room/') &&
+    currentRoute !== 'verify' &&
+    !currentRoute.startsWith('verify/');
 
   return (
     <div className="flex flex-col min-h-screen">

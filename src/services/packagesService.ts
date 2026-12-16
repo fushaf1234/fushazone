@@ -54,23 +54,23 @@ export const offerDurationNote = (p: PricePackage, ar: boolean): string => {
 };
 
 // الباقات التي اعتمدتها الإدارة (تُضاف بضغطة زر من لوحة الإدارة عندما تكون القائمة فارغة، ثم تُعدَّل من هناك)
+// الباقات التي اعتمدتها الإدارة (ديسمبر 2026) — تُطبَّق بضغطة زر من لوحة الإدارة، ثم تُعدَّل من هناك
 export const APPROVED_PACKAGES: Omit<PricePackage, 'updatedAt'>[] = [
   {
     id: 'arabic-quran-offer',
     program: 'combo',
     titleAr: 'عرض العربية + القرآن',
-    titleEn: 'Arabic + Quran Offer',
-    descAr: 'اللغة العربية مع القرآن الكريم: تعليم قراءة القرآن، والقرائية، والتجويد، للأطفال والكبار.',
-    descEn: 'Arabic language with the Holy Quran: learning to read the Quran, literacy and Tajweed, for kids and adults.',
-    individualPrice: 140,
-    individualOriginal: 200,
-    groupPrice: 90,
-    groupOriginal: 130,
+    titleEn: 'Arabic + Quran Bundle',
+    descAr: 'الباقة الشهرية للغة العربية مع باقة القرآن الكريم معًا بسعر أقل: دراسة أكاديمية للعربية مع التلاوة والتجويد والتفسير وضبط مخارج الحروف.',
+    descEn: 'The monthly Arabic package and the Quran package together for less: academic Arabic study with recitation, Tajweed, tafsir and correct pronunciation.',
+    individualPrice: 260,
+    individualOriginal: 300,
+    groupPrice: 170,
+    groupOriginal: 200,
     unit: 'month',
-    offer: true,
-    offerBadgeAr: 'خصم 30%',
-    offerBadgeEn: '30% off',
-    offerMonths: 2,
+    offer: false,
+    offerBadgeAr: 'وفّر 40$',
+    offerBadgeEn: 'Save $40',
     featured: true,
     order: 0,
     active: true
@@ -78,17 +78,30 @@ export const APPROVED_PACKAGES: Omit<PricePackage, 'updatedAt'>[] = [
   {
     id: 'arabic-flex',
     program: 'arabic',
-    titleAr: 'الباقة الشهرية المرنة',
-    titleEn: 'Flexible Monthly Package',
-    descAr: 'جدول مرن يتناسب مع أوقاتك لضمان الاستمرارية وتطوير المهارات.',
-    descEn: 'A flexible schedule that fits your time, for steady progress and stronger skills.',
+    titleAr: 'الباقة الشهرية للغة العربية',
+    titleEn: 'Monthly Arabic Package',
+    descAr: 'دراسة أكاديمية شاملة للعربية الفصحى: مخارج الحروف وسلامة النطق، والمحادثة، والقواعد والإملاء، والقراءة والكتابة، وجماليات اللغة وبلاغتها. كل الدروس متاحة أونلاين على المنصة، مع ألعاب تفاعلية، وواجبات إلكترونية تُصحَّح فورًا، وتقارير متابعة، وشهادة إتمام موثّقة برمز تحقق.',
+    descEn: 'A complete academic Fusha Arabic program: correct pronunciation of letters, speaking, grammar and spelling, reading and writing, and the beauty and eloquence of the language. All lessons are online on the platform, with interactive games, instantly corrected online homework, progress reports, and a completion certificate verified by a QR code.',
     sessionsPerMonth: 8,
     minutes: 50,
-    individualPrice: 120,
-    groupPrice: 80,
+    individualPrice: 180,
+    groupPrice: 120,
     unit: 'month',
     featured: true,
     order: 1,
+    active: true
+  },
+  {
+    id: 'conversation-single',
+    program: 'arabic',
+    titleAr: 'حصة عربية منفردة',
+    titleEn: 'Single Arabic Lesson',
+    descAr: 'حصة واحدة في اللغة العربية الفصحى، تُحجز وتُدفع منفردة دون اشتراك شهري.',
+    descEn: 'One Fusha Arabic lesson, booked and paid on its own without a monthly subscription.',
+    minutes: 50,
+    individualPrice: 25,
+    unit: 'session',
+    order: 2,
     active: true
   },
   {
@@ -96,40 +109,27 @@ export const APPROVED_PACKAGES: Omit<PricePackage, 'updatedAt'>[] = [
     program: 'conversation',
     titleAr: 'باقة المحادثة بالعربية الفصحى',
     titleEn: 'Fusha Arabic Conversation Package',
-    descAr: 'حصص محادثة بالعربية الفصحى لتطوير الطلاقة الشفهية وكسر حاجز الخوف من التحدث.',
-    descEn: 'Conversation lessons in Fusha Arabic to build spoken fluency and break the fear of speaking.',
-    sessionsPerMonth: 8,
+    descAr: 'تعتمد كليًّا على الحديث بالعربية الفصحى: نقاش موضوعات دينية وثقافية وأدبية وشعرية، لبناء الطلاقة والثقة في التعبير.',
+    descEn: 'Based entirely on speaking Fusha Arabic: discussing religious, cultural, literary and poetic topics to build fluency and confidence.',
+    sessionsPerMonth: 6,
     minutes: 50,
-    individualPrice: 100,
-    groupPrice: 70,
+    individualPrice: 110,
+    groupPrice: 75,
     unit: 'month',
     order: 3,
     active: true
   },
   {
-    id: 'conversation-single',
-    program: 'arabic',
-    titleAr: 'جلسة منفردة – دروس الفصحى',
-    titleEn: 'Single Session – Fusha Lessons',
-    descAr: 'جلسة واحدة في دروس العربية الفصحى، تُحجز وتُدفع منفردة دون اشتراك شهري.',
-    descEn: 'One Fusha Arabic lesson, booked and paid on its own without a monthly subscription.',
-    minutes: 60,
-    individualPrice: 20,
-    unit: 'hour',
-    order: 2,
-    active: true
-  },
-  {
     id: 'quran-full',
     program: 'quran',
-    titleAr: 'الباقة الشهرية الكاملة',
-    titleEn: 'Full Monthly Package',
-    descAr: 'دراسة ومتابعة مستمرة لضبط مخارج الحروف وأحكام التجويد وحفظ متقن لكتاب الله الكريم.',
-    descEn: 'Steady study and follow-up for correct pronunciation, Tajweed rules and solid memorization of the Holy Quran.',
+    titleAr: 'باقة القرآن الكريم الشهرية',
+    titleEn: 'Monthly Quran Package',
+    descAr: 'تلاوة وحفظ مع أحكام التجويد، وضبط مخارج الحروف، وشرح معاني الآيات وتفسيرها.',
+    descEn: 'Recitation and memorization with Tajweed rules, correct pronunciation of letters, and explanation and tafsir of the verses.',
     sessionsPerMonth: 8,
     minutes: 40,
-    individualPrice: 80,
-    groupPrice: 50,
+    individualPrice: 120,
+    groupPrice: 80,
     unit: 'month',
     featured: true,
     order: 4,
@@ -138,12 +138,12 @@ export const APPROVED_PACKAGES: Omit<PricePackage, 'updatedAt'>[] = [
   {
     id: 'single-session',
     program: 'quran',
-    titleAr: 'جلسة فردية – القرآن',
-    titleEn: 'Single Session – Quran',
+    titleAr: 'حصة قرآن منفردة',
+    titleEn: 'Single Quran Lesson',
     descAr: 'حصة قرآن وتجويد فردية واحدة، تُدفع للحصة دون اشتراك شهري.',
     descEn: 'One private Quran & Tajweed lesson, paid per lesson without a monthly subscription.',
     minutes: 40,
-    individualPrice: 15,
+    individualPrice: 18,
     unit: 'session',
     order: 5,
     active: true
@@ -162,6 +162,18 @@ export const APPROVED_PACKAGES: Omit<PricePackage, 'updatedAt'>[] = [
   }
 ];
 
+/** هل تختلف الباقات المحفوظة عن الأسعار المعتمدة؟ */
+export const differsFromApproved = (list: PricePackage[]) =>
+  APPROVED_PACKAGES.some((a) => {
+    const p = list.find((x) => x.id === a.id);
+    return (
+      !!p &&
+      String(p.updatedAt || '') < '2026-12-16' &&
+      (p.individualPrice !== a.individualPrice || p.groupPrice !== a.groupPrice || p.sessionsPerMonth !== a.sessionsPerMonth ||
+        p.individualOriginal !== a.individualOriginal || p.groupOriginal !== a.groupOriginal || p.titleAr !== a.titleAr || p.descAr !== a.descAr)
+    );
+  });
+
 export const packagesService = {
   async list(): Promise<PricePackage[]> {
     const snap = await getDocs(collection(db, 'packages'));
@@ -176,6 +188,15 @@ export const packagesService = {
 
   async remove(id: string): Promise<void> {
     await deleteDoc(doc(db, 'packages', id));
+  },
+
+  // يطبّق الأسعار والنصوص المعتمدة على الباقات المعتمدة (يستبدلها كاملة)
+  async applyApproved(): Promise<number> {
+    const batch = writeBatch(db);
+    const now = new Date().toISOString();
+    APPROVED_PACKAGES.forEach((p) => batch.set(doc(db, 'packages', p.id), clean({ ...p, updatedAt: now })));
+    await batch.commit();
+    return APPROVED_PACKAGES.length;
   },
 
   // يضيف الباقات المعتمدة الناقصة فقط، ولا يغيّر ما عدّلته الإدارة

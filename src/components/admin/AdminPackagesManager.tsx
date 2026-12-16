@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Plus, Save, Trash2, Eye, EyeOff, PackagePlus } from 'lucide-react';
-import { packagesService, PricePackage, PROGRAMS, ProgramId, unitLabel, APPROVED_PACKAGES } from '../../services/packagesService';
+import { packagesService, PricePackage, PROGRAMS, ProgramId, unitLabel, APPROVED_PACKAGES, differsFromApproved } from '../../services/packagesService';
 import { resetPackagesCache } from '../../hooks/usePackages';
 import { useAcademySettings, formatMoney } from '../../hooks/useAcademySettings';
 
@@ -131,6 +131,25 @@ export const AdminPackagesManager: React.FC<Props> = ({ isAr, onNotice }) => {
           >
             <PackagePlus className="w-4 h-4" />
             {tr('Add the approved packages', 'إضافة الباقات المعتمدة')}
+          </button>
+        </div>
+      )}
+
+      {!loading && !editing && list.length > 0 && differsFromApproved(list) && (
+        <div className="p-5 rounded-2xl bg-[#FAF7EF] border border-[#C9A04F]/40 space-y-3 text-center">
+          <p className="text-xs text-gray-700">
+            {tr(
+              'New approved prices are ready: Arabic 180/120, single Arabic lesson 25, conversation 110/75 (6 lessons), Quran 120/80, single Quran lesson 18, Arabic + Quran 260/170.',
+              'الأسعار الجديدة المعتمدة جاهزة: العربية ١٨٠/١٢٠، حصة عربية منفردة ٢٥، المحادثة ١١٠/٧٥ (٦ حصص)، القرآن ١٢٠/٨٠، حصة قرآن منفردة ١٨، العربية + القرآن ٢٦٠/١٧٠.'
+            )}
+          </p>
+          <button
+            onClick={() => run(async () => { await packagesService.applyApproved(); }, 'تم تطبيق الأسعار الجديدة ونشرها في صفحة الأسعار.', 'The new prices are applied and published on the prices page.')}
+            disabled={busy}
+            className="px-4 py-2 rounded-xl bg-[#C9A04F] text-[#0B3B2C] text-xs font-bold inline-flex items-center gap-2 disabled:opacity-50"
+          >
+            <PackagePlus className="w-4 h-4" />
+            {tr('Apply the new prices', 'تطبيق الأسعار الجديدة')}
           </button>
         </div>
       )}

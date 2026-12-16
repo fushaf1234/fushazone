@@ -33,6 +33,8 @@ export const WorkshopPage: React.FC<Props> = ({ workshopId, navigate }) => {
   const [found, setFound] = useState<RosterEntry | null>(null);
   const [checking, setChecking] = useState(false);
   const isCourse = !!ws?.course;
+  // شهادة إنجاز لشخص درس بالفعل: بلا واتساب ولا كلمة «ورشة»
+  const isCert = !isCourse && ws?.type === 'certificate';
   // شهادة مؤجلة: تسجّل الطالبة الآن، وتظهر الشهادة بعد كود التفعيل
   const [pending, setPending] = useState<CertificateRecord | null>(null);
   const [code, setCode] = useState(() => {
@@ -68,7 +70,7 @@ export const WorkshopPage: React.FC<Props> = ({ workshopId, navigate }) => {
       }
       setRenaming(false);
     } catch {
-      setRenameErr(tr('The name can only be changed twice. Please contact the academy.', 'لا يمكن تعديل الاسم أكثر من مرتين، {تواصل|تواصلي} مع الأكاديمية.'));
+      setRenameErr(tr('The name can only be changed twice. Please contact the platform.', 'لا يمكن تعديل الاسم أكثر من مرتين، {تواصل|تواصلي} مع المنصة.'));
     } finally {
       setRenameBusy(false);
     }
@@ -155,7 +157,7 @@ export const WorkshopPage: React.FC<Props> = ({ workshopId, navigate }) => {
     try {
       const r = await certRosterService.find(ws.id, form.phone);
       if (r) setFound(r);
-      else setError(tr('This number or email is not on the list for this certificate. Please contact the academy.', 'هذا الرقم أو البريد غير مسجّل في هذه الشهادة، {تواصل|تواصلي} مع الأكاديمية.'));
+      else setError(tr('This number or email is not on the list for this certificate. Please contact the platform.', 'هذا الرقم أو البريد غير مسجّل في هذه الشهادة، {تواصل|تواصلي} مع المنصة.'));
     } catch {
       setError(tr('Could not check the number, please try again.', 'تعذر التحقق من الرقم، {حاول|حاولي} مرة أخرى.'));
     } finally {
@@ -370,8 +372,8 @@ export const WorkshopPage: React.FC<Props> = ({ workshopId, navigate }) => {
     return (
       <div className="max-w-xl mx-auto px-4 py-20 text-center space-y-4">
         <Award className="w-12 h-12 mx-auto text-[#C9A04F]" />
-        <h1 className="font-serif-luxury font-bold text-2xl text-[#0B3B2C]">{tr('Registration is closed', 'التسجيل في هذه الورشة مغلق')}</h1>
-        <p className="text-sm text-gray-600">{tr('Follow us to join the next free workshop.', '{تابعنا|تابعينا} {لتنضم|لتنضمي} إلى الورشة المجانية القادمة.')}</p>
+        <h1 className="font-serif-luxury font-bold text-2xl text-[#0B3B2C]">{tr('Registration is closed', 'التسجيل مغلق')}</h1>
+        {!isCert && <p className="text-sm text-gray-600">{tr('Follow us to join the next free workshop.', '{تابعنا|تابعينا} {لتنضم|لتنضمي} إلى الورشة المجانية القادمة.')}</p>}
         <button onClick={() => navigate('join-us')} className="px-6 py-3 rounded-xl bg-[#0B3B2C] text-[#F3E3B8] font-bold text-sm">
           {tr('Join the platform for free', '{انضم|انضمي} إلى المنصة مجانًا')}
         </button>
@@ -387,7 +389,7 @@ export const WorkshopPage: React.FC<Props> = ({ workshopId, navigate }) => {
         <div className="text-center space-y-2">
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#C9A04F]/20 text-[#B8901F] text-xs font-bold">
             <Award className="w-3.5 h-3.5" />
-            {isCourse ? tr('Course certificate', 'شهادة الكورس') : tr('Free workshop', 'ورشة مجانية')}
+            {isCourse ? tr('Course certificate', 'شهادة الكورس') : isCert ? tr('Certificate of achievement', 'شهادة إنجاز') : tr('Free workshop', 'ورشة مجانية')}
           </span>
           <h1 className="font-serif-luxury font-bold text-2xl sm:text-3xl text-[var(--ink)]">{ws.title}</h1>
           {ws.description && <p className="text-sm text-[var(--muted)] whitespace-pre-line">{ws.description}</p>}
@@ -460,7 +462,7 @@ export const WorkshopPage: React.FC<Props> = ({ workshopId, navigate }) => {
           <form onSubmit={submitCourse} className="bg-[var(--card)] backdrop-blur-md rounded-3xl p-5 sm:p-8 border border-[var(--line)] shadow-md space-y-4">
             <h2 className="font-bold text-lg text-[var(--ink)]">{tr('Get your course certificate', '{استلم|استلمي} شهادة الكورس')}</h2>
             <div>
-              <label className="block text-xs font-bold text-[var(--ink)] mb-1">{tr('Your phone number or email (as registered in the academy) *', 'رقم {هاتفك|هاتفكِ} أو {بريدك|بريدكِ} الإلكتروني المسجّل في الأكاديمية *')}</label>
+              <label className="block text-xs font-bold text-[var(--ink)] mb-1">{tr('Your phone number or email (as registered on the platform) *', 'رقم {هاتفك|هاتفكِ} أو {بريدك|بريدكِ} الإلكتروني المسجّل في المنصة *')}</label>
               <div className="flex gap-2">
                 <input
                   type="text"
@@ -550,17 +552,19 @@ export const WorkshopPage: React.FC<Props> = ({ workshopId, navigate }) => {
                 <label className="block text-xs font-bold text-[var(--ink)] mb-1">{tr('Email *', 'البريد الإلكتروني *')}</label>
                 <input type="email" dir="ltr" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} className="w-full px-4 py-3 rounded-xl border border-gray-300 text-sm text-[#1f2433] bg-white" />
               </div>
-              <div>
-                <label className="block text-xs font-bold text-[var(--ink)] mb-1">{tr('WhatsApp (optional)', 'رقم الواتساب (اختياري)')}</label>
-                <input type="tel" dir="ltr" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} className="w-full px-4 py-3 rounded-xl border border-gray-300 text-sm text-[#1f2433] bg-white" />
-              </div>
+              {!isCert && (
+                <div>
+                  <label className="block text-xs font-bold text-[var(--ink)] mb-1">{tr('WhatsApp (optional)', 'رقم الواتساب (اختياري)')}</label>
+                  <input type="tel" dir="ltr" value={form.phone} onChange={(e) => setForm({ ...form, phone: e.target.value })} className="w-full px-4 py-3 rounded-xl border border-gray-300 text-sm text-[#1f2433] bg-white" />
+                </div>
+              )}
             </div>
             <div>
               <label className="block text-xs font-bold text-[var(--ink)] mb-1">{tr('Country (optional)', 'الدولة (اختياري)')}</label>
               <input value={form.country} onChange={(e) => setForm({ ...form, country: e.target.value })} className="w-full px-4 py-3 rounded-xl border border-gray-300 text-sm text-[#1f2433] bg-white" />
             </div>
             <div>
-              <label className="block text-xs font-bold text-[var(--ink)] mb-1">{tr('Your rating of the workshop', '{تقييمك|تقييمكِ} للورشة')}</label>
+              <label className="block text-xs font-bold text-[var(--ink)] mb-1">{isCert ? tr('Your rating of your studies with us', '{تقييمك|تقييمكِ} لدراستك معنا') : tr('Your rating of the workshop', '{تقييمك|تقييمكِ} للورشة')}</label>
               <div className="flex gap-1">
                 {[1, 2, 3, 4, 5].map((n) => (
                   <button type="button" key={n} onClick={() => setForm({ ...form, rating: n })}>
@@ -571,13 +575,13 @@ export const WorkshopPage: React.FC<Props> = ({ workshopId, navigate }) => {
             </div>
             <div>
               <label className="block text-xs font-bold text-[var(--ink)] mb-1">
-                {tr('How much did the workshop benefit you?', 'ما مدى {استفادتك|استفادتكِ} من الورشة؟')} <span className="text-[#AA820A]">{form.benefit} / 10</span>
+                {isCert ? tr('How much did your studies benefit you?', 'ما مدى {استفادتك|استفادتكِ} من دراستك معنا؟') : tr('How much did the workshop benefit you?', 'ما مدى {استفادتك|استفادتكِ} من الورشة؟')} <span className="text-[#AA820A]">{form.benefit} / 10</span>
               </label>
               <input type="range" min={1} max={10} value={form.benefit} onChange={(e) => setForm({ ...form, benefit: Number(e.target.value) })} className="w-full accent-[#C9A04F]" />
             </div>
             <div>
-              <label className="block text-xs font-bold text-[var(--ink)] mb-1">{tr('What was the most useful thing you learned in the workshop? *', 'ما أكثر شيء {استفدتَ|استفدتِ} منه في الورشة؟ *')}</label>
-              <p className="text-[11px] text-[var(--ink)] opacity-80 mb-1.5">{tr('Write a sentence or two for anyone thinking of joining our next workshops: what you learned and how you felt.', '{اكتب|اكتبي} جملة أو جملتين لمن يفكر في حضور ورشاتنا القادمة: ماذا {تعلّمت|تعلّمتِ} وكيف كان شعورك.')}</p>
+              <label className="block text-xs font-bold text-[var(--ink)] mb-1">{isCert ? tr('What was the most useful thing you learned with us? *', 'ما أكثر شيء {استفدتَ|استفدتِ} منه في دراستك معنا؟ *') : tr('What was the most useful thing you learned in the workshop? *', 'ما أكثر شيء {استفدتَ|استفدتِ} منه في الورشة؟ *')}</label>
+              <p className="text-[11px] text-[var(--ink)] opacity-80 mb-1.5">{isCert ? tr('Write a sentence or two for anyone thinking of studying with us: what you learned and how you felt.', '{اكتب|اكتبي} جملة أو جملتين لمن يفكر في الدراسة معنا: ماذا {تعلّمت|تعلّمتِ} وكيف كان شعورك.') : tr('Write a sentence or two for anyone thinking of joining our next workshops: what you learned and how you felt.', '{اكتب|اكتبي} جملة أو جملتين لمن يفكر في حضور ورشاتنا القادمة: ماذا {تعلّمت|تعلّمتِ} وكيف كان شعورك.')}</p>
               <textarea rows={4} value={form.feedback} onChange={(e) => setForm({ ...form, feedback: e.target.value })} maxLength={2000} className="w-full px-4 py-3 rounded-xl border border-gray-300 text-sm text-[#1f2433] bg-white" />
             </div>
             {error && <p className="text-xs text-red-600">{error}</p>}

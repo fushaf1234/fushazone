@@ -11,13 +11,22 @@ export const VerifyCertificatePage: React.FC<{ serial: string; navigate: (r: str
   const [cert, setCert] = useState<CertificateRecord | null>(null);
   const [loading, setLoading] = useState(!!serial);
   const [q, setQ] = useState(serial);
+  // نوع الشهادة: ورشة أو شهادة إنجاز (لا تُكتب «الورشة» لشهادة الإنجاز)
+  const [kind, setKind] = useState<'workshop' | 'certificate' | ''>('');
 
   useEffect(() => {
     if (!serial) return;
     setLoading(true);
     workshopService
       .getCertificate(serial.trim().toUpperCase())
-      .then(setCert)
+      .then((c) => {
+        setCert(c);
+        if (c?.workshopId)
+          workshopService
+            .get(c.workshopId)
+            .then((w) => setKind(w?.type === 'certificate' ? 'certificate' : 'workshop'))
+            .catch(() => setKind(''));
+      })
       .catch(() => setCert(null))
       .finally(() => setLoading(false));
   }, [serial]);
@@ -53,7 +62,7 @@ export const VerifyCertificatePage: React.FC<{ serial: string; navigate: (r: str
                 {tr('Name:', 'الاسم:')} <b>{cert.name}</b>
               </div>
               <div>
-                {cert.percent !== undefined ? tr('Course:', 'الكورس:') : tr('Workshop:', 'الورشة:')} <b>{cert.workshopTitle}</b>
+                {cert.percent !== undefined ? tr('Course:', 'الكورس:') : kind === 'workshop' ? tr('Workshop:', 'الورشة:') : tr('Certificate:', 'الشهادة:')} <b>{cert.workshopTitle}</b>
               </div>
               {cert.percent !== undefined && (
                 <div>

@@ -622,7 +622,7 @@ const WorkshopEditor: React.FC<{
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <div className="sm:col-span-2">
-          <label className="block text-xs font-bold text-[#0B3B2C] mb-1">{w.type === 'certificate' ? tr('Workshop name on the certificate page *', 'اسم الورشة في صفحة الشهادة *') : tr('Workshop title *', 'عنوان الورشة *')}</label>
+          <label className="block text-xs font-bold text-[#0B3B2C] mb-1">{w.type === 'certificate' ? tr('Certificate title *', 'عنوان الشهادة *') : tr('Workshop title *', 'عنوان الورشة *')}</label>
           <input value={w.title || ''} onChange={(e) => setW({ ...w, title: e.target.value })} className="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm" />
         </div>
         <div className="sm:col-span-2">

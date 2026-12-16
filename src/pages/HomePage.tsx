@@ -30,7 +30,6 @@ import { FreeCurriculumButton } from '../components/home/FreeCurriculumButton';
 import { EnglishClubHomeSection } from '../components/englishClub/EnglishClubHomeSection';
 import { StudentReviewsSection } from '../components/reviews/StudentReviewsSection';
 import { VerifiedTestimonials } from '../components/reviews/VerifiedTestimonials';
-import { EventReviews } from '../components/reviews/EventReviews';
 
 interface HomePageProps {
   navigate: (
@@ -328,8 +327,7 @@ export const HomePage: React.FC<HomePageProps> = ({ navigate }) => {
 
       {/* STUDENT REVIEWS & FEEDBACK GALLERY */}
       <StudentReviewsSection previewLimit={6} />
-      <VerifiedTestimonials limit={3} title />
-      <EventReviews limit={6} />
+      <VerifiedTestimonials only="all" title swipe />
     </div>
   );
 };

@@ -3,6 +3,11 @@ import { UserRound } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 
 // بعد التسجيل: نطلب الاسم الحقيقي والجنس والدولة والعمر مرة واحدة (الواتساب اختياري في غرفة الأفاتار)
+export const latinDigits = (s: string) =>
+  String(s || '')
+    .replace(/[\u0660-\u0669]/g, (d) => String(d.charCodeAt(0) - 0x0660))
+    .replace(/[\u06F0-\u06F9]/g, (d) => String(d.charCodeAt(0) - 0x06f0));
+
 export const validRealName = (n: string) => {
   const t = n.trim().replace(/\s+/g, ' ');
   return t.length >= 5 && !t.includes('@') && !/\d/.test(t) && t.split(' ').length >= 2;

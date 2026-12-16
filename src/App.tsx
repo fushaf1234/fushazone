@@ -27,7 +27,13 @@ import { storeRefCode } from './services/referralService';
 import { StaffLoginPage } from './pages/StaffLoginPage';
 import { WorkshopPage } from './pages/WorkshopPage';
 import { VerifyCertificatePage } from './pages/VerifyCertificatePage';
-import { EventPage } from './pages/EventPage';
+import { SpeakWorkshopPage } from './pages/SpeakWorkshopPage';
+
+// رابط الورشة المستقل: /workshop يفتح صفحة الورشة الحالية، و /workshop/<id> صفحة تسجيل ورشة محددة
+if (typeof window !== 'undefined' && !window.location.hash) {
+  const m = window.location.pathname.match(/^\/workshop(?:\/([A-Za-z0-9-]+))?\/?$/i);
+  if (m) window.history.replaceState(null, '', m[1] ? `/#/join-workshop/${m[1]}` : '/#/speak-workshop');
+}
 import { VisitorJoinPage } from './pages/VisitorJoinPage';
 import { AdminLoginPage } from './pages/AdminLoginPage';
 import { VoiceRoomsPage } from './pages/VoiceRoomsPage';
@@ -131,7 +137,7 @@ function MainApp() {
   // المعلم لا يرى صفحات الموقع العامة (الأسعار والعروض والتسجيل…): لوحته فقط، بلا شعار ولا قوائم
   const teacherOnly = isTeacher && !isAdmin && !isSuperAdmin;
   // الغرفة الصوتية تملأ الشاشة (بلا القائمة العلوية والتذييل)
-  const bare = teacherOnly || currentRoute === 'staff' || currentRoute.startsWith('room/');
+  const bare = teacherOnly || currentRoute === 'staff' || currentRoute === 'speak-workshop' || currentRoute.startsWith('join-workshop/') || currentRoute.startsWith('workshop/') || currentRoute.startsWith('room/');
   useEffect(() => {
     if (teacherOnly) document.title = 'لوحة المعلم';
   }, [teacherOnly]);
@@ -250,12 +256,14 @@ function MainApp() {
         if (currentRoute.startsWith('room/')) {
           return <VoiceRoomPage key={currentRoute} roomId={currentRoute.slice('room/'.length).split(/[/?]/)[0]} navigate={navigate} />;
         }
-        if (currentRoute.startsWith('event/')) {
-          const [eid, eqs] = currentRoute.slice('event/'.length).split('?');
-          return <EventPage key={currentRoute} eventId={decodeURIComponent(eid)} params={eqs || ''} navigate={navigate} />;
+        if (currentRoute === 'speak-workshop') {
+          return <SpeakWorkshopPage navigate={navigate} />;
+        }
+        if (currentRoute.startsWith('join-workshop/')) {
+          return <SpeakWorkshopPage key={currentRoute} navigate={navigate} workshopId={currentRoute.slice('join-workshop/'.length).split(/[/?]/)[0]} />;
         }
         if (currentRoute.startsWith('workshop/')) {
-          return <WorkshopPage workshopId={currentRoute.slice('workshop/'.length)} navigate={navigate} />;
+          return <WorkshopPage workshopId={currentRoute.slice('workshop/'.length).split(/[/?]/)[0]} navigate={navigate} />;
         }
         if (currentRoute === 'verify' || currentRoute.startsWith('verify/')) {
           return <VerifyCertificatePage serial={decodeURIComponent(currentRoute.slice('verify/'.length))} navigate={navigate} />;

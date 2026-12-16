@@ -58,7 +58,7 @@ import { AdminPackagesManager } from '../../components/admin/AdminPackagesManage
 import { QuranKidsManager } from '../../components/admin/QuranKidsManager';
 import { InteractiveLessons } from '../../components/lessons/InteractiveLessons';
 import { LessonHomeworkResults } from '../../components/admin/LessonHomeworkResults';
-import { AdminEvents } from '../../components/admin/AdminEvents';
+import { AdminWorkshops } from '../../components/admin/AdminWorkshops';
 import { AdminReferrals } from '../../components/admin/AdminReferrals';
 import { AdminVoiceRooms } from '../../components/admin/AdminVoiceRooms';
 import { AdminDailyChallenge } from '../../components/admin/AdminDailyChallenge';
@@ -1062,7 +1062,7 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({ navigate }) => {
         {activeTab === 'chats' && firebaseUser && (
           <ChatHub key={chatInitial || 'hub'} me={{ uid: firebaseUser.uid, name: adminName, role: 'admin' }} isAr={isAr} initial={chatInitial} />
         )}
-        {activeTab === 'workshops' && <AdminEvents isAr={isAr} onNotice={(msg) => notify(msg, 4000)} />}
+        {activeTab === 'workshops' && <AdminWorkshops isAr={isAr} onNotice={(msg) => notify(msg, 4000)} />}
         {activeTab === 'referrals' && <AdminReferrals isAr={isAr} onNotice={(msg) => notify(msg, 4000)} />}
         {activeTab === 'voicerooms' && <AdminVoiceRooms isAr={isAr} navigate={navigate} />}
         {activeTab === 'challenge' && <AdminDailyChallenge isAr={isAr} onNotice={(msg) => notify(msg, 4000)} />}

@@ -231,7 +231,8 @@ service cloud.firestore {
         request.resource.data.rating >= 1 && request.resource.data.rating <= 5 &&
         request.resource.data.quoteEn is string && request.resource.data.quoteEn.size() <= 1000;
 
-      allow update, delete: if isAdmin();
+      // الإدارة تنشر آراء حضور الورش والشهادات (source: 'workshop')
+      allow create, update, delete: if isAdmin();
     }
 
     function isValidFeedbackScreenshot(data) {

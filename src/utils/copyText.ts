@@ -25,6 +25,6 @@ export const copyText = async (text: string): Promise<boolean> => {
   } catch {
     /* ignore */
   }
-  window.prompt('انسخي النص:', text);
+  window.prompt('انسخي الرابط:', text);
   return false;
 };

@@ -166,9 +166,9 @@ export const APPROVED_PACKAGES: Omit<PricePackage, 'updatedAt'>[] = [
 export const differsFromApproved = (list: PricePackage[]) =>
   APPROVED_PACKAGES.some((a) => {
     const p = list.find((x) => x.id === a.id);
+    // يظهر زر التطبيق ما دامت أي باقة معتمدة ناقصة أو مختلفة، ويختفي بعد الضغط عليه
     return (
-      !!p &&
-      String(p.updatedAt || '') < '2026-12-16' &&
+      !p ||
       (p.individualPrice !== a.individualPrice || p.groupPrice !== a.groupPrice || p.sessionsPerMonth !== a.sessionsPerMonth ||
         p.individualOriginal !== a.individualOriginal || p.groupOriginal !== a.groupOriginal || p.titleAr !== a.titleAr || p.descAr !== a.descAr)
     );

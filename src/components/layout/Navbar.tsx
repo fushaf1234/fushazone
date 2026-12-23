@@ -73,6 +73,13 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, navigate }) => {
     ...(user ? [] : [{ id: 'join', label: language === 'ar' ? '{سجّل|سجّلي} مجانًا' : 'Sign up free', icon: Gift, badge: 'Free' }]),
   ];
 
+  // على الشاشات الكبيرة: «من نحن» و«تواصل معنا» داخل «المزيد» حتى لا تتزاحم القائمة مع الشعار
+  const desktopLinks = navLinks.filter((l) => !['about', 'contact'].includes(l.id));
+  const desktopMore = [
+    ...navLinks.filter((l) => ['about', 'contact'].includes(l.id)).map((l) => ({ ...l, icon: l.id === 'contact' ? Phone : UserCheck, badge: undefined as string | undefined, externalUrl: undefined as string | undefined })),
+    ...moreLinks.filter((l) => l.id !== 'english-club')
+  ];
+
   return (
     <header className={`sticky top-0 z-50 transition-all duration-300 ${
       isScrolled 
@@ -118,20 +125,20 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, navigate }) => {
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between gap-2 min-w-0">
+      <div className="max-w-7xl 2xl:max-w-[1500px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between gap-4 min-w-0">
           {/* Brand Logo */}
-          <Logo variant="dark" className="min-w-0 shrink" onClick={() => handleNav('home')} />
+          <Logo variant="dark" className="min-w-0 shrink 2xl:shrink-0" onClick={() => handleNav('home')} />
 
-          {/* Desktop Navigation */}
-          <nav className="hidden xl:flex items-center gap-1">
-            {navLinks.map((link) => {
+          {/* Desktop Navigation: تظهر فقط حين تتسع الشاشة لها كاملة، وإلا تظهر القائمة الجانبية */}
+          <nav className="hidden 2xl:flex items-center gap-0.5 whitespace-nowrap">
+            {desktopLinks.map((link) => {
               const isActive = currentRoute === link.id;
               return (
                 <button
                   key={link.id}
                   onClick={() => handleNav(link.id)}
-                  className={`px-3 py-2 rounded-lg text-sm font-medium transition-all ${
+                  className={`px-2.5 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-all ${
                     isActive
                       ? 'text-[#F3E3B8] bg-white/10 font-semibold'
                       : 'text-gray-200 hover:text-white hover:bg-white/5'
@@ -153,7 +160,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, navigate }) => {
             <div className="relative">
               <button
                 onClick={() => setIsMoreDropdownOpen(!isMoreDropdownOpen)}
-                className="flex items-center gap-1 px-3 py-2 rounded-lg text-sm font-medium text-gray-200 hover:text-white hover:bg-white/5 transition-all"
+                className="flex items-center gap-1 px-2.5 py-2 rounded-lg text-sm font-medium whitespace-nowrap text-gray-200 hover:text-white hover:bg-white/5 transition-all"
               >
                 <span>{language === 'ar' ? 'المزيد' : 'More'}</span>
                 <ChevronDown className={`w-3.5 h-3.5 transition-transform ${isMoreDropdownOpen ? 'rotate-180' : ''}`} />
@@ -164,7 +171,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, navigate }) => {
                   className={`absolute ${language === 'ar' ? 'left-0' : 'right-0'} mt-2 w-56 rounded-xl bg-[#0B3B2C] border border-[#C9A04F]/30 shadow-2xl p-2 z-50`}
                   onMouseLeave={() => setIsMoreDropdownOpen(false)}
                 >
-                  {moreLinks.map((item) => {
+                  {desktopMore.map((item) => {
                     const IconComponent = item.icon;
                     const isActive = currentRoute === item.id;
                     if (item.externalUrl) {
@@ -217,7 +224,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, navigate }) => {
           </nav>
 
           {/* Action CTAs & Language Switcher */}
-          <div className="hidden md:flex items-center gap-3">
+          <div className="hidden 2xl:flex items-center gap-2 shrink-0 whitespace-nowrap">
             {/* منصة «دروس زون»: المناهج الدراسية */}
             <a
               href="https://english-zone-academy.englishzoneabc123.workers.dev/#/durus"
@@ -269,7 +276,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, navigate }) => {
           </div>
 
           {/* Mobile Menu Button */}
-          <div className="flex items-center gap-1.5 md:hidden shrink-0">
+          <div className="flex items-center gap-1.5 2xl:hidden shrink-0">
             <a
               href="https://english-zone-academy.englishzoneabc123.workers.dev/#/durus"
               target="_blank"
@@ -293,7 +300,7 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, navigate }) => {
 
       {/* Mobile Drawer */}
       {isMobileMenuOpen && (
-        <div className="md:hidden border-t border-[#C9A04F]/20 bg-[#0B3B2C] px-4 pt-4 pb-6 space-y-2 max-h-[85vh] overflow-y-auto">
+        <div className="2xl:hidden border-t border-[#C9A04F]/20 bg-[#0B3B2C] px-4 pt-4 pb-6 space-y-2 max-h-[85vh] overflow-y-auto">
           <div className="grid grid-cols-2 gap-2 mb-4">
             {user ? (
               <button
